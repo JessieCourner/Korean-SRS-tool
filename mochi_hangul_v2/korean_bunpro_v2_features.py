@@ -648,7 +648,7 @@ def install_v2(namespace):
 
     namespace["page_music_packs"] = page_music_packs
 
-    def highlight_translation(translation, target):
+    def highlight_translation(translation, target, answer="", base_form="", part_of_speech=""):
         """Highlight the English cue that corresponds to the Korean answer.
 
         Prefer a complete gloss phrase, then its lexical head and known
@@ -662,6 +662,28 @@ def install_v2(namespace):
         target_text = str(target or "").strip()
         if not target_text:
             return escape(raw).replace("\n", "<br>")
+
+        # The English gloss can contain several related parts of speech. Use
+        # the Korean base/answer relationship to recognize an adverbial form;
+        # a bare final 게/히 is insufficient because it also occurs in noun
+        # phrases such as 어른에게. For example, 깔끔하다 → 깔끔하게 maps to
+        # "neatly", not to "tidied" (정리하다) in the same sentence.
+        answer_hangul = re.sub(r"[^가-힣]", "", str(answer or ""))
+        base_hangul = re.sub(r"[^가-힣]", "", str(base_form or ""))
+        pos_text = str(part_of_speech or "").casefold()
+        source_parts = [re.sub(r"\s+", " ", p.strip(" \t\r\n.;:")) for p in
+                        re.split(r"\s*(?:[,;/|]|\bor\b)\s*", target_text, flags=re.IGNORECASE)]
+        base_stem = base_hangul[:-1] if base_hangul.endswith("다") else ""
+        has_noncopular_verb_gloss = any(
+            re.search(r"\bto\s+(?!be\b)[a-z]", part, flags=re.IGNORECASE)
+            for part in source_parts
+        )
+        derived_adverb_form = bool(
+            base_stem
+            and answer_hangul in {base_stem + "게", base_stem + "히", base_stem + "이"}
+            and not has_noncopular_verb_gloss
+        )
+        adverbial_answer = "adverb" in pos_text or derived_adverb_form
 
         irregular = {
             "am": "be", "is": "be", "are": "be", "was": "be", "were": "be", "been": "be", "being": "be",
@@ -740,6 +762,79 @@ def install_v2(namespace):
             phrase = r"[\s-]+".join(re.escape(token) for token in tokens)
             return re.compile(r"(?<!\w)" + phrase + r"(?!\w)", re.IGNORECASE)
 
+        if adverbial_answer:
+            irregular_adverbs = {
+                "good": "well", "bad": "badly", "fast": "fast", "hard": "hard",
+                "late": "late", "early": "early", "straight": "straight",
+                "easy": "easily", "happy": "happily", "angry": "angrily",
+                "tidy": "tidily", "simple": "simply", "gentle": "gently",
+                "possible": "possibly", "comfortable": "comfortably",
+                "true": "truly", "whole": "wholly", "public": "publicly",
+                "friendly": "in a friendly way", "many": "a lot", "much": "a lot",
+            }
+            flat_adverbs = {
+                "already", "almost", "always", "commonly", "completely", "especially",
+                "exactly", "fairly", "forever", "greatly", "gradually", "hardly",
+                "honestly", "kindly", "merely", "naturally", "nearly", "often",
+                "perfectly", "perhaps", "quickly", "quietly", "rather", "rarely",
+                "recently", "safely", "seriously", "simply", "slowly", "softly",
+                "sometimes", "still", "sufficiently", "thoroughly", "together",
+                "usually", "very", "well", "widely", "yet",
+            }
+
+            def adverb_forms(word):
+                word = word.casefold().strip("-–—.,:;()[]{}\"'“”")
+                if not word:
+                    return set()
+                if word in irregular_adverbs:
+                    return {irregular_adverbs[word]}
+                if word in flat_adverbs or word.endswith("ly"):
+                    return {word}
+                if word.endswith("y") and len(word) > 2:
+                    return {word[:-1] + "ily"}
+                if word.endswith("le") and len(word) > 3:
+                    return {word[:-2] + "ly"}
+                if word.endswith("ic") and len(word) > 2:
+                    return {word + "ally"}
+                if word.endswith("e") and len(word) > 2:
+                    return {word + "ly"}
+                return {word + "ly"}
+
+            adverb_candidates = []
+            for source_part in source_parts:
+                # Copular adjective glosses often stay adjectival in natural
+                # English (e.g. 빨갛게 → "red" after "turn"). Keep that
+                # surface available alongside the derived adverb.
+                copular = re.match(r"^to\s+be\s+(.+)$", source_part, flags=re.IGNORECASE)
+                if copular:
+                    adverb_candidates.append(copular.group(1).strip())
+                predicate = re.search(
+                    r"\b(?:am|is|are|was|were|be|been|being)\s+([A-Za-z][A-Za-z'-]*)\b",
+                    source_part, flags=re.IGNORECASE,
+                )
+                if predicate:
+                    adverb_candidates.append(predicate.group(1))
+                    adverb_candidates.extend(adverb_forms(predicate.group(1)))
+                words = [w.strip("-–—.,:;()[]{}\"'“”").casefold()
+                         for w in re.findall(r"[A-Za-z][A-Za-z'-]*", source_part)]
+                if source_part.casefold().startswith(("with ", "in ", "by ", "for ", "like ", "very ")):
+                    # Preserve multiword adverbial meanings before filtering
+                    # function words such as with/in/by.
+                    adverb_candidates.append(source_part.strip())
+                words = [w for w in words if w not in stop]
+                if len(words) == 1:
+                    adverb_candidates.extend(adverb_forms(words[0]))
+            adverb_matches = []
+            for candidate in dict.fromkeys(adverb_candidates):
+                found = phrase_pattern(candidate).search(raw)
+                if found:
+                    adverb_matches.append(found)
+            if adverb_matches:
+                match = max(adverb_matches, key=lambda m: (len(m.group(0)), -m.start()))
+                return (escape(raw[:match.start()])
+                        + f'<span class="vocab-target">{escape(match.group(0))}</span>'
+                        + escape(raw[match.end():])).replace("\n", "<br>")
+
         # First match an entire gloss phrase, including ordinary inflections
         # on its final word. This is the least ambiguous cue.
         phrase_candidates = []
@@ -806,16 +901,37 @@ def install_v2(namespace):
             st.session_state.setdefault("_vocab_review_card_cache", {})[str(card_id)] = dict(card)
         return card
 
-    def vocab_lexical_word_matches(user_answer, base_form, target):
-        """Return true when the typed Korean form begins with this card's word stem."""
+    def vocab_lexical_word_matches(user_answer, base_form, target, correct_answer=""):
+        """Recognize the target lexeme across common Korean conjugation patterns."""
         typed = re.sub(r"[^가-힣]", "", str(user_answer or ""))
         candidates = []
-        for value in (base_form, target):
+        for value in (base_form, target, correct_answer):
             word = re.sub(r"[^가-힣]", "", str(value or ""))
             if word.endswith("다") and len(word) > 1:
-                word = word[:-1]
-            if len(word) >= 1:
-                candidates.append(word)
+                stem = word[:-1]
+            else:
+                stem = word
+            if stem:
+                candidates.append(stem)
+                # 하다 verbs/adjectives change 하 to 해/했 and use 하- forms
+                # such as 한/할 before nouns. Keep the compound root intact.
+                if stem.endswith("하"):
+                    root = stem[:-1]
+                    if root:
+                        candidates.extend(root + ending for ending in (
+                            "하", "해", "했", "한", "할", "하면", "하고", "해서", "하여", "하니", "합니다"
+                        ))
+        expected = re.sub(r"[^가-힣]", "", str(correct_answer or ""))
+        if typed and expected:
+            shared = 0
+            for left, right in zip(typed, expected):
+                if left != right:
+                    break
+                shared += 1
+            # A shared multi-syllable lexical prefix catches surface changes
+            # such as 완벽하- → 완벽한/완벽해 without accepting one-syllable guesses.
+            if shared >= 2 and any(stem.startswith(typed[:shared]) for stem in candidates):
+                return True
         return bool(typed and any(typed.startswith(word) for word in candidates))
 
     def vocab_grammar_peek(base_form, correct_answer):
@@ -824,8 +940,8 @@ def install_v2(namespace):
         answer = re.sub(r"[^가-힣]", "", str(correct_answer or ""))
         stem = base[:-1] if base.endswith("다") and len(base) > 1 else base
         if stem and answer.startswith(stem) and len(answer) > len(stem):
-            return f"К основе **{escape(stem)}** добавляется окончание **-{escape(answer[len(stem):])}** → **{escape(correct_answer)}**."
-        return f"Правильная форма для этого предложения: **{escape(correct_answer)}**."
+            return f"Add the ending <b>-{escape(answer[len(stem):])}</b> to <b>{escape(stem)}</b>: <b>{escape(correct_answer)}</b>."
+        return f"Use this form in the sentence: <b>{escape(correct_answer)}</b>."
 
     def grade_vocab(card_id, input_key):
         conn = namespace["db"]()
@@ -838,19 +954,15 @@ def install_v2(namespace):
                 WHERE c.id=?""", (card_id,)).fetchone()
             if not card:
                 return
-            user_answer = namespace["normalize"](st.session_state.get(input_key, ""))
+            raw_user_answer = str(st.session_state.get(input_key, ""))
+            user_answer = namespace["normalize"](raw_user_answer)
             correct_answer = namespace["normalize"](card["answer"])
             correct = user_answer.casefold() == correct_answer.casefold()
-            retry_ids = {
-                str(value) for value in st.session_state.get("vocab_free_retry_used", [])
-            }
-            if (not correct and str(card_id) not in retry_ids
-                    and vocab_lexical_word_matches(user_answer, card["base_form"], card["target"])):
-                retry_ids.add(str(card_id))
-                st.session_state["vocab_free_retry_used"] = sorted(retry_ids)
+            if not correct and vocab_lexical_word_matches(
+                user_answer, card["base_form"], card["target"], card["answer"]
+            ):
                 st.session_state["vocab_free_retry_card"] = str(card_id)
                 st.session_state["vocab_grammar_peek_card"] = None
-                st.session_state[input_key] = ""
                 return
             old_level = max(0, int(card["progress_level"] or 0))
             new_level = min(namespace["SRS_MAX_LEVEL"], old_level + 1) if correct else max(0, old_level - 1)
@@ -864,7 +976,7 @@ def install_v2(namespace):
             st.session_state.setdefault("_vocab_review_card_cache", {})[str(card_id)] = dict(card)
         finally:
             conn.close()
-        st.session_state["vocab_result"] = {"card_id": card_id, "user_answer": user_answer,
+        st.session_state["vocab_result"] = {"card_id": card_id, "user_answer": raw_user_answer,
                                              "correct": correct, "correct_answer": card["answer"]}
         st.session_state.pop("vocab_free_retry_card", None)
         st.session_state.pop("vocab_grammar_peek_card", None)
@@ -976,12 +1088,17 @@ def install_v2(namespace):
             if not card:
                 st.session_state.pop("vocab_result", None)
                 st.rerun(scope="fragment")
-            answered = escape(str(card["prompt"])).replace("___", f'<span class="answer-result-value">{escape(result["user_answer"])}</span>', 1)
-            st.markdown(f'<div class="review-question-paper"><div class="review-prompt">{answered}</div><div class="review-translation">{highlight_translation(card["translation"], card["target_translation"])}</div></div>', unsafe_allow_html=True)
-            if result["correct"]:
-                st.markdown('<div class="review-result-chip is-correct">✓ Correct</div>', unsafe_allow_html=True)
-            else:
-                st.markdown(f'<div class="review-result-chip is-retry">Correct answer: <b>{escape(result["correct_answer"])}</b></div>', unsafe_allow_html=True)
+            answer_markup = namespace["answer_diff_markup"](
+                result["user_answer"], result["correct_answer"], card["base_form"]
+            )
+            answered = escape(str(card["prompt"])).replace("___", f'<span class="answer-result-value">{answer_markup}</span>', 1)
+            st.markdown(f'<div class="review-question-paper"><div class="review-prompt">{answered}</div><div class="review-translation">{highlight_translation(card["translation"], card["target_translation"], card["answer"], card["base_form"], card["part_of_speech"])}</div></div>', unsafe_allow_html=True)
+            if not result["correct"]:
+                st.markdown(
+                    f'<div class="correct-answer-line">Correct answer: '
+                    f'<b>{escape(str(result["correct_answer"]))}</b></div>',
+                    unsafe_allow_html=True,
+                )
             if st.button("Continue →", key="v2_vocab_continue", type="primary", use_container_width=True):
                 st.session_state["vocab_queue_index"] = index + 1
                 st.session_state.pop("vocab_result", None)
@@ -1008,23 +1125,12 @@ def install_v2(namespace):
         label = f"Answer for card {card_id}"
         key = f"v2_vocab_answer_{card_id}"
         korean = escape(str(card["prompt"])).replace("___", f'<span class="inline-answer-slot" id="{slot_id}"></span>', 1)
-        translation = highlight_translation(card["translation"], card["target_translation"])
+        translation = highlight_translation(card["translation"], card["target_translation"], card["answer"], card["base_form"], card["part_of_speech"])
         retry_active = st.session_state.get("vocab_free_retry_card") == str(card_id)
-        if retry_active:
-            st.markdown('<div class="review-retry-hint">Слово распознано. Исправьте грамматическую форму и попробуйте ещё раз — эта попытка не считается ошибкой.</div>', unsafe_allow_html=True)
-            if st.button("Подсмотреть правильную грамматику", key=f"v2_vocab_peek_grammar_{card_id}"):
-                st.session_state["vocab_grammar_peek_card"] = str(card_id)
-            if st.session_state.get("vocab_grammar_peek_card") == str(card_id):
-                peek = vocab_grammar_peek(card["base_form"], card["answer"])
-                st.markdown(f'<div class="review-retry-hint">{peek}</div>', unsafe_allow_html=True)
-        answer_form = card["answer_form"]
-        if "해요체" in answer_form:
-            answer_form = "Use polite conversational speech (해요체; typically -아요/-어요)."
-        elif "해체" in answer_form:
-            answer_form = "Use casual/plain speech (해체; omit 요 and use the requested plain ending)."
-        elif "합니다체" in answer_form or "하십시오체" in answer_form:
-            answer_form = "Use formal polite speech (하십시오체; typically -습니다/-ㅂ니다)."
-        st.markdown(f'<div class="review-question-paper"><div class="review-prompt">{korean}</div><div class="review-translation">{translation}</div><div class="answer-form-note">Required answer form: {escape(answer_form)}</div></div>', unsafe_allow_html=True)
+        # Vocabulary cards already show the English target in the translation.
+        # Do not render answer_form here: imported cards may store the exact Korean
+        # answer in that field, which leaks the answer before the learner responds.
+        st.markdown(f'<div class="review-question-paper"><div class="review-prompt">{korean}</div><div class="review-translation">{translation}</div></div>', unsafe_allow_html=True)
         st.markdown(f'<div class="v2-source-note">{escape(card["pack_title"])} · {escape(card["card_type"].title())} card</div>', unsafe_allow_html=True)
         with st.expander("Show the word in its base form"):
             st.write(card["base_form"])
@@ -1032,6 +1138,21 @@ def install_v2(namespace):
             st.markdown(f'<span id="{marker_id}" class="answer-widget-marker"></span>', unsafe_allow_html=True)
             st.text_input(label, key=key, placeholder="...", label_visibility="collapsed")
             st.form_submit_button("Try again" if retry_active else "Check answer", on_click=grade_vocab, args=(card_id, key))
+        if retry_active:
+            typed_markup = namespace["answer_diff_markup"](
+                st.session_state.get(key, ""), card["answer"], card["base_form"]
+            )
+            st.markdown(
+                '<div class="review-retry-hint">The target word is correct. '
+                'Adjust the grammar and try again; this attempt does not count as an error.</div>'
+                f'<div class="retry-answer-line">Your answer: {typed_markup}</div>',
+                unsafe_allow_html=True,
+            )
+            with st.expander("Show the correct grammar"):
+                st.markdown(
+                    f'<div class="correct-answer-line">{vocab_grammar_peek(card["base_form"], card["answer"])}</div>',
+                    unsafe_allow_html=True,
+                )
         namespace["mount_inline_answer"](slot_id, marker_id, label)
         namespace["focus_answer_field"]()
 

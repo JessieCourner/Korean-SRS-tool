@@ -505,6 +505,11 @@ st.markdown("""
     .answer-widget-marker {display:none !important;}
     .answer-results {padding:8px 0; color:#514064; text-align:center; font-size:1.05rem; line-height:1.8;}
     .answer-results .answer-result-value {color:#4f3d64; font-weight:800;}
+    .answer-part-correct {color:#176b4a !important; -webkit-text-fill-color:#176b4a !important; background:#e5f7ed; border-radius:.28em; padding:0 .08em; font-weight:850;}
+    .answer-part-wrong {color:#b42318 !important; -webkit-text-fill-color:#b42318 !important; background:#fee8e6; border-radius:.28em; padding:0 .08em; font-weight:850; text-decoration:underline wavy #cf3b31; text-underline-offset:2px;}
+    .correct-answer-line {margin:7px 0 13px; padding:9px 12px; border:1px solid #b8e2d1; border-radius:12px; background:#effaf4; color:#245d49; text-align:center; line-height:1.55;}
+    .retry-answer-line {margin:6px auto 10px; color:#3f5264; text-align:center; line-height:1.65;}
+    .retry-answer-line .answer-part-correct, .retry-answer-line .answer-part-wrong {font-size:1.04em;}
     @media (max-width: 700px) { .review-progress {padding:10px 12px 9px;} .review-progress-track {margin-left:4px; margin-right:4px;} }
     .frame-sparkles {letter-spacing:4px; color:#d98eb8; font-size:16px;}
     .streak-card {display:flex; align-items:center; justify-content:space-between; gap:16px; padding:13px 18px; margin:14px 0 18px; border:2px solid #f0c5df; border-radius:22px; background:linear-gradient(110deg,#fff7df,#fff3f8 55%,#f2edff); box-shadow:0 7px 18px rgba(134,101,156,.08);}
@@ -2382,6 +2387,51 @@ def normalize(text):
     return re.sub(r"\s+", " ", (text or "").strip())
 
 
+def answer_diff_markup(user_answer, correct_answer, lexical_hint=""):
+    """Color the learner's retained answer: recognized word/stem green, changed tail red."""
+    raw = str(user_answer or "")
+    expected = str(correct_answer or "")
+    if not raw:
+        return ""
+    if normalize(raw).casefold() == normalize(expected).casefold():
+        return f'<span class="answer-part-correct">{escape(raw)}</span>'
+
+    raw_compact = re.sub(r"\s+", "", raw)
+    expected_compact = re.sub(r"\s+", "", expected)
+    split = 0
+
+    # Prefer the dictionary-form word supplied with the card. This makes a
+    # correct lexical base green even when only its ending/particle is wrong.
+    hint = "".join(re.findall(r"[가-힣]+", str(lexical_hint or "")))
+    if hint.endswith("다") and len(hint) > 1:
+        hint = hint[:-1]
+    if hint and raw_compact.startswith(hint) and expected_compact.startswith(hint):
+        syllables = 0
+        for index, char in enumerate(raw):
+            if "가" <= char <= "힣":
+                syllables += 1
+                if syllables >= len(hint):
+                    split = index + 1
+                    break
+
+    # Without a usable lemma, mark only a meaningful shared prefix. A single
+    # common syllable is too weak to imply that the word itself was correct.
+    if not split:
+        shared = 0
+        for left, right in zip(raw, expected):
+            if left != right:
+                break
+            shared += 1
+        common_hangul = len(re.findall(r"[가-힣]", raw[:shared]))
+        if common_hangul >= 2:
+            split = shared
+
+    if split:
+        return (f'<span class="answer-part-correct">{escape(raw[:split])}</span>'
+                f'<span class="answer-part-wrong">{escape(raw[split:])}</span>')
+    return f'<span class="answer-part-wrong">{escape(raw)}</span>'
+
+
 def highlight_grammar_translation(translation, pattern):
     """Highlight the English meaning cue for common HTSK grammar points.
 
@@ -2613,22 +2663,25 @@ def check_answer(card_id, answer_key):
     entered = normalize(user_answer)
     if entered.casefold() != expected.casefold():
         context = st.session_state.setdefault("_review_card_context", {}).get(card_id, {})
-        retry_used = {
-            int(value) for value in st.session_state.get("grammar_retry_used", [])
-            if str(value).isdigit()
-        }
+        # Offer unlimited, penalty-free corrections only when the lexical word
+        # is recognizable and the mismatch is in its grammar/speech form.
+        word_notice = detect_grammar_word_retry(
+            entered, expected, context.get("hint", ""), context.get("pattern", "")
+        )
         notice = ""
-        if int(card_id) not in retry_used:
+        if word_notice:
             notice = (
                 detect_speech_level_nearmiss(entered, expected, context.get("answer_form", ""))
                 or detect_grammar_nearmiss(entered, expected, context.get("pattern", ""))
-                or detect_grammar_word_retry(entered, expected, context.get("hint", ""), context.get("pattern", ""))
+                or word_notice
             )
         if notice:
-            retry_used.add(int(card_id))
-            st.session_state["grammar_retry_used"] = sorted(retry_used)
-            st.session_state["near_miss_feedback"] = {"card_id": card_id, "text": notice}
-            st.session_state[answer_key] = ""
+            st.session_state["near_miss_feedback"] = {
+                "card_id": card_id,
+                "text": notice,
+                "user_answer": user_answer,
+                "correct_answer": card["answer"],
+            }
             return
     st.session_state.pop("near_miss_feedback", None)
     result = "correct" if answer_is_correct(user_answer, card["answer"]) else "incorrect"
@@ -2729,7 +2782,7 @@ def detect_grammar_word_retry(entered, expected, hint, pattern):
         return ""
     lemma = hint_match.group(0)
     stem = lemma[:-1] if lemma.endswith("다") and len(lemma) > 1 else lemma
-    if len(stem) < 2:
+    if not stem:
         return ""
     entered_match = re.search(r"[가-힣]+", entered)
     expected_match = re.search(r"[가-힣]+", expected)
@@ -3342,8 +3395,8 @@ def render_card(card):
     translation_html = highlight_grammar_translation(card["translation"], card["pattern"]).replace("\n", "<br>")
     answer_form = explain_required_answer_form(card)
     notice = st.session_state.get("near_miss_feedback")
-    if notice and int(notice.get("card_id", -1)) == int(card["id"]):
-        st.markdown(f'<div class="review-retry-hint">{escape(notice["text"])}</div>', unsafe_allow_html=True)
+    if not notice or int(notice.get("card_id", -1)) != int(card["id"]):
+        notice = None
     st.markdown(
         f'''<div class="review-question-paper"><div class="review-prompt">{prompt_html}</div><div class="review-translation">{translation_html}</div><div class='answer-form-note'>Required answer form: {escape(answer_form)}</div></div>''',
         unsafe_allow_html=True,
@@ -3368,6 +3421,22 @@ def render_card(card):
             on_click=check_answer,
             args=(card["id"], answer_key),
         )
+    if notice:
+        card_hint = card["hint"] if "hint" in card.keys() else ""
+        typed_markup = answer_diff_markup(
+            notice.get("user_answer", ""), notice.get("correct_answer", card["answer"]), card_hint
+        )
+        st.markdown(
+            f'<div class="review-retry-hint">{escape(notice["text"])}</div>'
+            f'<div class="retry-answer-line">Your answer: {typed_markup}</div>',
+            unsafe_allow_html=True,
+        )
+        with st.expander("Show the correct grammar"):
+            st.markdown(
+                f'<div class="correct-answer-line">Correct answer: '
+                f'<b>{escape(str(notice.get("correct_answer", card["answer"])) )}</b></div>',
+                unsafe_allow_html=True,
+            )
     mount_inline_answer(slot_id, marker_id, input_label)
     focus_answer_field()
 
@@ -3592,10 +3661,13 @@ def render_review_contents():
             WHERE cards.id=?
         """, (result_card_id,))
         if result_card:
-            user_answer = escape(str(st.session_state.get("result_user_answer", "")))
+            user_answer = str(st.session_state.get("result_user_answer", ""))
+            correct_answer = str(st.session_state.get("result_correct_answer", result_card["answer"]))
+            card_hint = result_card["hint"] if "hint" in result_card.keys() else ""
+            answer_markup = answer_diff_markup(user_answer, correct_answer, card_hint)
             answered_prompt = escape(str(result_card["prompt"])).replace(
                 "___",
-                f'''<span class="answer-result-value">{user_answer}</span>''',
+                f'''<span class="answer-result-value">{answer_markup}</span>''',
                 1,
             )
             st.markdown(
@@ -3603,11 +3675,12 @@ def render_review_contents():
                 unsafe_allow_html=True,
             )
             result_grade = st.session_state.get("result_grade")
-            if result_grade == "correct":
-                st.markdown('<div class="review-result-chip is-correct">✓ Correct</div>', unsafe_allow_html=True)
-            else:
-                correct_value = escape(str(st.session_state.get("result_correct_answer", "")))
-                st.markdown(f'<div class="review-result-chip is-retry">Correct form: <b>{correct_value}</b></div>', unsafe_allow_html=True)
+            if result_grade != "correct":
+                st.markdown(
+                    f'<div class="correct-answer-line">Correct answer: '
+                    f'<b>{escape(correct_answer)}</b></div>',
+                    unsafe_allow_html=True,
+                )
             if st.button("Continue →", key="continue_after_grade", type="primary", use_container_width=True):
                 for key in ("result_card_id", "result_user_answer", "result_correct_answer", "result_grade"):
                     st.session_state.pop(key, None)
