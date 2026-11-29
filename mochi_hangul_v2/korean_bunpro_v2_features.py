@@ -649,71 +649,141 @@ def install_v2(namespace):
     namespace["page_music_packs"] = page_music_packs
 
     def highlight_translation(translation, target):
-        """Highlight the tested English sense, including one of its listed synonyms.
+        """Highlight the English cue that corresponds to the Korean answer.
 
-        Vocabulary translations often list several senses (for example,
-        ``connection, linking``), while the example sentence uses only one.
-        Match the first sense that actually occurs, with simple English
-        inflections. If the sentence paraphrases the target too freely, show
-        the requested English cue as a highlighted label instead of leaving
-        the card without a visible target.
+        Prefer a complete gloss phrase, then its lexical head and known
+        inflections/derivations. Do not highlight an arbitrary word inside a
+        multiword gloss: that caused ``admission to hospital`` to mark
+        ``hospital`` even though the Korean blank was ``입원시켰어요`` and the
+        matching English word was ``admitted``. When no safe lexical match is
+        present, show the full requested meaning as a separate highlighted cue.
         """
         raw = str(translation or "")
         target_text = str(target or "").strip()
         if not target_text:
             return escape(raw).replace("\n", "<br>")
 
-        def variants(candidate):
-            candidate = re.sub(r"\s+", " ", candidate.strip(" \t\r\n.;:"))
-            candidate = re.sub(r"^(?:(?:a|an|the|to)\s+)+", "", candidate, flags=re.IGNORECASE)
-            if not candidate:
+        irregular = {
+            "am": "be", "is": "be", "are": "be", "was": "be", "were": "be", "been": "be", "being": "be",
+            "has": "have", "had": "have", "having": "have", "does": "do", "did": "do", "done": "do",
+            "went": "go", "gone": "go", "made": "make", "saw": "see", "seen": "see", "wrote": "write", "written": "write",
+            "took": "take", "taken": "take", "gave": "give", "given": "give", "ate": "eat", "eaten": "eat",
+            "felt": "feel", "found": "find", "thought": "think", "bought": "buy", "brought": "bring", "caught": "catch",
+            "held": "hold", "kept": "keep", "left": "leave", "lost": "lose", "met": "meet", "paid": "pay",
+            "said": "say", "told": "tell", "wore": "wear", "worn": "wear", "drove": "drive", "driven": "drive",
+            "ran": "run", "sat": "sit", "stood": "stand", "won": "win", "chose": "choose", "chosen": "choose",
+            "fell": "fall", "fallen": "fall", "grew": "grow", "grown": "grow", "knew": "know", "known": "know",
+            "spoke": "speak", "spoken": "speak", "taught": "teach", "understood": "understand", "spent": "spend",
+            "slept": "sleep", "built": "build", "sent": "send", "men": "man", "women": "woman", "people": "person",
+        }
+        derivations = {
+            "admission": ("admit",), "hospitalization": ("hospitalize",),
+            "examination": ("examine",), "explanation": ("explain",),
+            "decision": ("decide",), "invitation": ("invite",),
+            "preparation": ("prepare",), "description": ("describe",),
+            "translation": ("translate",), "operation": ("operate",),
+            "celebration": ("celebrate",), "reservation": ("reserve",),
+            "application": ("apply",), "communication": ("communicate",),
+            "education": ("educate",), "connection": ("connect",),
+            "movement": ("move",), "agreement": ("agree",),
+            "arrival": ("arrive",), "departure": ("depart",),
+            "choice": ("choose",), "help": ("help",),
+        }
+        stop = {"a", "an", "the", "to", "be", "do", "does", "did", "of", "in", "on", "at", "for", "with", "and", "or", "someone", "somebody", "one's", "ones", "your"}
+
+        def word_forms(word):
+            word = word.casefold().strip("-–—.,:;()[]{}\"'“”")
+            if not word:
                 return []
-            values = [candidate]
-            words = candidate.split(" ")
-            last = words[-1]
-            stems = [last]
-            if last.isalpha() and len(last) > 2:
-                if last.endswith("y") and len(last) > 3:
-                    stems.extend([last[:-1] + "ies", last[:-1] + "ied"])
+            bases = {word}
+            if word in irregular:
+                bases.add(irregular[word])
+            if word.endswith("ies") and len(word) > 4:
+                bases.add(word[:-3] + "y")
+            if word.endswith("ied") and len(word) > 4:
+                bases.add(word[:-3] + "y")
+            if word.endswith("ing") and len(word) > 5:
+                stem = word[:-3]
+                bases.update((stem, stem + "e"))
+                if len(stem) > 2 and stem[-1] == stem[-2]:
+                    bases.add(stem[:-1])
+            if word.endswith("ed") and len(word) > 4:
+                stem = word[:-2]
+                bases.update((stem, stem + "e"))
+                if len(stem) > 2 and stem[-1] == stem[-2]:
+                    bases.add(stem[:-1])
+            if word.endswith("es") and len(word) > 4:
+                bases.update((word[:-2], word[:-1]))
+            elif word.endswith("s") and len(word) > 3:
+                bases.add(word[:-1])
+
+            forms = set(bases)
+            for base in tuple(bases):
+                if base in irregular.values():
+                    forms.update(k for k, v in irregular.items() if v == base)
+                if base.endswith("y") and len(base) > 2:
+                    forms.update((base[:-1] + "ies", base[:-1] + "ied"))
                 else:
-                    stems.extend([last + "s", last + "es", last + "ed", last + "ing"])
-                    if last.endswith("e"):
-                        stems.extend([last[:-1] + "ed", last[:-1] + "ing"])
-                    if (len(last) >= 3 and last[-1] not in "aeiouwxy"
-                            and last[-2] in "aeiou" and last[-3] not in "aeiou"):
-                        stems.extend([last + last[-1] + "ed", last + last[-1] + "ing"])
-                for stem in dict.fromkeys(stems[1:]):
-                    values.append(" ".join(words[:-1] + [stem]))
-            return list(dict.fromkeys(values))
+                    forms.update((base + "s", base + "es", base + "ed", base + "ing"))
+                    if base.endswith("e"):
+                        forms.update((base[:-1] + "ed", base[:-1] + "ing"))
+                    if (len(base) >= 3 and base[-1] not in "aeiouwxy" and base[-2] in "aeiou" and base[-3] not in "aeiou"):
+                        forms.update((base + base[-1] + "ed", base + base[-1] + "ing"))
+            return forms
 
-        # Translation fields list alternatives with commas, semicolons, slashes,
-        # pipes, or “or”. Keep the order supplied by the card.
-        candidates = []
-        for part in re.split(r"\s*(?:[,;/|]|\bor\b)\s*", target_text, flags=re.IGNORECASE):
-            candidates.extend(variants(part))
+        parts = [re.sub(r"\s+", " ", p.strip(" \t\r\n.;:")) for p in
+                 re.split(r"\s*(?:[,;/|]|\bor\b)\s*", target_text, flags=re.IGNORECASE)]
+        parts = [re.sub(r"^(?:(?:a|an|the|to|did|does|do)\s+)+", "", p, flags=re.IGNORECASE) for p in parts if p]
 
-        match = None
-        for candidate in candidates:
+        def phrase_pattern(candidate):
             tokens = candidate.split()
-            if not tokens:
-                continue
             phrase = r"[\s-]+".join(re.escape(token) for token in tokens)
-            pattern = re.compile(r"(?<!\w)" + phrase + r"(?!\w)", re.IGNORECASE)
-            match = pattern.search(raw)
-            if match:
-                break
+            return re.compile(r"(?<!\w)" + phrase + r"(?!\w)", re.IGNORECASE)
 
-        # If a multiword sense is paraphrased, highlight its longest useful
-        # content word that is actually present in the sentence.
+        # First match an entire gloss phrase, including ordinary inflections
+        # on its final word. This is the least ambiguous cue.
+        phrase_candidates = []
+        for part in parts:
+            words = part.split()
+            if not words:
+                continue
+            final_forms = word_forms(words[-1])
+            phrase_candidates.extend(" ".join(words[:-1] + [form]) for form in final_forms)
+        phrase_matches = []
+        for candidate in phrase_candidates:
+            match = phrase_pattern(candidate).search(raw)
+            if match:
+                phrase_matches.append(match)
+        match = max(phrase_matches, key=lambda m: (len(m.group(0)), -m.start())) if phrase_matches else None
+
+        # If the full gloss is paraphrased, match only the lexical head of
+        # each sense and its known English forms. Never select a random tail
+        # word such as “hospital” from “admission to hospital”.
         if not match:
-            stop = {"a", "an", "the", "to", "be", "of", "in", "on", "at", "for", "with", "and", "or"}
-            words = sorted({w for candidate in candidates for w in re.findall(r"[A-Za-z][A-Za-z'-]*", candidate)
-                            if len(w) >= 3 and w.casefold() not in stop}, key=len, reverse=True)
-            for word in words:
-                pattern = re.compile(r"(?<!\w)" + re.escape(word) + r"(?!\w)", re.IGNORECASE)
-                match = pattern.search(raw)
-                if match:
-                    break
+            head_candidates = []
+            for part in parts:
+                words = [w.strip("-–—.,:;()[]{}\"'“”").casefold() for w in re.findall(r"[A-Za-z][A-Za-z'-]*", part)]
+                head = next((w for w in words if w not in stop), "")
+                if not head:
+                    continue
+                lexical_bases = {head}
+                if head in irregular:
+                    lexical_bases.add(irregular[head])
+                lexical_bases.update(derivations.get(head, ()))
+                for base in tuple(lexical_bases):
+                    if base in derivations:
+                        lexical_bases.update(derivations[base])
+                    if base in irregular.values():
+                        lexical_bases.update(k for k, v in irregular.items() if v == base)
+                for base in lexical_bases:
+                    head_candidates.extend(word_forms(base))
+            head_matches = []
+            for candidate in head_candidates:
+                pattern = re.compile(r"(?<!\w)" + re.escape(candidate) + r"(?!\w)", re.IGNORECASE)
+                found = pattern.search(raw)
+                if found:
+                    head_matches.append(found)
+            match = max(head_matches, key=lambda m: (len(m.group(0)), -m.start())) if head_matches else None
 
         if match:
             marked = (escape(raw[:match.start()])
@@ -721,10 +791,10 @@ def install_v2(namespace):
                       + escape(raw[match.end():]))
             return marked.replace("\n", "<br>")
 
-        # A cue is still explicit on paraphrased translations, so every card
-        # tells the learner which English meaning the Korean blank represents.
+        # Keep the full cue visible when the sentence uses a genuine paraphrase;
+        # avoid highlighting an unrelated component word as a false match.
         return (escape(raw).replace("\n", "<br>")
-                + f'<br><span class="vocab-target">{escape(target_text)}</span>')
+                + f'<br><span class="vocab-target vocab-target-cue">Meaning: {escape(target_text)}</span>')
 
     def current_vocab_card(card_id):
         cached = st.session_state.get("_vocab_review_card_cache", {}).get(str(card_id))
@@ -901,6 +971,7 @@ def install_v2(namespace):
         index = int(st.session_state.get("vocab_queue_index", 0))
         result = st.session_state.get("vocab_result")
         if result:
+            render_vocab_progress(index + 1, len(queue))
             card = current_vocab_card(result["card_id"])
             if not card:
                 st.session_state.pop("vocab_result", None)
@@ -931,7 +1002,7 @@ def install_v2(namespace):
         if not card:
             st.session_state["vocab_queue_index"] = index + 1
             st.rerun()
-        render_vocab_progress(index + 1, len(queue))
+        render_vocab_progress(index, len(queue))
         slot_id = f"v2_vocab_slot_{card_id}"
         marker_id = f"v2_vocab_marker_{card_id}"
         label = f"Answer for card {card_id}"

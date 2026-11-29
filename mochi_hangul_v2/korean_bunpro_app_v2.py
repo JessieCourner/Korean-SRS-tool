@@ -479,6 +479,11 @@ st.markdown("""
     .review-question-paper .review-translation {margin-top:8px; color:#654b78; font-family:"Aptos","Segoe UI",sans-serif; font-size:clamp(.98rem,2.2vw,1.08rem); font-weight:500; line-height:1.5; overflow-wrap:anywhere; text-align:center;}
     .grammar-target {color:#a43e82; font-weight:800; background:#fce4f1; padding:0 .18em; border-radius:.35em; box-decoration-break:clone; -webkit-box-decoration-break:clone;}
     .vocab-target {color:#9c326f !important; -webkit-text-fill-color:#9c326f !important; font-weight:850; background:#ffe1ef !important; padding:0 .2em; border-radius:.35em; box-decoration-break:clone; -webkit-box-decoration-break:clone;}
+    .vocab-target-cue {display:inline-block; margin-top:5px; padding:.16em .55em !important; border:1px solid #efb6d4; background:#fff0f7 !important; color:#86305f !important; -webkit-text-fill-color:#86305f !important; font-size:.88em;}
+    .vocab-progress {background:linear-gradient(115deg,#fff8fc 0%,#f5f0ff 55%,#effcff 100%); border-color:#e9c5e3; box-shadow:0 10px 24px rgba(121,91,151,.12);}
+    .vocab-progress .review-progress-track {height:18px; background:linear-gradient(90deg,#f6e8f2,#e7e1f7,#e1f3f5); border-color:#decce8; box-shadow:inset 0 2px 4px rgba(91,71,112,.08);}
+    .vocab-progress .review-progress-fill {background:linear-gradient(90deg,#f38dbb 0%,#c39ded 58%,#7cced0 100%); box-shadow:0 2px 9px rgba(177,111,178,.28);}
+    .vocab-progress .progress-mascot {border-color:#fff !important; box-shadow:0 4px 13px rgba(104,77,123,.24);}
     .review-result-chip {margin:12px 0 16px; padding:10px 15px; border-radius:16px; text-align:center; font-weight:800; color:#58416f; background:linear-gradient(105deg,#fff3fa,#f2efff); border:1px solid #edc4dc;}
     .review-result-chip.is-correct {color:#286453; background:#eaf8f1; border-color:#b8e2d1;}
     .review-result-chip.is-retry {color:#80512f; background:#fff5e8; border-color:#f0d2aa;}
@@ -959,6 +964,29 @@ st.markdown("""
     html body [data-baseweb="notification"] * {
         color:#59446d !important; -webkit-text-fill-color:#59446d !important;
     }
+    /* Final high-specificity light-theme overrides for dropdowns and notices.
+       Streamlit portals may sit outside the component's local DOM subtree. */
+    html body div[data-baseweb="popover"], html body div[data-baseweb="popover"] > div,
+    html body div[data-baseweb="popover"] [role="listbox"],
+    html body div[data-baseweb="menu"], html body div[data-baseweb="menu"] [role="option"] {
+        color-scheme:light !important; background:#fff9fd !important;
+        background-color:#fff9fd !important; color:#514064 !important;
+        -webkit-text-fill-color:#514064 !important;
+    }
+    html body div[data-baseweb="popover"] [role="option"] *,
+    html body div[data-baseweb="menu"] [role="option"] * {
+        color:#514064 !important; -webkit-text-fill-color:#514064 !important;
+    }
+    html body div[data-baseweb="popover"] [role="option"][aria-selected="true"],
+    html body div[data-baseweb="menu"] [role="option"][aria-selected="true"] {background:#f4ddec !important;}
+    html body [data-testid="stAlert"], html body [data-testid="stNotification"],
+    html body [data-baseweb="notification"] {
+        color-scheme:light !important; background:#fff8fc !important;
+        background-color:#fff8fc !important; color:#514064 !important;
+        -webkit-text-fill-color:#514064 !important;
+    }
+    html body [data-testid="stAlert"] *, html body [data-testid="stNotification"] *,
+    html body [data-baseweb="notification"] * {color:#514064 !important; -webkit-text-fill-color:#514064 !important;}
 
 </style>
 """, unsafe_allow_html=True)
@@ -3607,7 +3635,7 @@ def render_review_contents():
                             );
                             if (!button) return;
                             event.preventDefault();
-                            event.stopPropagation();
+                            event.stopImmediatePropagation();
                             button.click();
                         };
                         win.document.addEventListener('keydown', win.__mochiContinueHandler, true);
