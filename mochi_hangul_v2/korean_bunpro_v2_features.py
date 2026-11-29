@@ -943,6 +943,43 @@ def install_v2(namespace):
             return f"Add the ending <b>-{escape(answer[len(stem):])}</b> to <b>{escape(stem)}</b>: <b>{escape(correct_answer)}</b>."
         return f"Use this form in the sentence: <b>{escape(correct_answer)}</b>."
 
+    def vocab_acceptable_answers(base_form, correct_answer):
+        """Return exact and narrowly vetted equivalents of a noun + 하다 answer.
+
+        Korean commonly allows both ``반말을 해요`` and ``반말해요`` for
+        a 하다 compound. Accept only this productive object-particle variant
+        when the card's dictionary form confirms the same noun + 하다 lexeme.
+        """
+        normalize = namespace["normalize"]
+        expected = normalize(str(correct_answer or ""))
+        answers = {expected.casefold(): expected}
+        base = "".join(re.findall(r"[가-힣]", str(base_form or "")))
+        if not base.endswith("하다") or len(base) <= 2:
+            return tuple(answers.values())
+        noun = base[:-2]
+        last = ord(noun[-1]) - 0xAC00
+        has_final = 0 <= last <= 11171 and last % 28 != 0
+        particle = "을" if has_final else "를"
+        noun_re = re.escape(noun)
+        # Limit the transformation to a canonical 하다-conjugation after the
+        # object noun. The suffix is copied exactly, preserving tense and speech level.
+        match = re.fullmatch(noun_re + r"([을를])\s*((?:하|해|했|합).*)", expected)
+        if match and match.group(1) == particle:
+            compact = noun + match.group(2)
+            answers[normalize(compact).casefold()] = compact
+        else:
+            match = re.fullmatch(noun_re + r"((?:하|해|했|합).*)", expected)
+            if match:
+                expanded = noun + particle + " " + match.group(1)
+                answers[normalize(expanded).casefold()] = expanded
+        return tuple(answers.values())
+
+    def vocab_answer_is_correct(user_answer, base_form, correct_answer):
+        normalize = namespace["normalize"]
+        entered = normalize(str(user_answer or "")).casefold()
+        return any(entered == normalize(answer).casefold()
+                   for answer in vocab_acceptable_answers(base_form, correct_answer))
+
     def grade_vocab(card_id, input_key):
         conn = namespace["db"]()
         try:
@@ -957,7 +994,7 @@ def install_v2(namespace):
             raw_user_answer = str(st.session_state.get(input_key, ""))
             user_answer = namespace["normalize"](raw_user_answer)
             correct_answer = namespace["normalize"](card["answer"])
-            correct = user_answer.casefold() == correct_answer.casefold()
+            correct = vocab_answer_is_correct(user_answer, card["base_form"], card["answer"])
             if not correct and vocab_lexical_word_matches(
                 user_answer, card["base_form"], card["target"], card["answer"]
             ):
@@ -1088,9 +1125,12 @@ def install_v2(namespace):
             if not card:
                 st.session_state.pop("vocab_result", None)
                 st.rerun(scope="fragment")
-            answer_markup = namespace["answer_diff_markup"](
-                result["user_answer"], result["correct_answer"], card["base_form"]
-            )
+            if result["correct"]:
+                answer_markup = f'<span class="answer-part-correct">{escape(str(result["user_answer"]))}</span>'
+            else:
+                answer_markup = namespace["answer_diff_markup"](
+                    result["user_answer"], result["correct_answer"], card["base_form"]
+                )
             answered = escape(str(card["prompt"])).replace("___", f'<span class="answer-result-value">{answer_markup}</span>', 1)
             st.markdown(f'<div class="review-question-paper"><div class="review-prompt">{answered}</div><div class="review-translation">{highlight_translation(card["translation"], card["target_translation"], card["answer"], card["base_form"], card["part_of_speech"])}</div></div>', unsafe_allow_html=True)
             if not result["correct"]:
@@ -1144,6 +1184,12 @@ def install_v2(namespace):
         # Do not render answer_form here: imported cards may store the exact Korean
         # answer in that field, which leaks the answer before the learner responds.
         st.markdown(f'{retry_note}<div class="review-question-paper"><div class="review-prompt">{korean}</div><div class="review-translation">{translation}</div></div>', unsafe_allow_html=True)
+        if retry_active:
+            with st.expander("Show the correct grammar"):
+                st.markdown(
+                    f'<div class="correct-answer-line">{vocab_grammar_peek(card["base_form"], card["answer"])}</div>',
+                    unsafe_allow_html=True,
+                )
         st.markdown(f'<div class="v2-source-note">{escape(card["pack_title"])} · {escape(card["card_type"].title())} card</div>', unsafe_allow_html=True)
         with st.expander("Show the word in its base form"):
             st.write(card["base_form"])
@@ -1151,12 +1197,6 @@ def install_v2(namespace):
             st.markdown(f'<span id="{marker_id}" class="answer-widget-marker"></span>', unsafe_allow_html=True)
             st.text_input(label, key=key, placeholder="...", label_visibility="collapsed")
             st.form_submit_button("Try again" if retry_active else "Check answer", on_click=grade_vocab, args=(card_id, key))
-        if retry_active:
-            with st.expander("Show the correct grammar"):
-                st.markdown(
-                    f'<div class="correct-answer-line">{vocab_grammar_peek(card["base_form"], card["answer"])}</div>',
-                    unsafe_allow_html=True,
-                )
         namespace["mount_inline_answer"](slot_id, marker_id, label, feedback)
         namespace["focus_answer_field"]()
 

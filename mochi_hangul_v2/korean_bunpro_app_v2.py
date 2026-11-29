@@ -475,8 +475,8 @@ st.markdown("""
     .review-card-top span {display:inline-flex; align-items:center; gap:7px;}
     .review-card-bottom {padding:14px 2px 2px; text-align:center; color:#987a9d; font-size:13px;}
     .review-question-paper {padding:13px 0 12px; margin:2px 0 10px; border:0; border-radius:0; background:transparent; box-shadow:none; text-align:center;}
-    .review-question-paper .review-prompt {color:#4f3d64; font-size:clamp(1.16rem,2.7vw,1.45rem); font-weight:850; line-height:1.5; overflow-wrap:anywhere; text-align:center;}
-    .review-question-paper .review-translation {margin-top:8px; color:#654b78; font-family:"Aptos","Segoe UI",sans-serif; font-size:clamp(.98rem,2.2vw,1.08rem); font-weight:500; line-height:1.5; overflow-wrap:anywhere; text-align:center;}
+    .review-question-paper .review-prompt {color:#4f3d64; font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif; font-size:clamp(1.25rem,2.8vw,1.6rem); font-weight:800; font-stretch:normal; letter-spacing:normal; line-height:1.8; overflow-wrap:anywhere; text-align:center; transform:none;}
+    .review-question-paper .review-translation {margin-top:10px; color:#654b78; font-family:"Aptos","Segoe UI",sans-serif; font-size:clamp(1.04rem,2.3vw,1.16rem); font-weight:500; font-stretch:normal; letter-spacing:normal; line-height:1.75; overflow-wrap:anywhere; text-align:center; transform:none;}
     .grammar-target {color:#a43e82; font-weight:800; background:#fce4f1; padding:0 .18em; border-radius:.35em; box-decoration-break:clone; -webkit-box-decoration-break:clone;}
     .vocab-target {color:#9c326f !important; -webkit-text-fill-color:#9c326f !important; font-weight:850; background:#ffe1ef !important; padding:0 .2em; border-radius:.35em; box-decoration-break:clone; -webkit-box-decoration-break:clone;}
     .vocab-target-cue {display:inline-block; margin-top:5px; padding:.16em .55em !important; border:1px solid #efb6d4; background:#fff0f7 !important; color:#86305f !important; -webkit-text-fill-color:#86305f !important; font-size:.88em;}
@@ -2965,6 +2965,12 @@ def mount_inline_answer(slot_id, marker_id, input_label, feedback=None):
                 node.style.setProperty('min-height', '0', 'important');
                 node.style.setProperty('line-height', lineHeightText, 'important');
             }});
+            if (slot.querySelector('.inline-answer-feedback')) {{
+                // Keep the real field editable but show its text only once,
+                // in the colored overlay inside the sentence.
+                input.style.setProperty('color', 'transparent', 'important');
+                input.style.setProperty('-webkit-text-fill-color', 'transparent', 'important');
+            }}
             measure.remove();
         }}
         function position(input, inputElement, slot) {{
@@ -3467,6 +3473,13 @@ def render_card(card):
         f'''{retry_note}<div class="review-question-paper"><div class="review-prompt">{prompt_html}</div><div class="review-translation">{translation_html}</div><div class='answer-form-note'>Required answer form: {escape(answer_form)}</div></div>''',
         unsafe_allow_html=True,
     )
+    if notice:
+        with st.expander("Show the correct grammar"):
+            st.markdown(
+                f'<div class="correct-answer-line">Correct answer: '
+                f'<b>{escape(str(notice.get("correct_answer", card["answer"])) )}</b></div>',
+                unsafe_allow_html=True,
+            )
     with st.expander("Show the word in its base form"):
         st.write(meaningful_base_form_hint(card))
     with st.expander("Show a grammar hint"):
@@ -3487,13 +3500,6 @@ def render_card(card):
             on_click=check_answer,
             args=(card["id"], answer_key),
         )
-    if notice:
-        with st.expander("Show the correct grammar"):
-            st.markdown(
-                f'<div class="correct-answer-line">Correct answer: '
-                f'<b>{escape(str(notice.get("correct_answer", card["answer"])) )}</b></div>',
-                unsafe_allow_html=True,
-            )
     mount_inline_answer(slot_id, marker_id, input_label, feedback)
     focus_answer_field()
 
