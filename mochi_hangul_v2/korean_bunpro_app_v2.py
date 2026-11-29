@@ -506,7 +506,9 @@ st.markdown("""
     .answer-results {padding:8px 0; color:#514064; text-align:center; font-size:1.05rem; line-height:1.8;}
     .answer-results .answer-result-value {color:#4f3d64; font-weight:800;}
     .answer-part-correct {color:#176b4a !important; -webkit-text-fill-color:#176b4a !important; background:#e5f7ed; border-radius:.28em; padding:0 .08em; font-weight:850;}
-    .answer-part-wrong {color:#b42318 !important; -webkit-text-fill-color:#b42318 !important; background:#fee8e6; border-radius:.28em; padding:0 .08em; font-weight:850; text-decoration:underline wavy #cf3b31; text-underline-offset:2px;}
+    .answer-part-wrong {color:#b42318 !important; -webkit-text-fill-color:#b42318 !important; background:#fee8e6; border-radius:.28em; padding:0 .08em; font-weight:850; text-decoration:none !important;}
+    .inline-answer-feedback {pointer-events:none; white-space:pre;}
+    input.inline-answer-has-feedback {color:transparent !important; -webkit-text-fill-color:transparent !important; caret-color:#4f3d64 !important;}
     .correct-answer-line {margin:7px 0 13px; padding:9px 12px; border:1px solid #b8e2d1; border-radius:12px; background:#effaf4; color:#245d49; text-align:center; line-height:1.55;}
     .retry-answer-line {margin:6px auto 10px; color:#3f5264; text-align:center; line-height:1.65;}
     .retry-answer-line .answer-part-correct, .retry-answer-line .answer-part-wrong {font-size:1.04em;}
@@ -2831,7 +2833,7 @@ def focus_answer_field():
     """, height=1)
 
 
-def mount_inline_answer(slot_id, marker_id, input_label):
+def mount_inline_answer(slot_id, marker_id, input_label, feedback=None):
     """Visually place the real Streamlit widget over the sentence blank.
 
     Streamlit must keep ownership of the widget DOM. Reparenting a native
@@ -2841,6 +2843,7 @@ def mount_inline_answer(slot_id, marker_id, input_label):
     container over the blank with ``position: fixed``. Enter still goes
     through the normal ``on_change`` callback and typing remains local.
     """
+    feedback_json = json.dumps(feedback or {}, ensure_ascii=False)
     components.html(f"""
     <script>
     (function() {{
@@ -2848,6 +2851,56 @@ def mount_inline_answer(slot_id, marker_id, input_label):
         const slotId = {json.dumps(slot_id)};
         const markerId = {json.dumps(marker_id)};
         const inputLabel = {json.dumps(input_label)};
+        const feedbackData = {feedback_json};
+        function escapeHtml(value) {{
+            return String(value || '').replace(/&/g, '&amp;').replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;').replace(/\"/g, '&quot;').replace(/'/g, '&#39;');
+        }}
+        function feedbackMarkup(rawValue) {{
+            const raw = String(rawValue || '');
+            const expected = String(feedbackData.correct_answer || '');
+            if (!raw) return '';
+            const normalize = value => String(value || '').trim().replace(/\\s+/g, ' ').toLocaleLowerCase();
+            if (normalize(raw) === normalize(expected))
+                return '<span class="answer-part-correct">' + escapeHtml(raw) + '</span>';
+            const compact = value => String(value || '').replace(/\\s+/g, '');
+            const rawCompact = compact(raw), expectedCompact = compact(expected);
+            let split = 0;
+            let hint = (String(feedbackData.lexical_hint || '').match(/[가-힣]+/g) || []).join('');
+            if (hint.endsWith('다') && hint.length > 1) hint = hint.slice(0, -1);
+            if (hint && rawCompact.startsWith(hint) && expectedCompact.startsWith(hint)) {{
+                let syllables = 0;
+                const chars = Array.from(raw);
+                for (let i = 0; i < chars.length; i++) {{
+                    if (/[가-힣]/.test(chars[i])) syllables++;
+                    if (syllables >= hint.length) {{ split = i + 1; break; }}
+                }}
+            }}
+            if (!split) {{
+                const left = Array.from(raw), right = Array.from(expected);
+                let common = 0;
+                while (common < left.length && common < right.length && left[common] === right[common]) common++;
+                if ((left.slice(0, common).join('').match(/[가-힣]/g) || []).length >= 2) split = common;
+            }}
+            if (split) {{
+                const chars = Array.from(raw);
+                return '<span class="answer-part-correct">' + escapeHtml(chars.slice(0, split).join('')) + '</span>' +
+                    '<span class="answer-part-wrong">' + escapeHtml(chars.slice(split).join('')) + '</span>';
+            }}
+            return '<span class="answer-part-wrong">' + escapeHtml(raw) + '</span>';
+        }}
+        function updateFeedback(input, slot) {{
+            const overlay = slot && slot.querySelector('.inline-answer-feedback');
+            if (!overlay) {{
+                input.classList.remove('inline-answer-has-feedback');
+                return;
+            }}
+            overlay.innerHTML = feedbackMarkup(input.value);
+            input.classList.add('inline-answer-has-feedback');
+            input.style.setProperty('color', 'transparent', 'important');
+            input.style.setProperty('-webkit-text-fill-color', 'transparent', 'important');
+            input.style.setProperty('caret-color', '#4f3d64', 'important');
+        }}
         function copyPromptFont(node, style) {{
             if (!node) return;
             [
@@ -2882,6 +2935,7 @@ def mount_inline_answer(slot_id, marker_id, input_label):
             measure.style.visibility = 'hidden';
             measure.style.whiteSpace = 'pre';
             copyPromptFont(measure, promptStyle);
+            measure.style.fontWeight = slot.querySelector('.inline-answer-feedback') ? '850' : promptStyle.fontWeight;
             measure.textContent = input.value || input.placeholder || '...';
             parentWindow.document.body.appendChild(measure);
             const minimum = (parseFloat(promptStyle.fontSize) || 16) * 1.25;
@@ -2973,10 +3027,12 @@ def mount_inline_answer(slot_id, marker_id, input_label):
             if (!input.dataset.inlineResizeBound) {{
                 input.dataset.inlineResizeBound = '1';
                 input.addEventListener('input', function() {{
+                    updateFeedback(input, slot);
                     syncGeometry(input, inputElement, slot, prompt);
                     position(input, inputElement, slot);
                 }});
             }}
+            updateFeedback(input, slot);
             syncGeometry(input, inputElement, slot, prompt);
             position(input, inputElement, slot);
             const registry = parentWindow.__mochiInlineAnswerRegistry || (parentWindow.__mochiInlineAnswerRegistry = {{}});
@@ -3390,15 +3446,25 @@ def render_card(card):
     input_label = f"Answer for card {card['id']}"
     form_key = f"review_answer_form_{card['id']}_{nonce}"
     submit_key = f"submit_answer_{card['id']}_{nonce}"
-    blank = f'<span class="inline-answer-slot" id="{slot_id}"></span>'
-    prompt_html = escape(str(card["prompt"])).replace("___", blank, 1).replace("\n", "<br>")
-    translation_html = highlight_grammar_translation(card["translation"], card["pattern"]).replace("\n", "<br>")
-    answer_form = explain_required_answer_form(card)
     notice = st.session_state.get("near_miss_feedback")
     if not notice or int(notice.get("card_id", -1)) != int(card["id"]):
         notice = None
+    card_hint = card["hint"] if "hint" in card.keys() else ""
+    feedback = None
+    blank_content = ""
+    retry_note = ""
+    if notice:
+        correct_answer = str(notice.get("correct_answer", card["answer"]))
+        typed_markup = answer_diff_markup(notice.get("user_answer", ""), correct_answer, card_hint)
+        blank_content = f'<span class="inline-answer-feedback">{typed_markup}</span>'
+        feedback = {"correct_answer": correct_answer, "lexical_hint": card_hint}
+        retry_note = f'<div class="review-retry-hint">{escape(notice["text"])}</div>'
+    blank = f'<span class="inline-answer-slot" id="{slot_id}">{blank_content}</span>'
+    prompt_html = escape(str(card["prompt"])).replace("___", blank, 1).replace("\n", "<br>")
+    translation_html = highlight_grammar_translation(card["translation"], card["pattern"]).replace("\n", "<br>")
+    answer_form = explain_required_answer_form(card)
     st.markdown(
-        f'''<div class="review-question-paper"><div class="review-prompt">{prompt_html}</div><div class="review-translation">{translation_html}</div><div class='answer-form-note'>Required answer form: {escape(answer_form)}</div></div>''',
+        f'''{retry_note}<div class="review-question-paper"><div class="review-prompt">{prompt_html}</div><div class="review-translation">{translation_html}</div><div class='answer-form-note'>Required answer form: {escape(answer_form)}</div></div>''',
         unsafe_allow_html=True,
     )
     with st.expander("Show the word in its base form"):
@@ -3422,22 +3488,13 @@ def render_card(card):
             args=(card["id"], answer_key),
         )
     if notice:
-        card_hint = card["hint"] if "hint" in card.keys() else ""
-        typed_markup = answer_diff_markup(
-            notice.get("user_answer", ""), notice.get("correct_answer", card["answer"]), card_hint
-        )
-        st.markdown(
-            f'<div class="review-retry-hint">{escape(notice["text"])}</div>'
-            f'<div class="retry-answer-line">Your answer: {typed_markup}</div>',
-            unsafe_allow_html=True,
-        )
         with st.expander("Show the correct grammar"):
             st.markdown(
                 f'<div class="correct-answer-line">Correct answer: '
                 f'<b>{escape(str(notice.get("correct_answer", card["answer"])) )}</b></div>',
                 unsafe_allow_html=True,
             )
-    mount_inline_answer(slot_id, marker_id, input_label)
+    mount_inline_answer(slot_id, marker_id, input_label, feedback)
     focus_answer_field()
 
 

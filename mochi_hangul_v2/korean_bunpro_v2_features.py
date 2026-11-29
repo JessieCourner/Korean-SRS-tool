@@ -1124,13 +1124,26 @@ def install_v2(namespace):
         marker_id = f"v2_vocab_marker_{card_id}"
         label = f"Answer for card {card_id}"
         key = f"v2_vocab_answer_{card_id}"
-        korean = escape(str(card["prompt"])).replace("___", f'<span class="inline-answer-slot" id="{slot_id}"></span>', 1)
         translation = highlight_translation(card["translation"], card["target_translation"], card["answer"], card["base_form"], card["part_of_speech"])
         retry_active = st.session_state.get("vocab_free_retry_card") == str(card_id)
+        feedback = None
+        blank_content = ""
+        retry_note = ""
+        if retry_active:
+            typed_markup = namespace["answer_diff_markup"](
+                st.session_state.get(key, ""), card["answer"], card["base_form"]
+            )
+            blank_content = f'<span class="inline-answer-feedback">{typed_markup}</span>'
+            feedback = {"correct_answer": str(card["answer"]), "lexical_hint": str(card["base_form"])}
+            retry_note = ('<div class="review-retry-hint">The target word is correct. '
+                          'Adjust the grammar and try again; this attempt does not count as an error.</div>')
+        korean = escape(str(card["prompt"])).replace(
+            "___", f'<span class="inline-answer-slot" id="{slot_id}">{blank_content}</span>', 1
+        )
         # Vocabulary cards already show the English target in the translation.
         # Do not render answer_form here: imported cards may store the exact Korean
         # answer in that field, which leaks the answer before the learner responds.
-        st.markdown(f'<div class="review-question-paper"><div class="review-prompt">{korean}</div><div class="review-translation">{translation}</div></div>', unsafe_allow_html=True)
+        st.markdown(f'{retry_note}<div class="review-question-paper"><div class="review-prompt">{korean}</div><div class="review-translation">{translation}</div></div>', unsafe_allow_html=True)
         st.markdown(f'<div class="v2-source-note">{escape(card["pack_title"])} · {escape(card["card_type"].title())} card</div>', unsafe_allow_html=True)
         with st.expander("Show the word in its base form"):
             st.write(card["base_form"])
@@ -1139,21 +1152,12 @@ def install_v2(namespace):
             st.text_input(label, key=key, placeholder="...", label_visibility="collapsed")
             st.form_submit_button("Try again" if retry_active else "Check answer", on_click=grade_vocab, args=(card_id, key))
         if retry_active:
-            typed_markup = namespace["answer_diff_markup"](
-                st.session_state.get(key, ""), card["answer"], card["base_form"]
-            )
-            st.markdown(
-                '<div class="review-retry-hint">The target word is correct. '
-                'Adjust the grammar and try again; this attempt does not count as an error.</div>'
-                f'<div class="retry-answer-line">Your answer: {typed_markup}</div>',
-                unsafe_allow_html=True,
-            )
             with st.expander("Show the correct grammar"):
                 st.markdown(
                     f'<div class="correct-answer-line">{vocab_grammar_peek(card["base_form"], card["answer"])}</div>',
                     unsafe_allow_html=True,
                 )
-        namespace["mount_inline_answer"](slot_id, marker_id, label)
+        namespace["mount_inline_answer"](slot_id, marker_id, label, feedback)
         namespace["focus_answer_field"]()
 
 
