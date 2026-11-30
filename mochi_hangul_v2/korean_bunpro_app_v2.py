@@ -6,6 +6,7 @@ import sqlite3
 import time
 from html import escape
 from datetime import date, datetime, timedelta
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 import streamlit as st
@@ -390,7 +391,9 @@ SHOP_ITEMS = [
     ("tracker_sakura", "Sakura Petals", "tracker", 500, "🌸", "Petals bloom as your review grows"),
 ]
 
-st.set_page_config(page_title="Mochi Hangul", page_icon="🍡", layout="wide")
+APP_TIMEZONE = ZoneInfo("Europe/Budapest")
+
+st.set_page_config(page_title="Mochi Hangul", page_icon="🍡", layout="wide", initial_sidebar_state="expanded")
 st.markdown("""
 <style>
     html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"] {background: linear-gradient(135deg, #fff8fc 0%, #f6f1ff 52%, #eefaff 100%) !important;}
@@ -648,12 +651,14 @@ st.markdown("""
     .st-key-mobile_nav_panel .stButton > button {width:100%; min-height:2.6rem; margin:3px 0; touch-action:manipulation;}
     @media (min-width: 701px) {
         .st-key-mobile_nav_button, .st-key-mobile_nav_panel {display:none !important;}
-        /* Hide Streamlit's own collapsed-control wrapper.  Some Streamlit
-           versions make that wrapper a full-page hit layer; the small custom
-           launcher below is the only desktop toggle we expose. */
+        /* Keep the native collapsed-sidebar control available. The custom
+           launcher is injected by an optional companion panel, so hiding this
+           control made navigation disappear when that panel was disabled. */
         [data-testid="stSidebarCollapsedControl"] {
-            display:none !important;
-            pointer-events:none !important;
+            display:block !important;
+            visibility:visible !important;
+            opacity:1 !important;
+            pointer-events:auto !important;
         }
         [data-testid="stSidebarCollapsedControl"] button {
             display:flex !important;
@@ -1056,7 +1061,7 @@ def db():
 
 
 def today():
-    return date.today().isoformat()
+    return datetime.now(APP_TIMEZONE).date().isoformat()
 
 
 def lock_bootstrap(c):
@@ -1650,15 +1655,29 @@ def award_crystals(*_args, **_kwargs):
 
 def streak_info():
     """Return the current and best consecutive study-day streaks."""
+    # Rebuild streak days from every durable activity source. Older app builds
+    # recorded grammar activity in answer_history and lesson completion in
+    # daily_lessons; vocabulary reviews store their last review on each card.
+    # Reading these alongside study_activity prevents a UI/code update from
+    # making an existing streak appear to reset.
     activity = rows("SELECT day FROM study_activity WHERE lessons>0 OR reviews>0")
+    activity += rows("SELECT day FROM daily_lessons WHERE status='studied'")
+    activity += rows("SELECT SUBSTR(created_at,1,10) AS day FROM answer_history")
+    activity += rows("SELECT SUBSTR(last_review,1,10) AS day FROM v2_vocab_progress WHERE reviews>0 AND last_review IS NOT NULL")
     days = set()
     for row in activity:
         try:
-            days.add(date.fromisoformat(row["day"]))
+            raw_day = row["day"]
+            if isinstance(raw_day, datetime):
+                days.add(raw_day.date())
+            elif isinstance(raw_day, date):
+                days.add(raw_day)
+            else:
+                days.add(date.fromisoformat(str(raw_day)[:10]))
         except (TypeError, ValueError):
             continue
 
-    today_value = date.today()
+    today_value = datetime.now(APP_TIMEZONE).date()
     active_today = today_value in days
     cursor = today_value if active_today else today_value - timedelta(days=1)
     current = 0
@@ -2671,6 +2690,7 @@ def check_answer(card_id, answer_key):
         notice = (
             detect_speech_level_nearmiss(entered, expected, context.get("answer_form", ""))
             or detect_grammar_nearmiss(entered, expected, context.get("pattern", ""))
+            or detect_grammar_word_retry(entered, expected, context.get("hint", ""), context.get("pattern", ""))
         )
         if notice:
             st.session_state["near_miss_feedback"] = {
@@ -2786,7 +2806,25 @@ def detect_grammar_nearmiss(entered, expected, pattern):
 
 
 def detect_grammar_word_retry(entered, expected, hint, pattern):
-    """Legacy lexical-only retry check; intentionally disabled for grammar cards."""
+    """Allow a no-penalty grammar correction when the target word is right."""
+    features = globals().get("_v2_features")
+    if not features or not entered or not expected:
+        return ""
+    matched = False
+    lexical_matcher = getattr(features, "vocab_lexical_word_matches", None)
+    if hint and callable(lexical_matcher):
+        try:
+            matched = lexical_matcher(entered, hint, hint, expected, "")
+        except (TypeError, ValueError, re.error):
+            matched = False
+    # Some grammar answers encode the target as the first Korean eojeol
+    # (e.g. 올 in 올 줄 알았는데), while the pattern itself is stored as hint.
+    if not matched:
+        target_matcher = getattr(features, "grammar_target_word_matches", None)
+        if callable(target_matcher):
+            matched = target_matcher(entered, expected)
+    if matched:
+        return "The target word is correct, but the grammar needs correction. Your answer is kept; revise the grammar and try again. This attempt will not count as incorrect."
     return ""
 
 

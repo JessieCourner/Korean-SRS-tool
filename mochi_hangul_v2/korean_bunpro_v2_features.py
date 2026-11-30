@@ -217,6 +217,20 @@ def vocab_lexical_candidate_forms(base_form, target="", part_of_speech=""):
             )
             for root in roots:
                 add(root, root)
+                # Future attributive forms can carry the lexical verb inside
+                # a grammar phrase: 오다 → 올 줄 알았는데. Treat 올 as the
+                # same vocabulary target in both the expected and entered
+                # answer, so a learner can correct the ending without an SRS
+                # penalty when the verb itself is already right.
+                root_code = ord(root[-1]) - 0xAC00 if root else -1
+                root_final = root_code % 28 if root_code >= 0 else -1
+                if root_final == 0:
+                    add(_add_final(root, 8), root)
+                elif root_final == 8:
+                    # ㄹ-stems keep the same surface before -(으)ㄹ.
+                    add(root, root)
+                elif root_final > 0:
+                    add(root + "을", root)
                 if root.endswith("시"):
                     add(root[:-1] + "세요", root[:-1])
                     add(root[:-1] + "셨어요", root[:-1])
@@ -449,26 +463,111 @@ def vocab_lexical_word_matches(user_answer, base_form, target, correct_answer=""
     return vocab_lexical_match_info(user_answer, base_form, target, correct_answer, part_of_speech) is not None
 
 
+def vocab_lexical_input_match_info(user_answer, base_form, target, part_of_speech=""):
+    """Find the card's lexical target in the learner's text without grading grammar."""
+    raw = str(user_answer or "")
+    if not raw.strip():
+        return None
+    # Treat the learner's text as the comparison side so the target can still be
+    # recognized when the stored example uses an approved synonym or paraphrase.
+    info = vocab_lexical_match_info(raw, base_form, target, raw, part_of_speech)
+    if info:
+        return info
+    # Preserve exact recognition for Korean initialism cards such as ㅋㅋㅋ and ㄱㅅ,
+    # whose compatibility jamo are not syllables and therefore are not in the
+    # inflection matcher above.
+    jamo_targets = re.findall(r"[ㄱ-ㅎㅏ-ㅣ]+", str(target or ""))
+    raw_text = str(raw)
+    for jamo in sorted(set(jamo_targets), key=len, reverse=True):
+        start = raw_text.find(jamo)
+        if start >= 0:
+            return {"start": start, "end": start + len(jamo), "lexical_end": start + len(jamo),
+                    "expected_start": start, "expected_end": start + len(jamo),
+                    "expected_lexical_end": start + len(jamo)}
+    return None
+
+
+def vocab_lexical_input_word_matches(user_answer, base_form, target, part_of_speech=""):
+    return vocab_lexical_input_match_info(user_answer, base_form, target, part_of_speech) is not None
+
+
 def vocab_retry_answer_markup(user_answer, base_form, target, correct_answer, part_of_speech=""):
     """Show the answer in place, coloring recognized words and the part to revise."""
     raw = str(user_answer or "")
     info = vocab_lexical_match_info(raw, base_form, target, correct_answer, part_of_speech)
+    independent_target = False
+    if not info:
+        info = vocab_lexical_input_match_info(raw, base_form, target, part_of_speech)
+        independent_target = info is not None
     if not info:
         return f'<span class="answer-part-wrong">{escape(raw)}</span>'
     before = raw[:info["start"]]
     word = raw[info["start"]:info["lexical_end"]]
     after = raw[info["lexical_end"]:]
-    expected_before_end = info["expected_start"]
-    expected_after_start = info["expected_lexical_end"]
-    expected_before = str(correct_answer or "")[:expected_before_end]
-    expected_after = str(correct_answer or "")[expected_after_start:]
-    before_class = "answer-part-correct" if before == expected_before else "answer-part-wrong"
-    after_class = "answer-part-correct" if after == expected_after else "answer-part-wrong"
+    if independent_target:
+        before_class = after_class = "answer-part-wrong"
+    else:
+        expected_before_end = info["expected_start"]
+        expected_after_start = info["expected_lexical_end"]
+        expected_before = str(correct_answer or "")[:expected_before_end]
+        expected_after = str(correct_answer or "")[expected_after_start:]
+        before_class = "answer-part-correct" if before == expected_before else "answer-part-wrong"
+        after_class = "answer-part-correct" if after == expected_after else "answer-part-wrong"
     return (
         f'<span class="{before_class}">{escape(before)}</span>'
         f'<span class="answer-part-correct">{escape(word)}</span>'
         f'<span class="{after_class}">{escape(after)}</span>'
     )
+
+
+def is_grammar_vocab_card(card):
+    """Identify grammar-point cards stored in the vocabulary review table."""
+    def field(name):
+        if hasattr(card, "get"):
+            return card.get(name)
+        try:
+            return card[name]
+        except (KeyError, IndexError, TypeError):
+            return None
+
+    pos = str(field("part_of_speech") or "").casefold()
+    card_type = str(field("card_type") or "").casefold()
+    target = str(field("target") or "").strip()
+    return (
+        "grammar" in pos
+        or "grammar" in card_type
+        or target.startswith(("~", "-", "V/A", "V +", "A +", "N +"))
+    )
+
+
+def grammar_target_word_matches(user_answer, correct_answer):
+    """Check that an Anki grammar-card retry keeps the same first Korean word.
+
+    Grammar cards often store a grammar pattern in ``base_form`` rather than a
+    lexical lemma. In those cards the first Korean eojeol in the blank answer
+    is the lexical choice (for example, 올 in ``올 줄 알았는데``). Matching it
+    allows the learner to repair only the grammar without taking an SRS penalty.
+    """
+    entered_words = re.findall(r"[가-힣]+", str(user_answer or ""))
+    expected_words = re.findall(r"[가-힣]+", str(correct_answer or ""))
+    return bool(entered_words and expected_words and entered_words[0] == expected_words[0])
+
+
+def grammar_target_retry_answer_markup(user_answer, correct_answer):
+    """Color the shared correct grammar prefix green and only the changed tail red."""
+    raw = str(user_answer or "")
+    expected = str(correct_answer or "")
+    if not raw:
+        return ""
+    common = 0
+    while common < min(len(raw), len(expected)) and raw[common] == expected[common]:
+        common += 1
+    if common:
+        return (
+            f'<span class="answer-part-correct">{escape(raw[:common])}</span>'
+            f'<span class="answer-part-wrong">{escape(raw[common:])}</span>'
+        )
+    return f'<span class="answer-part-wrong">{escape(raw)}</span>'
 
 
 def install_v2(namespace):
@@ -1276,6 +1375,33 @@ def install_v2(namespace):
                 continue
             final_forms = word_forms(words[-1])
             phrase_candidates.extend(" ".join(words[:-1] + [form]) for form in final_forms)
+            # For verb glosses, inflect the verb at the start of the phrase as
+            # well. This maps 반죽을 밀다 / “roll the dough” to “rolled the
+            # dough”, rather than to the unrelated noun modifier “rolling” in
+            # “rolling pin”.
+            # The gloss itself may list a verbal phrase even when the card's
+            # POS metadata is imperfect (e.g. 고생하다: "to suffer hardship;
+            # have a hard time"). Inflect the phrase's leading verb so
+            # "had a hard time" is highlighted as one learning cue, rather
+            # than marking only "had" via the lexical-head fallback.
+            if len(words) > 1:
+                phrase_candidates.extend(
+                    " ".join([form] + words[1:]) for form in word_forms(words[0])
+                )
+            # A Korean purpose answer in -(으)러 corresponds to the purpose
+            # clause inside English such as “go to the salon to get a haircut”.
+            # Remove the gloss's leading “go” so the cue highlights “get a
+            # haircut”, not the separate “going” verb in the sentence.
+            if answer_hangul.endswith("러"):
+                purpose_phrase = re.sub(r"^go\s+(?:and\s+)?", "", part, flags=re.IGNORECASE).strip()
+                if purpose_phrase and purpose_phrase != part:
+                    phrase_candidates.append(purpose_phrase)
+                    purpose_words = purpose_phrase.split()
+                    if len(purpose_words) > 1 and "verb" in pos_text:
+                        phrase_candidates.extend(
+                            " ".join([form] + purpose_words[1:])
+                            for form in word_forms(purpose_words[0])
+                        )
         phrase_matches = []
         for candidate in phrase_candidates:
             match = phrase_pattern(candidate).search(raw)
@@ -1406,16 +1532,20 @@ def install_v2(namespace):
             correct = vocab_answer_is_correct(user_answer, card["base_form"], card["answer"])
             part_of_speech = str(card["part_of_speech"] or "").casefold()
             card_type = str(card["card_type"] or "").casefold()
-            is_lexical_vocab = (
-                "grammar" not in part_of_speech and "grammar" not in card_type
-                and not str(card["target"] or "").strip().startswith(("~", "-"))
-            )
-            if not correct and is_lexical_vocab and lexical_matcher(
-                user_answer, card["base_form"], card["target"], card["answer"], card["part_of_speech"]
-            ):
-                st.session_state["vocab_free_retry_card"] = str(card_id)
-                st.session_state["vocab_grammar_peek_card"] = None
-                return
+            if not correct:
+                # Every card in the vocabulary review table gets the same
+                # target-word check: correct lexeme + wrong grammar means a
+                # free correction retry, with no SRS or streak update.
+                lexical_retry = vocab_lexical_input_word_matches(
+                    user_answer, card["base_form"], card["target"], card["part_of_speech"]
+                )
+                grammar_retry = is_grammar_vocab_card(card) and grammar_target_word_matches(
+                    user_answer, card["answer"]
+                )
+                if lexical_retry or grammar_retry:
+                    st.session_state["vocab_free_retry_card"] = str(card_id)
+                    st.session_state["vocab_grammar_peek_card"] = None
+                    return
             old_level = max(0, int(card["progress_level"] or 0))
             new_level = min(namespace["SRS_MAX_LEVEL"], old_level + 1) if correct else max(0, old_level - 1)
             now_dt = datetime.now()
@@ -1424,6 +1554,18 @@ def install_v2(namespace):
             now = now_dt.isoformat(timespec="seconds")
             conn.execute("""UPDATE v2_vocab_progress SET level=?,next_review=?,last_review=?,
                 reviews=reviews+1,mastered=? WHERE card_id=?""", (new_level, due.isoformat(timespec="seconds"), now, int(new_level >= namespace["SRS_MAX_LEVEL"]), card_id))
+            # Vocabulary answers count toward the same study streak as grammar
+            # reviews. Free grammar-correction retries return above and do not
+            # increment either SRS history or activity.
+            activity_day = namespace["today"]()
+            conn.execute(
+                "INSERT OR IGNORE INTO study_activity(day,lessons,reviews,last_activity) VALUES(?,?,?,?)",
+                (activity_day, 0, 0, now),
+            )
+            conn.execute(
+                "UPDATE study_activity SET reviews=reviews+1,last_activity=? WHERE day=?",
+                (now, activity_day),
+            )
             conn.commit()
             st.session_state.setdefault("_vocab_review_card_cache", {})[str(card_id)] = dict(card)
         finally:
@@ -1543,10 +1685,15 @@ def install_v2(namespace):
             if result["correct"]:
                 answer_markup = f'<span class="answer-part-correct">{escape(str(result["user_answer"]))}</span>'
             else:
-                answer_markup = vocab_retry_answer_markup(
-                    result["user_answer"], card["base_form"], card["target"],
-                    result["correct_answer"], card["part_of_speech"]
-                )
+                if is_grammar_vocab_card(card):
+                    answer_markup = grammar_target_retry_answer_markup(
+                        result["user_answer"], result["correct_answer"]
+                    )
+                else:
+                    answer_markup = vocab_retry_answer_markup(
+                        result["user_answer"], card["base_form"], card["target"],
+                        result["correct_answer"], card["part_of_speech"]
+                    )
             answered = escape(str(card["prompt"])).replace("___", f'<span class="answer-result-value">{answer_markup}</span>', 1)
             st.markdown(f'<div class="review-question-paper"><div class="review-prompt">{answered}</div><div class="review-translation">{highlight_translation(card["translation"], card["target_translation"], card["answer"], card["base_form"], card["part_of_speech"])}</div></div>', unsafe_allow_html=True)
             if not result["correct"]:
@@ -1586,10 +1733,16 @@ def install_v2(namespace):
         blank_content = ""
         retry_note = ""
         if retry_active:
-            typed_markup = vocab_retry_answer_markup(
-                st.session_state.get(key, ""), card["base_form"], card["target"],
-                card["answer"], card["part_of_speech"]
-            )
+            grammar_target_retry = is_grammar_vocab_card(card)
+            if grammar_target_retry:
+                typed_markup = grammar_target_retry_answer_markup(
+                    st.session_state.get(key, ""), card["answer"]
+                )
+            else:
+                typed_markup = vocab_retry_answer_markup(
+                    st.session_state.get(key, ""), card["base_form"], card["target"],
+                    card["answer"], card["part_of_speech"]
+                )
             blank_content = f'<span class="inline-answer-feedback">{typed_markup}</span>'
             all_lexical_forms = globals()["vocab_lexical_candidate_forms"](
                 card["base_form"], card["target"], card["part_of_speech"]
@@ -1603,6 +1756,7 @@ def install_v2(namespace):
                 "correct_answer": str(card["answer"]),
                 "lexical_hint": str(card["base_form"]),
                 "grammar_retry": True,
+                "grammar_target_retry": grammar_target_retry,
                 "lexical_forms": lexical_forms,
             }
             retry_note = ('<div class="review-retry-hint">The target word is correct. '
