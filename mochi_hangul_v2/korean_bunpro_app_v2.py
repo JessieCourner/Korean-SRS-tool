@@ -2665,18 +2665,13 @@ def check_answer(card_id, answer_key):
     entered = normalize(user_answer)
     if entered.casefold() != expected.casefold():
         context = st.session_state.setdefault("_review_card_context", {}).get(card_id, {})
-        # Offer unlimited, penalty-free corrections only when the lexical word
-        # is recognizable and the mismatch is in its grammar/speech form.
-        word_notice = detect_grammar_word_retry(
-            entered, expected, context.get("hint", ""), context.get("pattern", "")
+        # Grammar cards get a free retry only for the two intentional
+        # near-miss cases: speech level or a related grammar construction.
+        # A shared lexical beginning alone is not enough to avoid an SRS error.
+        notice = (
+            detect_speech_level_nearmiss(entered, expected, context.get("answer_form", ""))
+            or detect_grammar_nearmiss(entered, expected, context.get("pattern", ""))
         )
-        notice = ""
-        if word_notice:
-            notice = (
-                detect_speech_level_nearmiss(entered, expected, context.get("answer_form", ""))
-                or detect_grammar_nearmiss(entered, expected, context.get("pattern", ""))
-                or word_notice
-            )
         if notice:
             st.session_state["near_miss_feedback"] = {
                 "card_id": card_id,
@@ -2736,7 +2731,24 @@ def detect_speech_level_nearmiss(entered, expected, required):
 
     submitted_stem, submitted_level = stem_level(entered)
     expected_stem, expected_level = stem_level(expected)
-    if submitted_stem and expected_stem and submitted_stem == expected_stem and expected_level:
+
+    def contracted_stem_forms(stem):
+        forms = {stem}
+        if not stem:
+            return forms
+        code = ord(stem[-1]) - 0xAC00
+        if not 0 <= code < 11172 or code % 28:
+            return forms
+        initial, medial, final = code // 588, (code % 588) // 28, code % 28
+        reverse_vowels = {1: (0,), 6: (20,), 9: (8,), 10: (8, 11), 14: (13, 4), 4: (18,)}
+        for vowel in reverse_vowels.get(medial, ()):
+            forms.add(stem[:-1] + chr(0xAC00 + initial * 588 + vowel * 28 + final))
+        return forms
+
+    same_lexical_stem = bool(
+        contracted_stem_forms(submitted_stem) & contracted_stem_forms(expected_stem)
+    )
+    if submitted_stem and expected_stem and same_lexical_stem and expected_level:
         if not submitted_level and submitted_stem == entered:
             submitted_level = "plain/casual"
         if submitted_level and submitted_level != expected_level:
@@ -2774,34 +2786,7 @@ def detect_grammar_nearmiss(entered, expected, pattern):
 
 
 def detect_grammar_word_retry(entered, expected, hint, pattern):
-    """Offer one free retry when the lexical base is recognizable but the ending differs."""
-    pattern_text = str(pattern or "").strip().lower()
-    if not pattern_text or pattern_text in {"onomatopoeia", "mimetic words", "vocabulary"}:
-        return ""
-    hint_text = re.sub(r"(?i)^base\s+forms?:\s*", "", str(hint or "").strip())
-    hint_match = re.search(r"[가-힣]+", hint_text)
-    if not hint_match:
-        return ""
-    lemma = hint_match.group(0)
-    stem = lemma[:-1] if lemma.endswith("다") and len(lemma) > 1 else lemma
-    if not stem:
-        return ""
-    entered_match = re.search(r"[가-힣]+", entered)
-    expected_match = re.search(r"[가-힣]+", expected)
-    if not entered_match or not expected_match:
-        return ""
-    typed, correct = entered_match.group(0), expected_match.group(0)
-    shared = 0
-    for left, right in zip(typed, correct):
-        if left != right:
-            break
-        shared += 1
-    # Require a two-syllable lexical match where possible. A single shared
-    # initial syllable is too weak to conclude that the learner chose the
-    # same word (e.g. two unrelated words beginning with 가).
-    threshold = min(2, len(stem))
-    if shared >= threshold and stem.startswith(correct[:shared]) and stem.startswith(typed[:shared]):
-        return "The target word looks right. Adjust the grammar form and try once more; this retry is not counted as an error. You can open the grammar hint below."
+    """Legacy lexical-only retry check; intentionally disabled for grammar cards."""
     return ""
 
 
@@ -2856,6 +2841,56 @@ def mount_inline_answer(slot_id, marker_id, input_label, feedback=None):
             return String(value || '').replace(/&/g, '&amp;').replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;').replace(/\"/g, '&quot;').replace(/'/g, '&#39;');
         }}
+        function compactHangul(value) {{
+            const chars = Array.from(String(value || ''));
+            const compact = [], positions = [];
+            chars.forEach((char, index) => {{
+                if (/[가-힣]/.test(char)) {{ compact.push(char); positions.push(index); }}
+            }});
+            return {{ chars, compact: compact.join(''), positions }};
+        }}
+        function findHangulForm(value, form) {{
+            const data = compactHangul(value);
+            const index = data.compact.indexOf(form);
+            if (index < 0) return null;
+            return {{ data, index }};
+        }}
+        function lexicalRetryMarkup(raw, expected) {{
+            const forms = Array.isArray(feedbackData.lexical_forms) ? feedbackData.lexical_forms : [];
+            const inputMatches = [], expectedMatches = [];
+            forms.forEach(function(item) {{
+                const form = String(item.form || '');
+                const inputMatch = findHangulForm(raw, form);
+                const expectedMatch = findHangulForm(expected, form);
+                const lexicalLength = Math.max(1, Number(item.lexical_length || 1));
+                const span = function(match) {{
+                    const endAt = Math.min(match.index + lexicalLength, match.data.positions.length) - 1;
+                    return {{ start: match.data.positions[match.index], lexicalEnd: match.data.positions[endAt] + 1 }};
+                }};
+                if (inputMatch) inputMatches.push({{ span: span(inputMatch), score: lexicalLength }});
+                if (expectedMatch) expectedMatches.push({{ span: span(expectedMatch), score: lexicalLength }});
+            }});
+            let best = null;
+            inputMatches.forEach(function(inputMatch) {{
+                expectedMatches.forEach(function(expectedMatch) {{
+                    const score = Math.min(inputMatch.score, expectedMatch.score);
+                    if (!best || score > best.score) best = {{ inputSpan: inputMatch.span, expectedSpan: expectedMatch.span, score }};
+                }});
+            }});
+            if (!best) return '';
+            const chars = Array.from(raw), expectedChars = Array.from(expected);
+            const a = best.inputSpan, b = best.expectedSpan;
+            const before = chars.slice(0, a.start).join('');
+            const word = chars.slice(a.start, a.lexicalEnd).join('');
+            const after = chars.slice(a.lexicalEnd).join('');
+            const expectedBefore = expectedChars.slice(0, b.start).join('');
+            const expectedAfter = expectedChars.slice(b.lexicalEnd).join('');
+            const beforeClass = before === expectedBefore ? 'answer-part-correct' : 'answer-part-wrong';
+            const afterClass = after === expectedAfter ? 'answer-part-correct' : 'answer-part-wrong';
+            return '<span class="' + beforeClass + '">' + escapeHtml(before) + '</span>' +
+                '<span class="answer-part-correct">' + escapeHtml(word) + '</span>' +
+                '<span class="' + afterClass + '">' + escapeHtml(after) + '</span>';
+        }}
         function feedbackMarkup(rawValue) {{
             const raw = String(rawValue || '');
             const expected = String(feedbackData.correct_answer || '');
@@ -2863,6 +2898,11 @@ def mount_inline_answer(slot_id, marker_id, input_label, feedback=None):
             const normalize = value => String(value || '').trim().replace(/\\s+/g, ' ').toLocaleLowerCase();
             if (normalize(raw) === normalize(expected))
                 return '<span class="answer-part-correct">' + escapeHtml(raw) + '</span>';
+            if (feedbackData.grammar_retry) {{
+                const lexicalMarkup = lexicalRetryMarkup(raw, expected);
+                if (lexicalMarkup) return lexicalMarkup;
+                return '<span class="answer-part-wrong">' + escapeHtml(raw) + '</span>';
+            }}
             const compact = value => String(value || '').replace(/\\s+/g, '');
             const rawCompact = compact(raw), expectedCompact = compact(expected);
             let split = 0;
@@ -2881,6 +2921,24 @@ def mount_inline_answer(slot_id, marker_id, input_label, feedback=None):
                 let common = 0;
                 while (common < left.length && common < right.length && left[common] === right[common]) common++;
                 if ((left.slice(0, common).join('').match(/[가-힣]/g) || []).length >= 2) split = common;
+            }}
+            // A grammar retry has already been verified server-side as the same
+            // vocabulary lemma in a different inflection. Compare its lexical
+            // onset with the base form even when Korean vowel changes make it
+            // differ from the expected surface (e.g. 흐린 vs 흐려서).
+            if (!split && feedbackData.grammar_retry) {{
+                let root = hint;
+                if (root.endsWith('다') && root.length > 1) root = root.slice(0, -1);
+                const left = Array.from(raw), right = Array.from(root);
+                let common = 0;
+                while (common < left.length && common < right.length && left[common] === right[common]) common++;
+                if (common >= 1) {{
+                    let syllables = 0;
+                    for (let i = 0; i < left.length; i++) {{
+                        if (/[가-힣]/.test(left[i])) syllables++;
+                        if (syllables >= common) {{ split = i + 1; break; }}
+                    }}
+                }}
             }}
             if (split) {{
                 const chars = Array.from(raw);
@@ -3601,7 +3659,15 @@ def page_dashboard():
                AND (reviews.due_at<=? OR (reviews.due_at IS NULL AND (reviews.next_review<=? OR reviews.last_review IS NULL)))
                AND lessons.status IN ('available','studying')) AS due,
           (SELECT COUNT(*) FROM reviews WHERE active=1 AND retired=0) AS active,
-          (SELECT COUNT(*) FROM reviews WHERE active=1 AND retired=0 AND level>=8) AS mastered
+          (SELECT COUNT(*) FROM reviews JOIN cards ON cards.id=reviews.card_id
+             JOIN lessons ON lessons.id=cards.lesson_id
+             WHERE reviews.active=1 AND reviews.retired=0
+               AND (reviews.level>=8 OR EXISTS (
+                   SELECT 1 FROM manual_mastery m
+                   WHERE m.item_kind='grammar_lesson'
+                     AND m.item_id=CAST(lessons.lesson_number AS TEXT)
+                     AND m.mastered=1
+               ))) AS mastered
     """, (datetime.now().isoformat(timespec="seconds"), today()))
     due = summary["due"]
     active = summary["active"]
@@ -3611,39 +3677,48 @@ def page_dashboard():
         (SELECT COUNT(*) FROM v2_vocab_daily_selection d JOIN v2_vocab_progress v ON v.card_id=d.card_id
          WHERE d.study_date<=? AND v.reviews=0) AS fresh""", (datetime.now().isoformat(timespec="seconds"), today()))
 
-    # Make the two review actions the first decision on the dashboard.
-    st.markdown("#### Start your review")
-    review_col, vocab_col = st.columns(2, gap="large")
-    with review_col:
-        with st.container(key="dashboard_grammar_review_card", border=True):
-            st.markdown("### 📖 Grammar")
-            st.caption(f"{due} cards due" if due else "No grammar cards due right now")
-            st.button("Start grammar review", key="dashboard_review_top", type="primary", use_container_width=True, on_click=open_review)
-    with vocab_col:
-        with st.container(key="dashboard_vocabulary_review_card", border=True):
-            st.markdown("### 🗂️ Vocabulary")
-            st.caption(f"{vocab_summary['due']} due reviews · {vocab_summary['fresh']} new words for today")
-            st.button("Start vocabulary review", key="v2_dashboard_vocab_review", type="primary", use_container_width=True, on_click=go_vocab_review)
-            st.button("Find or add words", key="v2_dashboard_vocab_add", use_container_width=True, on_click=go_vocab_review)
+    vocab_totals = one("""SELECT COUNT(*) AS total,
+        SUM(CASE WHEN COALESCE(v.mastered,0)=1
+            OR EXISTS (SELECT 1 FROM manual_mastery m
+                       WHERE m.item_kind='vocab_pack' AND m.item_id=c.pack_id AND m.mastered=1)
+            OR EXISTS (SELECT 1 FROM manual_mastery m
+                       WHERE m.item_kind='vocab_word'
+                         AND m.item_id=(c.pack_id || ':' || c.target) AND m.mastered=1)
+            THEN 1 ELSE 0 END) AS mastered
+        FROM v2_vocab_cards c LEFT JOIN v2_vocab_progress v ON v.card_id=c.id""")
+    vocabulary_total = int(vocab_totals["total"] or 0)
+    vocabulary_mastered = int(vocab_totals["mastered"] or 0)
+    overall_total = active + vocabulary_total
+    overall_mastered = mastered + vocabulary_mastered
+    overall_ratio = overall_mastered / overall_total if overall_total else 0
+    total_today = due + int(vocab_summary["due"] or 0) + int(vocab_summary["fresh"] or 0)
+    quest_tracker = active_item("tracker")
+    quest_icon = quest_tracker["icon"] if quest_tracker else "🍡"
+    st.markdown(f'''<div class="quest-card overall-learning-card">
+        <div class="quest-title"><span>🍡 Overall learning progress</span><span>{overall_mastered:,} / {overall_total:,} mastered</span></div>
+        <div class="quest-track" role="progressbar" aria-label="Overall learning progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{overall_ratio * 100:.1f}">
+            <div class="quest-fill" style="width:{overall_ratio * 100:.1f}%"></div>
+            <div class="progress-mascot" style="left:clamp(0px,calc({overall_ratio * 100:.1f}% - 19px),calc(100% - 38px))">{quest_icon}</div>
+        </div>
+        <div class="quest-caption">{total_today:,} cards in today's combined review and learning queue</div>
+    </div>''', unsafe_allow_html=True)
 
-    a, b, c = st.columns(3)
-    a.metric("Due reviews", due + vocab_summary["due"])
-    b.metric("Active cards", active)
-    c.metric("Mastered cards", mastered)
+    # Keep the practice choices together while showing progress as one total.
+    st.markdown("#### Start a review")
+    with st.container(key="dashboard_review_actions", border=True):
+        st.caption("Choose a practice area. Your progress summary above combines both.")
+        review_col, vocab_col = st.columns(2, gap="large")
+        with review_col:
+            st.button("📖 Start grammar review", key="dashboard_review_top", type="primary", use_container_width=True, on_click=open_review)
+        with vocab_col:
+            st.button("🗂️ Start vocabulary review", key="v2_dashboard_vocab_review", type="primary", use_container_width=True, on_click=go_vocab_review)
+            st.button("Find or add words", key="v2_dashboard_vocab_add", use_container_width=True, on_click=go_vocab_review)
     current_streak = streak_info()
     streak_status = "Your flame is lit today — keep it glowing!" if current_streak["active_today"] else "Study today to keep the flame glowing."
     st.markdown(
         f'''<div class="streak-card"><div class="streak-main"><span class="streak-fire">🔥</span><span>{current_streak['current']} day streak</span></div><div class="streak-meta"><b>Best: {current_streak['best']} days</b><br>{streak_status}</div></div>''',
         unsafe_allow_html=True,
     )
-    if due:
-        st.markdown(
-            f"<div class='cute-note'>📝 <b>{due} cards are waiting in Review.</b> "
-            "Newly added cards are included here even before their first rating.</div>",
-            unsafe_allow_html=True,
-        )
-    else:
-        st.caption("No cards are waiting in Review right now.")
     st.header("Today's new lessons")
     todays = daily_lessons()
     lesson_request = None

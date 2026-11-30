@@ -41,6 +41,436 @@ EXTRA_FRAME_STYLES = {
 EXTRA_TRACKER_COLORS = {"tracker_leaf": "#8bc79c"}
 
 
+def _hangul_compact(text):
+    """Return Hangul syllables and their offsets in the original text."""
+    raw = str(text or "")
+    positions = [index for index, char in enumerate(raw) if "가" <= char <= "힣"]
+    return "".join(raw[index] for index in positions), positions
+
+
+def _add_final(stem, final):
+    if not stem:
+        return stem
+    code = ord(stem[-1]) - 0xAC00
+    if not 0 <= code < 11172 or code % 28:
+        return stem
+    return stem[:-1] + chr(ord(stem[-1]) + final)
+
+
+def _remove_final(stem, final):
+    if not stem:
+        return stem
+    code = ord(stem[-1]) - 0xAC00
+    if not 0 <= code < 11172 or code % 28 != final:
+        return stem
+    return stem[:-1] + chr(ord(stem[-1]) - final)
+
+
+def _replace_medial(stem, medial):
+    if not stem:
+        return stem
+    code = ord(stem[-1]) - 0xAC00
+    if not 0 <= code < 11172 or code % 28:
+        return stem
+    initial, final = code // 588, code % 28
+    return stem[:-1] + chr(0xAC00 + initial * 588 + medial * 28 + final)
+
+
+def vocab_lexical_candidate_forms(base_form, target="", part_of_speech=""):
+    """Generate conservative surface forms for the card's Korean lexeme.
+
+    These forms support vocabulary retry only. A retry is offered only when
+    the learner's text and expected answer both contain a recognized form of
+    the same lexical target.
+    """
+    candidates = {}
+
+    def add(surface, lexical_surface=None):
+        surface = "".join(re.findall(r"[가-힣]", str(surface or "")))
+        lexical_surface = "".join(re.findall(r"[가-힣]", str(lexical_surface or surface)))
+        if not surface or not lexical_surface:
+            return
+        length = min(len(surface), len(lexical_surface))
+        candidates[surface] = max(candidates.get(surface, 0), length)
+
+    words = []
+    for value in (base_form, target):
+        for word in re.findall(r"[가-힣]+", str(value or "")):
+            if word not in words:
+                words.append(word)
+            if word.startswith("얘기"):
+                spelling_variant = "이야기" + word[len("얘기"):]
+                if spelling_variant not in words:
+                    words.append(spelling_variant)
+    for word in list(words):
+        if word.endswith("한"):
+            words.append(word[:-1] + "하다")
+        if word.endswith("히다") and len(word) > 2:
+            words.append(word[:-2] + "다")
+        if word == "높이":
+            words.append("높다")
+        if word.endswith("적") and len(word) > 1:
+            words.append(word[:-1] + "하다")
+        if word == "밤새다":
+            words.extend(("밤새우다", "새우다"))
+        if word.endswith("해요") and len(word) > 2:
+            words.append(word[:-2] + "하다")
+        if word.endswith("돼요") and len(word) > 2:
+            words.append(word[:-2] + "되다")
+        if word.endswith("춰요") and len(word) > 2:
+            words.append(word[:-2] + "추다")
+
+    for word in words:
+        add(word, word)
+        # Established orthographic variants used in the deck.
+        if word == "얘기":
+            add("이야기", "이야기")
+        elif word == "이야기":
+            add("얘기", "얘기")
+        if word.endswith("다") and len(word) > 1:
+            stem = word[:-1]
+            roots = {stem}
+            # Common vowel contractions: 마시다→마셔-, 오다→와-, 주다→줘-, 쓰다→써-.
+            if stem:
+                code = ord(stem[-1]) - 0xAC00
+                if 0 <= code < 11172:
+                    medial = (code % 588) // 28
+                    contracted = {20: 6, 8: 9, 13: 14, 11: 10}.get(medial)
+                    if contracted is not None:
+                        roots.add(_replace_medial(stem, contracted))
+                    elif medial == 18:
+                        previous_vowel = -1
+                        if len(stem) > 1:
+                            prev_code = ord(stem[-2]) - 0xAC00
+                            if 0 <= prev_code < 11172:
+                                previous_vowel = (prev_code % 588) // 28
+                        roots.add(_replace_medial(stem, 0 if previous_vowel in (0, 8) else 4))
+                    elif medial == 0 and stem.endswith("하"):
+                        roots.add(_replace_medial(stem, 1))
+
+            # Curated irregulars whose surface stem changes before endings.
+            last_code = ord(stem[-1]) - 0xAC00 if stem else -1
+            final = last_code % 28 if last_code >= 0 else -1
+            pos_text = str(part_of_speech or "").casefold()
+            regular_b = {"좁", "잡", "입", "씹", "굽", "뽑"}
+            if final == 17 and (
+                stem in {
+                "돕", "곱", "춥", "덥", "쉽", "어렵", "가깝", "무겁", "가볍",
+                "아름답", "귀엽", "맵", "굽", "줍", "밉", "부끄럽", "시끄럽",
+                "그립", "반갑", "외롭", "새롭", "즐겁", "더럽", "두렵", "어지럽",
+                "고맙", "부드럽", "자연스럽", "괴롭", "고통스럽", "날카롭", "부럽",
+                "놀랍", "차갑", "안타깝", "아쉽", "자랑스럽", "즐겁", "무섭", "어둡",
+                "자유롭", "힘겹", "흥미롭", "걱정스럽", "해롭", "번거롭", "만족스럽",
+                "사랑스럽", "고급스럽", "얄밉", "이롭", "싱겁", "무덥", "짜증스럽",
+                "촌스럽", "미끄럽", "뜨겁", "두껍", "고집스럽", "불친절하",
+            }
+                or ("adjective" in pos_text and stem not in regular_b)
+                or (stem in {"눕", "줍", "돕", "걷"} and "verb" in pos_text)
+            ):
+                open_stem = _remove_final(stem, 17)
+                roots.update((open_stem + "워", open_stem + "와"))
+                add(open_stem + "운", open_stem)
+                add(open_stem + "울", open_stem)
+            if final == 7 and stem in {"듣", "걷", "묻", "깨닫", "싣", "일컫"}:
+                irregular_root = _add_final(_remove_final(stem, 7), 8)  # ㄷ→ㄹ
+                roots.add(irregular_root)
+                roots.update((irregular_root + "어", irregular_root + "아"))
+            if final == 19 and any(stem.endswith(x) for x in ("짓", "낫", "잇", "붓", "긋", "젓")):
+                irregular_ㅅ = next(x for x in ("짓", "낫", "잇", "붓", "긋", "젓") if stem.endswith(x))
+                roots.add(stem[:-len(irregular_ㅅ)] + _remove_final(irregular_ㅅ, 19))
+            if stem == "푸":
+                roots.add("퍼")
+            if stem.endswith("르") and len(stem) > 1:
+                prefix = stem[:-1]
+                vowel = -1
+                code = ord(prefix[-1]) - 0xAC00
+                if 0 <= code < 11172:
+                    vowel = (code % 588) // 28
+                changed = _add_final(prefix, 8)
+                roots.add(changed + ("라" if vowel in (0, 8) else "러"))
+            irregular_ㅎ = {
+                "그렇": "그래", "이렇": "이래", "저렇": "저래", "어떻": "어때",
+                "하얗": "하얘", "빨갛": "빨개", "파랗": "파래", "노랗": "노래",
+                "까맣": "까매", "누렇": "누래",
+            }
+            if stem in irregular_ㅎ:
+                roots.add(irregular_ㅎ[stem])
+            if final == 27 and len(stem) > 1:  # ㅎ drops in adjectival forms
+                roots.add(_remove_final(stem, 27))
+
+            # Pronoun contractions are common answers to grammar cards.
+            pronoun_forms = {
+                "너": ("너는", "넌", "네가", "니가", "너를", "널", "너에게", "네게"),
+                "나": ("나는", "난", "내가", "나를", "날", "나에게", "내게"),
+                "저": ("저는", "전", "제가", "저를", "절", "저에게", "제게"),
+            }
+            for pronoun, forms in pronoun_forms.items():
+                if stem == pronoun:
+                    for form in forms:
+                        add(form, form)
+
+            endings = (
+                "다", "고", "면", "으면", "어", "아", "여", "요", "어요", "아요",
+                "었어요", "았어요", "어서", "아서", "서", "어도", "아도", "지만", "는데",
+                "은데", "니까", "으니까", "려고", "으려고", "러", "으러", "도록",
+                "자마자", "기", "며", "면서", "고서", "던", "던가", "봤자",
+            )
+            for root in roots:
+                add(root, root)
+                if root.endswith("시"):
+                    add(root[:-1] + "세요", root[:-1])
+                    add(root[:-1] + "셨어요", root[:-1])
+                for ending in endings:
+                    add(root + ending, root)
+                # Frequent past-tense and contracted forms. Korean past
+                # contractions alter the stem itself (가다→갔어요,
+                # 마시다→마셨어요, 배우다→배웠어요), so simple suffix
+                # concatenation cannot recognize the same vocabulary item.
+                past_stems = set()
+                last_code = ord(root[-1]) - 0xAC00 if root else -1
+                medial = (last_code % 588) // 28 if last_code >= 0 else -1
+                final = last_code % 28 if last_code >= 0 else -1
+                irregular_d = {"듣", "걷", "묻", "깨닫", "싣", "일컫"}
+                irregular_b = {
+                    "돕", "곱", "춥", "덥", "쉽", "어렵", "가깝", "무겁", "가볍",
+                    "아름답", "귀엽", "맵", "굽", "줍", "밉", "부끄럽", "시끄럽",
+                    "그립", "반갑", "외롭", "새롭", "즐겁", "더럽", "두렵", "어지럽",
+                }
+                irregular_s = {"짓", "낫", "잇", "붓", "긋"}
+                if root.endswith("하"):
+                    past_stems.add(root[:-1] + "했")
+                elif root in irregular_d:
+                    past_stems.add(_add_final(_remove_final(root, 7), 8) + "었")
+                elif root in irregular_b:
+                    open_root = _remove_final(root, 17)
+                    past_stems.update((open_root + "웠", open_root + "왔"))
+                elif root in irregular_s:
+                    open_root = _remove_final(root, 19)
+                    past_stems.update((open_root + "았", open_root + "었"))
+                elif root.endswith("르") and len(root) > 1:
+                    prefix = root[:-1]
+                    prefix_code = ord(prefix[-1]) - 0xAC00
+                    prefix_vowel = (prefix_code % 588) // 28
+                    past_stems.add(_add_final(prefix, 8) + ("랐" if prefix_vowel in (0, 8) else "렀"))
+                elif final == 0 and medial in (0, 1, 5, 8):  # common past-tense contractions
+                    past_stems.add(_add_final(root, 20))
+                    if medial == 8:  # 오→와→왔
+                        past_stems.add(_add_final(_replace_medial(root, 9), 20))
+                elif final == 0 and medial == 20:  # ㅣ + 었 → ㅕ
+                    past_stems.add(_add_final(_replace_medial(root, 6), 20))
+                elif final == 0 and medial == 13:  # ㅜ + 었 → ㅝ
+                    past_stems.add(_add_final(_replace_medial(root, 14), 20))
+                elif final == 0 and medial == 18:  # ㅡ contracts to ㅓ/ㅏ
+                    prefix_vowel = -1
+                    if len(root) > 1:
+                        prefix_code = ord(root[-2]) - 0xAC00
+                        prefix_vowel = (prefix_code % 588) // 28
+                    past_stems.add(_add_final(_replace_medial(root, 0 if prefix_vowel in (0, 8) else 4), 20))
+                elif final == 0 and medial in (6, 7, 9, 10, 11):
+                    # Already contracted vowel (e.g. 마셔-, 세-, 봐-).
+                    past_stems.add(_add_final(root, 20))
+                elif final == 0 and medial in (4, 14):  # contracted ㅓ/ㅝ stems
+                    past_stems.add(_add_final(root, 20))
+                else:
+                    past_stems.add(root + ("았" if medial in (0, 8) else "었"))
+                for past in past_stems:
+                    add(past, root)
+                    for ending in ("어요", "습니다", "고", "지만", "을 때", "을 때는", "을 때는", "을", "고서", "더니", "다가", "는데"):
+                        add(past + ending, root)
+                if root in irregular_b:
+                    open_root = _remove_final(root, 17)
+                    for modifier in ("운", "워", "와", "웠", "웠어요", "웠을", "웠을 때"):
+                        add(open_root + modifier, root)
+                if root in irregular_d:
+                    open_root = _add_final(_remove_final(root, 7), 8)
+                    add(open_root + "어", root)
+                    add(open_root + "아", root)
+                if root.endswith("하"):
+                    add(root[:-1] + "합니다", root)
+                # Present, past and future modifiers (some endings attach as a final consonant).
+                code = ord(root[-1]) - 0xAC00 if root else -1
+                final = code % 28 if code >= 0 else -1
+                if final == 0:
+                    add(_add_final(root, 4), _add_final(root, 4))  # -ㄴ
+                    add(_add_final(root, 8), _add_final(root, 8))  # -ㄹ
+                elif final == 8:
+                    add(_add_final(_remove_final(root, 8), 4), _add_final(_remove_final(root, 8), 4))
+                    add(root, root)
+                else:
+                    add(root + "은", root)
+                    add(root + "을", root)
+                if final == 27 and len(root) > 1:
+                    open_root = _remove_final(root, 27)
+                    add(_add_final(open_root, 4), root)
+                if root.endswith("이"):
+                    add(root[:-1] + "예요", root[:-1])
+                add(root + "는", root)
+
+            # If this is a noun target, accept common particles as forms of the same word.
+            pos = str(part_of_speech or "").casefold()
+            if word.endswith("하다") and len(word) > 2:
+                compound_noun = word[:-2]
+                add(compound_noun, compound_noun)
+                for particle in ("이", "가", "을", "를", "은", "는", "에", "의", "로", "으로"):
+                    add(compound_noun + particle, compound_noun)
+                for verbalizer in ("돼", "돼요", "됐어요", "된다", "되는", "될", "시켜", "시켰어요", "드려요", "드렸어요"):
+                    add(compound_noun + verbalizer, compound_noun)
+            if word.endswith("되다") and len(word) > 2:
+                compound_noun = word[:-2]
+                for form in (compound_noun + "이에요", compound_noun + "예요", compound_noun + "돼요", compound_noun + "됐어요", compound_noun + "될", compound_noun + "되는", compound_noun + "로"):
+                    add(form, compound_noun)
+            if word.endswith("나다") and len(word) > 2:
+                compound_noun = word[:-2]
+                for form in (compound_noun + "이 나", compound_noun + "이 났어요", compound_noun + "가 나", compound_noun + "가 났어요"):
+                    add(form, compound_noun)
+                # The auxiliary verb 말다 appears as 마세요 in prohibitions.
+            if word == "말다":
+                for form in ("마", "마세요", "마십시오", "말고", "말지", "말아요"):
+                    add(form, "말")
+            if word == "어찌하다":
+                for form in ("어쩌", "어쩌나", "어쩌죠", "어쩌면"):
+                    add(form, "어쩌")
+            if word.endswith("하다"):
+                adverb_stem = word[:-2]
+                add(adverb_stem + "히", adverb_stem)
+                add(adverb_stem + "이", adverb_stem)
+            if not pos or "noun" in pos or "명사" in pos or not word.endswith("다"):
+                for particle in ("은", "는", "이", "가", "을", "를", "의", "에", "에서", "으로", "로", "와", "과", "도", "만", "에게", "께"):
+                    add(word + particle, word)
+    pos = str(part_of_speech or "").casefold()
+    for word in words:
+        if not word.endswith("다") or "noun" in pos or "명사" in pos:
+            for particle in ("은", "는", "이", "가", "을", "를", "의", "에", "에서", "으로", "로", "와", "과", "도", "만", "에게", "께"):
+                add(word + particle, word)
+    expanded = dict(candidates)
+    # A compound vocabulary item can be split by an object particle in a
+    # natural Korean sentence (꿈꾸다 → 꿈을 꿔요). Add only particle-split
+    # variants of already generated full lexical forms.
+    particles = ("을", "를", "이", "가", "은", "는")
+    for form, lexical_length in list(candidates.items()):
+        if len(form) < 3:
+            continue
+        for boundary in range(1, len(form)):
+            for particle in particles:
+                split_form = form[:boundary] + particle + form[boundary:]
+                expanded[split_form] = max(expanded.get(split_form, 0), min(len(split_form), lexical_length + 1))
+    return [{"form": form, "lexical_length": length} for form, length in expanded.items()]
+
+
+def _surface_match(text, surface):
+    compact, positions = _hangul_compact(text)
+    if not surface:
+        return None
+    index = compact.find(surface)
+    while index >= 0:
+        if len(surface) > 1:
+            return index
+        start = positions[index]
+        end = positions[index] + 1
+        raw = str(text or "")
+        left_ok = start == 0 or not ("가" <= raw[start - 1] <= "힣")
+        right_ok = end >= len(raw) or not ("가" <= raw[end] <= "힣")
+        if left_ok or right_ok or compact == surface:
+            return index
+        index = compact.find(surface, index + 1)
+    return None
+
+
+def vocab_lexical_match_info(user_answer, base_form, target, correct_answer, part_of_speech=""):
+    """Locate the shared lexical item only if it is present in both answers."""
+    raw = str(user_answer or "")
+    expected = str(correct_answer or "")
+    raw_flat, raw_positions = _hangul_compact(raw)
+    expected_flat, expected_positions = _hangul_compact(expected)
+    if not raw_flat or not expected_flat:
+        return None
+    pos_text = str(part_of_speech or "").casefold()
+    phrase_words = re.findall(r"[가-힣]+", str(base_form or ""))
+    if "phrase" in pos_text and len(phrase_words) > 1:
+        predicate_words = [
+            word for word in phrase_words
+            if word.endswith("다") or word.endswith(("러", "으러", "고", "면", "서", "어요", "아요"))
+        ]
+        components_to_check = predicate_words or phrase_words
+        shared_components = 0
+        for phrase_word in dict.fromkeys(components_to_check):
+            component_forms = vocab_lexical_candidate_forms(phrase_word, phrase_word, "")
+            if any(
+                _surface_match(raw, item["form"]) is not None
+                and _surface_match(expected, item["form"]) is not None
+                for item in component_forms
+            ):
+                shared_components += 1
+        # For a verb phrase, the target predicate must be present; otherwise
+        # two components are required so a shared object noun cannot pass alone.
+        if shared_components < (1 if predicate_words else 2):
+            return None
+    forms = vocab_lexical_candidate_forms(base_form, target, part_of_speech)
+    typed_matches = []
+    expected_matches = []
+    for item in forms:
+        surface = item["form"]
+        typed_index = _surface_match(raw, surface)
+        expected_index = _surface_match(expected, surface)
+        if typed_index is not None:
+            typed_matches.append((item, typed_index))
+        if expected_index is not None:
+            expected_matches.append((item, expected_index))
+    if not typed_matches or not expected_matches:
+        return None
+
+    best = None
+    for typed_item, typed_index in typed_matches:
+        start = raw_positions[typed_index]
+        form_end_index = min(typed_index + len(typed_item["form"]), len(raw_positions)) - 1
+        lexical_end_index = min(typed_index + typed_item["lexical_length"], len(raw_positions)) - 1
+        user_end = raw_positions[form_end_index] + 1
+        user_lexical_end = raw_positions[lexical_end_index] + 1
+        for expected_item, expected_index in expected_matches:
+            expected_start = expected_positions[expected_index]
+            expected_form_end_index = min(expected_index + len(expected_item["form"]), len(expected_positions)) - 1
+            expected_lexical_end_index = min(expected_index + expected_item["lexical_length"], len(expected_positions)) - 1
+            expected_end = expected_positions[expected_form_end_index] + 1
+            expected_lexical_end = expected_positions[expected_lexical_end_index] + 1
+            prefix_same = raw[:start] == expected[:expected_start]
+            suffix_same = raw[user_lexical_end:] == expected[expected_lexical_end:]
+            score = (int(prefix_same) + int(suffix_same), min(typed_item["lexical_length"], expected_item["lexical_length"]), len(typed_item["form"]))
+            if best is None or score > best[0]:
+                best = (score, {
+                    "start": start, "end": user_end, "lexical_end": user_lexical_end,
+                    "expected_start": expected_start, "expected_end": expected_end,
+                    "expected_lexical_end": expected_lexical_end,
+                })
+    return best[1] if best else None
+
+
+def vocab_lexical_word_matches(user_answer, base_form, target, correct_answer="", part_of_speech=""):
+    """True only when both the learner's text and expected answer contain the card lexeme."""
+    return vocab_lexical_match_info(user_answer, base_form, target, correct_answer, part_of_speech) is not None
+
+
+def vocab_retry_answer_markup(user_answer, base_form, target, correct_answer, part_of_speech=""):
+    """Show the answer in place, coloring recognized words and the part to revise."""
+    raw = str(user_answer or "")
+    info = vocab_lexical_match_info(raw, base_form, target, correct_answer, part_of_speech)
+    if not info:
+        return f'<span class="answer-part-wrong">{escape(raw)}</span>'
+    before = raw[:info["start"]]
+    word = raw[info["start"]:info["lexical_end"]]
+    after = raw[info["lexical_end"]:]
+    expected_before_end = info["expected_start"]
+    expected_after_start = info["expected_lexical_end"]
+    expected_before = str(correct_answer or "")[:expected_before_end]
+    expected_after = str(correct_answer or "")[expected_after_start:]
+    before_class = "answer-part-correct" if before == expected_before else "answer-part-wrong"
+    after_class = "answer-part-correct" if after == expected_after else "answer-part-wrong"
+    return (
+        f'<span class="{before_class}">{escape(before)}</span>'
+        f'<span class="answer-part-correct">{escape(word)}</span>'
+        f'<span class="{after_class}">{escape(after)}</span>'
+    )
+
+
 def install_v2(namespace):
     """Patch the V41 namespace before its bootstrap and page dispatch run."""
     st = namespace["st"]
@@ -126,23 +556,10 @@ def install_v2(namespace):
             conn.commit()
             conn.close()
             return
-        # A previous version could have completed all row writes and then
-        # stalled only on its cleanup DELETE before recording this marker.
-        # Recognize that already-complete state with two indexed counts and
-        # avoid rewriting thousands of unchanged cards.
-        built_pack_count = conn.execute(
-            "SELECT COUNT(*) AS n FROM v2_vocab_packs WHERE pack_type <> 'music_custom'"
-        ).fetchone()["n"]
-        built_card_count = conn.execute(
-            """SELECT COUNT(*) AS n FROM v2_vocab_cards c
-               JOIN v2_vocab_packs p ON p.id=c.pack_id
-               WHERE p.pack_type <> 'music_custom'"""
-        ).fetchone()["n"]
-        if int(built_pack_count or 0) == len(data["packs"]) and int(built_card_count or 0) == len(data["cards"]):
-            conn.execute("INSERT INTO v2_content_meta(key,value) VALUES('seed_hash',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value", (seed_hash,))
-            conn.commit()
-            conn.close()
-            return
+        # A matching row count is not enough to skip sync: a previous release
+        # shipped reviewed examples beside this older seed file, so existing
+        # IDs could be present with stale text. The changed seed hash below
+        # triggers an ID-based, content-only upsert; progress rows are separate.
         # Only built-in content is synchronized here. User-created music packs
         # are stored with pack_type=music_custom and must survive every update.
         # Do not delete rows during startup.  On Postgres, a cleanup query
@@ -191,11 +608,23 @@ def install_v2(namespace):
              card.get("artist", ""), card.get("song", ""))
             for card in data["cards"]
         ]
-        insert_ignore_many(
-            "INSERT OR IGNORE INTO v2_vocab_cards(id,pack_id,card_type,target,part_of_speech,target_translation,prompt,source_sentence,translation,answer,base_form,answer_form,explanation,source_label,source_url,artist,song) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-            "INSERT INTO v2_vocab_cards(id,pack_id,card_type,target,part_of_speech,target_translation,prompt,source_sentence,translation,answer,base_form,answer_form,explanation,source_label,source_url,artist,song) VALUES %s ON CONFLICT DO NOTHING",
-            card_rows,
+        card_columns = ("id","pack_id","card_type","target","part_of_speech","target_translation","prompt",
+                        "source_sentence","translation","answer","base_form","answer_form","explanation",
+                        "source_label","source_url","artist","song")
+        mutable_columns = card_columns[1:]
+        sqlite_updates = ",".join(f"{column}=excluded.{column}" for column in mutable_columns)
+        sqlite_changed = " OR ".join(f"v2_vocab_cards.{column} IS NOT excluded.{column}" for column in mutable_columns)
+        postgres_updates = ",".join(f"{column}=EXCLUDED.{column}" for column in mutable_columns)
+        postgres_changed = " OR ".join(f"v2_vocab_cards.{column} IS DISTINCT FROM EXCLUDED.{column}" for column in mutable_columns)
+        sqlite_card_sql = (
+            "INSERT INTO v2_vocab_cards(" + ",".join(card_columns) + ") VALUES(" + ",".join("?" for _ in card_columns) + ") "
+            + "ON CONFLICT(id) DO UPDATE SET " + sqlite_updates + " WHERE " + sqlite_changed
         )
+        postgres_card_sql = (
+            "INSERT INTO v2_vocab_cards(" + ",".join(card_columns) + ") VALUES %s "
+            + "ON CONFLICT(id) DO UPDATE SET " + postgres_updates + " WHERE " + postgres_changed
+        )
+        insert_ignore_many(sqlite_card_sql, postgres_card_sql, card_rows)
         progress_rows = [(card["id"],) for card in data["cards"]]
         insert_ignore_many(
             "INSERT OR IGNORE INTO v2_vocab_progress(card_id) VALUES(?)",
@@ -711,7 +1140,10 @@ def install_v2(namespace):
             "arrival": ("arrive",), "departure": ("depart",),
             "choice": ("choose",), "help": ("help",),
         }
-        stop = {"a", "an", "the", "to", "be", "do", "does", "did", "of", "in", "on", "at", "for", "with", "and", "or", "someone", "somebody", "one's", "ones", "your"}
+        stop = {"a", "an", "the", "to", "be", "do", "does", "did", "of", "in", "on", "at", "for", "with", "and", "or", "someone", "somebody", "one's", "ones", "your",
+                "i", "me", "my", "mine", "we", "us", "our", "ours", "you", "he", "him", "his", "she", "her", "hers", "they", "them", "their", "theirs",
+                "it", "it's", "its", "this", "that", "these", "those", "there", "here", "is", "am", "are", "was", "were", "been", "being",
+                "little", "though", "although", "just", "only", "very", "quite", "rather"}
 
         def word_forms(word):
             word = word.casefold().strip("-–—.,:;()[]{}\"'“”")
@@ -760,7 +1192,7 @@ def install_v2(namespace):
         def phrase_pattern(candidate):
             tokens = candidate.split()
             phrase = r"[\s-]+".join(re.escape(token) for token in tokens)
-            return re.compile(r"(?<!\w)" + phrase + r"(?!\w)", re.IGNORECASE)
+            return re.compile(r"(?<![\w'’])" + phrase + r"(?![\w'’])", re.IGNORECASE)
 
         if adverbial_answer:
             irregular_adverbs = {
@@ -874,7 +1306,7 @@ def install_v2(namespace):
                     head_candidates.extend(word_forms(base))
             head_matches = []
             for candidate in head_candidates:
-                pattern = re.compile(r"(?<!\w)" + re.escape(candidate) + r"(?!\w)", re.IGNORECASE)
+                pattern = re.compile(r"(?<![\w'’])" + re.escape(candidate) + r"(?![\w'’])", re.IGNORECASE)
                 found = pattern.search(raw)
                 if found:
                     head_matches.append(found)
@@ -901,38 +1333,15 @@ def install_v2(namespace):
             st.session_state.setdefault("_vocab_review_card_cache", {})[str(card_id)] = dict(card)
         return card
 
-    def vocab_lexical_word_matches(user_answer, base_form, target, correct_answer=""):
-        """Recognize the target lexeme across common Korean conjugation patterns."""
-        typed = re.sub(r"[^가-힣]", "", str(user_answer or ""))
-        candidates = []
-        for value in (base_form, target, correct_answer):
-            word = re.sub(r"[^가-힣]", "", str(value or ""))
-            if word.endswith("다") and len(word) > 1:
-                stem = word[:-1]
-            else:
-                stem = word
-            if stem:
-                candidates.append(stem)
-                # 하다 verbs/adjectives change 하 to 해/했 and use 하- forms
-                # such as 한/할 before nouns. Keep the compound root intact.
-                if stem.endswith("하"):
-                    root = stem[:-1]
-                    if root:
-                        candidates.extend(root + ending for ending in (
-                            "하", "해", "했", "한", "할", "하면", "하고", "해서", "하여", "하니", "합니다"
-                        ))
-        expected = re.sub(r"[^가-힣]", "", str(correct_answer or ""))
-        if typed and expected:
-            shared = 0
-            for left, right in zip(typed, expected):
-                if left != right:
-                    break
-                shared += 1
-            # A shared multi-syllable lexical prefix catches surface changes
-            # such as 완벽하- → 완벽한/완벽해 without accepting one-syllable guesses.
-            if shared >= 2 and any(stem.startswith(typed[:shared]) for stem in candidates):
-                return True
-        return bool(typed and any(typed.startswith(word) for word in candidates))
+    # Use the module-level semantic matcher: lexical recognition belongs only
+    # to vocab retry. Grammar retries are classified separately by the app's
+    # speech-level and similar-construction checks.
+    lexical_matcher = namespace.get("vocab_lexical_word_matches", globals()["vocab_lexical_word_matches"])
+
+    def vocab_retry_answer_markup(user_answer, base_form, target="", correct_answer="", part_of_speech=""):
+        return globals()["vocab_retry_answer_markup"](
+            user_answer, base_form, target, correct_answer, part_of_speech
+        )
 
     def vocab_grammar_peek(base_form, correct_answer):
         """Show the requested ending when the regular stem is visible, else the exact form."""
@@ -995,8 +1404,14 @@ def install_v2(namespace):
             user_answer = namespace["normalize"](raw_user_answer)
             correct_answer = namespace["normalize"](card["answer"])
             correct = vocab_answer_is_correct(user_answer, card["base_form"], card["answer"])
-            if not correct and vocab_lexical_word_matches(
-                user_answer, card["base_form"], card["target"], card["answer"]
+            part_of_speech = str(card["part_of_speech"] or "").casefold()
+            card_type = str(card["card_type"] or "").casefold()
+            is_lexical_vocab = (
+                "grammar" not in part_of_speech and "grammar" not in card_type
+                and not str(card["target"] or "").strip().startswith(("~", "-"))
+            )
+            if not correct and is_lexical_vocab and lexical_matcher(
+                user_answer, card["base_form"], card["target"], card["answer"], card["part_of_speech"]
             ):
                 st.session_state["vocab_free_retry_card"] = str(card_id)
                 st.session_state["vocab_grammar_peek_card"] = None
@@ -1128,8 +1543,9 @@ def install_v2(namespace):
             if result["correct"]:
                 answer_markup = f'<span class="answer-part-correct">{escape(str(result["user_answer"]))}</span>'
             else:
-                answer_markup = namespace["answer_diff_markup"](
-                    result["user_answer"], result["correct_answer"], card["base_form"]
+                answer_markup = vocab_retry_answer_markup(
+                    result["user_answer"], card["base_form"], card["target"],
+                    result["correct_answer"], card["part_of_speech"]
                 )
             answered = escape(str(card["prompt"])).replace("___", f'<span class="answer-result-value">{answer_markup}</span>', 1)
             st.markdown(f'<div class="review-question-paper"><div class="review-prompt">{answered}</div><div class="review-translation">{highlight_translation(card["translation"], card["target_translation"], card["answer"], card["base_form"], card["part_of_speech"])}</div></div>', unsafe_allow_html=True)
@@ -1170,11 +1586,25 @@ def install_v2(namespace):
         blank_content = ""
         retry_note = ""
         if retry_active:
-            typed_markup = namespace["answer_diff_markup"](
-                st.session_state.get(key, ""), card["answer"], card["base_form"]
+            typed_markup = vocab_retry_answer_markup(
+                st.session_state.get(key, ""), card["base_form"], card["target"],
+                card["answer"], card["part_of_speech"]
             )
             blank_content = f'<span class="inline-answer-feedback">{typed_markup}</span>'
-            feedback = {"correct_answer": str(card["answer"]), "lexical_hint": str(card["base_form"])}
+            all_lexical_forms = globals()["vocab_lexical_candidate_forms"](
+                card["base_form"], card["target"], card["part_of_speech"]
+            )
+            expected_forms = [
+                item for item in all_lexical_forms
+                if _surface_match(card["answer"], item["form"]) is not None
+            ]
+            lexical_forms = list({item["form"]: item for item in (all_lexical_forms[:100] + expected_forms)}.values())
+            feedback = {
+                "correct_answer": str(card["answer"]),
+                "lexical_hint": str(card["base_form"]),
+                "grammar_retry": True,
+                "lexical_forms": lexical_forms,
+            }
             retry_note = ('<div class="review-retry-hint">The target word is correct. '
                           'Adjust the grammar and try again; this attempt does not count as an error.</div>')
         korean = escape(str(card["prompt"])).replace(
