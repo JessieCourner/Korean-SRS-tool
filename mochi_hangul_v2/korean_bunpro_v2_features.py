@@ -1779,14 +1779,22 @@ def install_v2(namespace):
         # Do not render answer_form here: imported cards may store the exact Korean
         # answer in that field, which leaks the answer before the learner responds.
         st.markdown(f'{retry_note}<div class="review-question-paper"><div class="review-prompt">{korean}</div><div class="review-translation">{translation}</div></div>', unsafe_allow_html=True)
+        expected_highlight = str(card.get("english_highlight") or card.get("target_translation") or "")
+        expected_flexible = str(card.get("flexible_grammar_span") or "")
+        if not expected_flexible:
+            base, answer = str(card.get("base_form") or ""), str(card.get("answer") or "")
+            common = 0
+            while common < min(len(base), len(answer)) and base[common] == answer[common]:
+                common += 1
+            expected_flexible = answer[common:] or answer
         with st.expander("✏️ Edit this card", expanded=False):
-            st.caption("Fields start with this card's current values. Changes apply to this card in Vocabulary Review.")
+            st.caption("Fields are prefilled from this card. Changes apply to this card in Vocabulary Review.")
             with st.form(key=f"v2_vocab_edit_form_{card_id}"):
                 edit_prompt = st.text_area("Korean sentence with the blank (___)", value=str(card["prompt"]))
                 edit_translation = st.text_area("English sentence", value=str(card["translation"]))
                 edit_answer = st.text_input("Expected answer", value=str(card["answer"]))
-                edit_highlight = st.text_input("Exact English words to highlight", value=str(card.get("english_highlight", "") or ""))
-                edit_flexible = st.text_input("Mark the answer part that is grammar and may change", value=str(card.get("flexible_grammar_span", "") or ""), help="Mark the exact substring from the expected answer; do not enter a list of alternatives.")
+                edit_highlight = st.text_input("Exact English words to highlight", value=expected_highlight)
+                edit_flexible = st.text_input("Mark the answer part that is grammar and may change", value=expected_flexible, help="Mark the exact substring from the expected answer; do not enter a list of alternatives.")
                 edit_noun_rule = st.text_input("Noun particle pair (optional)", value=str(card.get("noun_ending_rule", "") or ""), help="For example 이, 가 or 은, 는. Use this when a noun particle changes according to 받침.")
                 save_vocab = st.form_submit_button("Save card")
                 if save_vocab:
