@@ -838,7 +838,8 @@ def install_v2(namespace):
                 with review:
                     if st.button("Review pack", key=f"v2_review_pack_{pack['id']}", type="primary", use_container_width=True):
                         st.session_state["vocab_review_pack"] = pack["id"]
-                        st.session_state["nav"] = "Vocabulary Review"
+                        st.session_state["vocab_review_dialog_open"] = True
+                        st.session_state.pop("review_dialog_open", None)
                         st.session_state["v2_review_select"] = pack["id"]
                         st.session_state.pop("vocab_queue_ids", None)
                         st.session_state.pop("vocab_queue_mode", None)
@@ -995,7 +996,8 @@ def install_v2(namespace):
         if set_selector:
             st.session_state["v2_review_select"] = pack_id
         st.session_state.pop("vocab_queue_ids", None)
-        st.session_state["nav"] = "Vocabulary Review"
+        st.session_state["vocab_review_dialog_open"] = True
+        st.session_state.pop("review_dialog_open", None)
 
     def add_song_word(song, word):
         """Enroll exactly two cards for one selected word; never reset progress."""
@@ -1662,8 +1664,8 @@ def install_v2(namespace):
         ''', height=1)
 
     def close_vocab_review():
-        st.session_state["nav"] = "Dashboard"
-        st.session_state["nav_menu"] = "Dashboard"
+        st.session_state["vocab_review_dialog_open"] = False
+        st.session_state.pop("review_dialog_open", None)
         for key in ("vocab_queue_ids", "vocab_queue_index", "vocab_queue_mode", "vocab_queue_pack", "vocab_result", "vocab_free_retry_card", "vocab_grammar_peek_card", "vocab_free_retry_used"):
             st.session_state.pop(key, None)
         st.rerun(scope="app")
@@ -1914,7 +1916,8 @@ def install_v2(namespace):
 
 
     def go_vocab_review():
-        st.session_state["nav"] = "Vocabulary Review"
+        st.session_state["vocab_review_dialog_open"] = True
+        st.session_state.pop("review_dialog_open", None)
         st.session_state.pop("vocab_queue_ids", None)
 
     namespace["go_vocab_review"] = go_vocab_review

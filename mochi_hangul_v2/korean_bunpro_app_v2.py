@@ -1007,6 +1007,13 @@ st.markdown("""
 NAV_PAGES = ("Dashboard", "Review", "Lessons", "Progress")
 
 
+def sync_sidebar_navigation():
+    """Apply a sidebar choice and close any review overlay before page navigation."""
+    st.session_state["nav"] = st.session_state.get("nav_menu", "Dashboard")
+    st.session_state["review_dialog_open"] = False
+    st.session_state["vocab_review_dialog_open"] = False
+
+
 def render_mobile_navigation():
     """Render a reliable tappable mobile menu before the sidebar radio."""
     def toggle_mobile_menu():
@@ -1015,6 +1022,8 @@ def render_mobile_navigation():
     def select_mobile_page(page_name):
         st.session_state["nav"] = page_name
         st.session_state["nav_menu"] = page_name
+        st.session_state["review_dialog_open"] = False
+        st.session_state["vocab_review_dialog_open"] = False
         st.session_state["mobile_menu_open"] = False
 
     with st.container(key="mobile_nav_button"):
@@ -1655,12 +1664,17 @@ def award_crystals(*_args, **_kwargs):
 
 def streak_info():
     """Return the current and best consecutive study-day streaks."""
-    # Count study done in Mochi Hangul, not imported Anki review timestamps.
-    # Anki schedules can contain many old review dates and must never create
-    # artificial streak days. Keep legacy in-app lesson/review logs as fallback.
+    # Count actual Mochi study activity. Imported Anki schedules also populate
+    # v2_vocab_progress.last_review, so that field must not create artificial
+    # streak days. Older in-app grammar activity remains in answer_history and
+    # lesson completion remains in daily_lessons.
     activity = rows("SELECT day FROM study_activity WHERE lessons>0 OR reviews>0")
     activity += rows("SELECT day FROM daily_lessons WHERE status='studied'")
     activity += rows("SELECT SUBSTR(created_at,1,10) AS day FROM answer_history")
+    # Do not infer app study days from v2_vocab_progress.last_review: Anki imports
+    # copy historical review dates into that field, which would create an
+    # artificial or apparently random Mochi streak. Real app reviews are
+    # recorded in study_activity; older grammar activity remains in history.
     days = set()
     for row in activity:
         try:
@@ -3466,7 +3480,8 @@ def open_review():
     ):
         st.session_state.pop(key, None)
     st.session_state["_review_page_active"] = False
-    st.session_state["go_review"] = True
+    st.session_state["review_dialog_open"] = True
+    st.session_state.pop("vocab_review_dialog_open", None)
     st.session_state.pop("retry_card_id", None)
     st.rerun()
 
@@ -3899,10 +3914,10 @@ def render_review_contents():
     if not due:
         st.success("No reviews due today. Your review quest is complete! ✨")
         if st.button("← Close Review", key="close_review_modal_empty", use_container_width=True):
-            st.session_state["nav"] = "Dashboard"
+            st.session_state["review_dialog_open"] = False
             st.session_state.pop("review_total", None)
             st.session_state.pop("review_completed", None)
-            st.rerun()
+            st.rerun(scope="app")
         return
     st.markdown(
         f'''<style>
@@ -3922,10 +3937,10 @@ def render_review_contents():
             unsafe_allow_html=True,
         )
     if st.button("← Close Review", key="close_review_modal", use_container_width=True):
-        st.session_state["nav"] = "Dashboard"
+        st.session_state["review_dialog_open"] = False
         for key in ("review_total", "review_completed", "checked"):
             st.session_state.pop(key, None)
-        st.rerun()
+        st.rerun(scope="app")
 
 
 if hasattr(st, "dialog"):
@@ -4056,53 +4071,59 @@ _v2_features.install_v2(globals())
 bootstrap_app_data(CONTENT_SYNC_VERSION)
 _render_room_theme_v2()
 if st.session_state.pop("go_review", False):
-    st.session_state["nav"] = "Review"
+    # Compatibility with an older warm session that still sets the legacy flag.
+    st.session_state["review_dialog_open"] = True
 pending_mobile_page = st.session_state.pop("mobile_nav_target", None)
 if pending_mobile_page in NAV_MENU_PAGES:
     st.session_state["nav"] = pending_mobile_page
     st.session_state["nav_menu"] = pending_mobile_page
+    st.session_state["review_dialog_open"] = False
+    st.session_state["vocab_review_dialog_open"] = False
 render_mobile_navigation()
+# Convert page-level review routes from an older warm session into overlays
+# over the existing page. This restores the dashboard and its navigation.
+legacy_nav = st.session_state.get("nav")
+if legacy_nav == "Review":
+    st.session_state["review_dialog_open"] = True
+elif legacy_nav == "Vocabulary Review":
+    st.session_state["vocab_review_dialog_open"] = True
+if st.session_state.get("nav") in {"Review", "Vocabulary Review"}:
+    fallback_page = st.session_state.get("nav_menu", "Dashboard")
+    st.session_state["nav"] = fallback_page if fallback_page in NAV_MENU_PAGES else "Dashboard"
 # Temporarily disabled per user request to reduce work on every page render.
 # render_bts_motivation()
 st.sidebar.markdown('<div class="brand-logo"><div class="brand-mark">🍡</div><div><div class="brand-name">Mochi Hangul</div><div class="brand-subtitle">Grammar & vocabulary</div></div></div>', unsafe_allow_html=True)
-if st.session_state.get("nav") not in NAV_PAGES:
-    st.session_state["nav"] = "Dashboard"
-def _navigate_from_sidebar():
-    # Keep the sidebar available while either review is open; navigating away
-    # is an explicit user choice, not an automatic switch back to Dashboard.
-    st.session_state["nav"] = st.session_state.get("nav_menu", "Dashboard")
-
 current_menu_page = st.session_state.get("nav_menu", "Dashboard")
 if current_menu_page not in NAV_MENU_PAGES:
     current_menu_page = "Dashboard"
     st.session_state["nav_menu"] = current_menu_page
-menu_selection = st.sidebar.radio(
-    "Navigate",
-    list(NAV_MENU_PAGES),
+page = st.sidebar.radio(
+    "Navigate", list(NAV_MENU_PAGES),
     key="nav_menu",
     index=list(NAV_MENU_PAGES).index(current_menu_page),
-    on_change=_navigate_from_sidebar,
+    on_change=sync_sidebar_navigation,
 )
-page = st.session_state.get("nav", menu_selection)
-if page not in NAV_PAGES:
-    page = menu_selection
+if not st.session_state.get("review_dialog_open") and not st.session_state.get("vocab_review_dialog_open"):
+    st.session_state["nav"] = page
+else:
+    # The sidebar route remains visible and the chosen page stays underneath
+    # the review dialog until the learner closes it or chooses another route.
     st.session_state["nav"] = page
 # Crystal balance removed from the sidebar.
-if page == "Review":
-    # Sidebar navigation enters Review without going through the Dashboard's
-    # button callback. Start one queue snapshot for that visit as well.
-    if not st.session_state.get("_review_page_active", False):
-        start_review_session()
-        st.session_state["_review_page_active"] = True
-else:
-    st.session_state["_review_page_active"] = False
 if page == "Dashboard": page_dashboard()
-elif page == "Review": render_review_dialog()
 elif page == "Lessons": page_lessons()
 elif page == "Progress": page_progress()
 elif page == "Vocabulary Packs": page_vocabulary_packs()
-elif page == "Vocabulary Review": render_vocabulary_review_dialog()
 elif page == "Themed Packs": page_themed_packs()
 elif page == "Music Packs": page_music_packs()
 elif page == "Import Anki Progress": page_anki_import()
 else: page_dashboard()
+
+if st.session_state.get("review_dialog_open"):
+    if "review_queue_ids" not in st.session_state:
+        start_review_session()
+    render_review_dialog()
+else:
+    st.session_state["_review_page_active"] = False
+if st.session_state.get("vocab_review_dialog_open"):
+    render_vocabulary_review_dialog()
