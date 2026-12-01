@@ -1520,9 +1520,15 @@ def install_v2(namespace):
                 answers[normalize(expanded).casefold()] = expanded
         return tuple(answers.values())
 
-    def vocab_answer_is_correct(user_answer, base_form, correct_answer):
+    def vocab_answer_is_correct(user_answer, base_form, correct_answer, flexible_span=""):
         normalize = namespace["normalize"]
         entered = normalize(str(user_answer or "")).casefold()
+        expected = normalize(str(correct_answer or ""))
+        span = normalize(str(flexible_span or ""))
+        if span and expected.count(span) == 1:
+            before, after = expected.split(span, 1)
+            if len(entered) > len(before) + len(after) and entered.startswith(before) and entered.endswith(after):
+                return True
         return any(entered == normalize(answer).casefold()
                    for answer in vocab_acceptable_answers(base_form, correct_answer))
 
@@ -1540,7 +1546,7 @@ def install_v2(namespace):
             raw_user_answer = str(st.session_state.get(input_key, ""))
             user_answer = namespace["normalize"](raw_user_answer)
             correct_answer = namespace["normalize"](card["answer"])
-            correct = vocab_answer_is_correct(user_answer, card["base_form"], card["answer"])
+            correct = vocab_answer_is_correct(user_answer, card["base_form"], card["answer"], card.get("flexible_grammar_span", ""))
             part_of_speech = str(card["part_of_speech"] or "").casefold()
             card_type = str(card["card_type"] or "").casefold()
             if not correct:
@@ -1739,6 +1745,12 @@ def install_v2(namespace):
         label = f"Answer for card {card_id}"
         key = f"v2_vocab_answer_{card_id}"
         translation = highlight_translation(card["translation"], card["target_translation"], card["answer"], card["base_form"], card["part_of_speech"])
+        manual_highlight = str(card.get("english_highlight") or "").strip()
+        if manual_highlight and manual_highlight.casefold() in str(card["translation"]).casefold():
+            raw_translation = str(card["translation"])
+            start = raw_translation.casefold().find(manual_highlight.casefold())
+            marked = (escape(raw_translation[:start]) + '<span class="vocab-target">' + escape(raw_translation[start:start+len(manual_highlight)]) + '</span>' + escape(raw_translation[start+len(manual_highlight):]))
+            translation = marked.replace("\n", "<br>")
         retry_active = st.session_state.get("vocab_free_retry_card") == str(card_id)
         feedback = None
         blank_content = ""
