@@ -1655,15 +1655,12 @@ def award_crystals(*_args, **_kwargs):
 
 def streak_info():
     """Return the current and best consecutive study-day streaks."""
-    # Rebuild streak days from every durable activity source. Older app builds
-    # recorded grammar activity in answer_history and lesson completion in
-    # daily_lessons; vocabulary reviews store their last review on each card.
-    # Reading these alongside study_activity prevents a UI/code update from
-    # making an existing streak appear to reset.
+    # Count study done in Mochi Hangul, not imported Anki review timestamps.
+    # Anki schedules can contain many old review dates and must never create
+    # artificial streak days. Keep legacy in-app lesson/review logs as fallback.
     activity = rows("SELECT day FROM study_activity WHERE lessons>0 OR reviews>0")
     activity += rows("SELECT day FROM daily_lessons WHERE status='studied'")
     activity += rows("SELECT SUBSTR(created_at,1,10) AS day FROM answer_history")
-    activity += rows("SELECT SUBSTR(last_review,1,10) AS day FROM v2_vocab_progress WHERE reviews>0 AND last_review IS NOT NULL")
     days = set()
     for row in activity:
         try:
@@ -4070,14 +4067,25 @@ render_mobile_navigation()
 st.sidebar.markdown('<div class="brand-logo"><div class="brand-mark">🍡</div><div><div class="brand-name">Mochi Hangul</div><div class="brand-subtitle">Grammar & vocabulary</div></div></div>', unsafe_allow_html=True)
 if st.session_state.get("nav") not in NAV_PAGES:
     st.session_state["nav"] = "Dashboard"
-if st.session_state.get("nav") in {"Review", "Vocabulary Review"}:
-    # These queues are launched from dashboard buttons and pack actions, not sidebar items.
-    page = st.session_state["nav"]
-else:
-    current_menu_page = st.session_state.get("nav_menu", "Dashboard")
-    if current_menu_page not in NAV_MENU_PAGES:
-        current_menu_page = "Dashboard"
-    page = st.sidebar.radio("Navigate", list(NAV_MENU_PAGES), key="nav_menu", index=list(NAV_MENU_PAGES).index(current_menu_page))
+def _navigate_from_sidebar():
+    # Keep the sidebar available while either review is open; navigating away
+    # is an explicit user choice, not an automatic switch back to Dashboard.
+    st.session_state["nav"] = st.session_state.get("nav_menu", "Dashboard")
+
+current_menu_page = st.session_state.get("nav_menu", "Dashboard")
+if current_menu_page not in NAV_MENU_PAGES:
+    current_menu_page = "Dashboard"
+    st.session_state["nav_menu"] = current_menu_page
+menu_selection = st.sidebar.radio(
+    "Navigate",
+    list(NAV_MENU_PAGES),
+    key="nav_menu",
+    index=list(NAV_MENU_PAGES).index(current_menu_page),
+    on_change=_navigate_from_sidebar,
+)
+page = st.session_state.get("nav", menu_selection)
+if page not in NAV_PAGES:
+    page = menu_selection
     st.session_state["nav"] = page
 # Crystal balance removed from the sidebar.
 if page == "Review":
