@@ -5,6 +5,7 @@ import sqlite3
 import time
 from html import escape
 from datetime import date, datetime, timedelta
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 import streamlit as st
@@ -671,8 +672,10 @@ def db():
     return c
 
 
+APP_TIMEZONE = ZoneInfo("Europe/Budapest")
+
 def today():
-    return date.today().isoformat()
+    return datetime.now(APP_TIMEZONE).date().isoformat()
 
 
 def lock_bootstrap(c):
@@ -706,7 +709,10 @@ def init_db():
         hint TEXT NOT NULL,
         explanation TEXT NOT NULL,
         answer_form TEXT DEFAULT '',
-        seed_index INTEGER
+        seed_index INTEGER,
+        english_highlight TEXT DEFAULT '',
+        flexible_grammar_span TEXT DEFAULT '',
+        noun_ending_rule TEXT DEFAULT ''
     );
     CREATE TABLE IF NOT EXISTS reviews (
         card_id INTEGER PRIMARY KEY,
@@ -775,6 +781,9 @@ def init_db():
             c.execute("ALTER TABLE cards ADD COLUMN answer_form TEXT DEFAULT ''")
         if "seed_index" not in card_columns:
             c.execute("ALTER TABLE cards ADD COLUMN seed_index INTEGER")
+        for col in ("english_highlight", "flexible_grammar_span", "noun_ending_rule"):
+            if col not in card_columns:
+                c.execute(f"ALTER TABLE cards ADD COLUMN {col} TEXT DEFAULT ''")
         review_columns = postgres_columns("reviews")
         for column, definition in review_migrations.items():
             if column not in review_columns:
@@ -786,6 +795,9 @@ def init_db():
             c.execute("ALTER TABLE cards ADD COLUMN answer_form TEXT DEFAULT ''")
         if "seed_index" not in card_columns:
             c.execute("ALTER TABLE cards ADD COLUMN seed_index INTEGER")
+        for col in ("english_highlight", "flexible_grammar_span", "noun_ending_rule"):
+            if col not in card_columns:
+                c.execute(f"ALTER TABLE cards ADD COLUMN {col} TEXT DEFAULT ''")
         for column, definition in review_migrations.items():
             if column not in review_columns:
                 c.execute(f"ALTER TABLE reviews ADD COLUMN {column} {definition}")
@@ -1249,34 +1261,37 @@ def award_crystals(event_key, amount):
 
 
 def streak_info():
-    """Return the current and best consecutive study-day streaks."""
+    """Calculate consecutive active days using Budapest-local dates."""
     activity = rows("SELECT day FROM study_activity WHERE lessons>0 OR reviews>0")
+    activity += rows("SELECT day FROM daily_lessons WHERE status='studied'")
+    activity += rows("SELECT created_at AS day FROM answer_history")
+    
     days = set()
     for row in activity:
+        raw = row["day"]
         try:
-            days.add(date.fromisoformat(row["day"]))
+            if isinstance(raw, datetime): stamp = raw
+            elif isinstance(raw, date): days.add(raw); continue
+            else:
+                value = str(raw).strip()
+                if "T" in value or " " in value:
+                    stamp = datetime.fromisoformat(value.replace("Z", "+00:00"))
+                else:
+                    days.add(date.fromisoformat(value[:10])); continue
+            if stamp.tzinfo is None: stamp = stamp.replace(tzinfo=APP_TIMEZONE)
+            days.add(stamp.astimezone(APP_TIMEZONE).date())
         except (TypeError, ValueError):
             continue
-
-    today_value = date.today()
+    today_value = datetime.now(APP_TIMEZONE).date()
     active_today = today_value in days
     cursor = today_value if active_today else today_value - timedelta(days=1)
     current = 0
     while cursor in days:
-        current += 1
-        cursor -= timedelta(days=1)
-
-    best = 0
-    ordered = sorted(days)
-    run = 0
-    previous = None
-    for day_value in ordered:
-        if previous is not None and day_value == previous + timedelta(days=1):
-            run += 1
-        else:
-            run = 1
-        best = max(best, run)
-        previous = day_value
+        current += 1; cursor -= timedelta(days=1)
+    best = run = 0; previous = None
+    for d in sorted(days):
+        run = run + 1 if previous and d == previous + timedelta(days=1) else 1
+        best = max(best, run); previous = d
     return {"current": current, "best": max(best, current), "active_today": active_today}
 
 
@@ -2149,8 +2164,14 @@ def lesson_guide(lesson):
         "source_note": raw.get("source_note", ""),
     }
 
-def answer_is_correct(user, answer):
-    return normalize(user) == normalize(answer)
+def answer_is_correct(user, answer, flexible_span=""):
+    user, answer, span = normalize(user), normalize(answer), normalize(flexible_span)
+    if user == answer:
+        return True
+    if not span or answer.count(span) != 1:
+        return False
+    before, after = answer.split(span, 1)
+    return len(user) > len(before) + len(after) and user.startswith(before) and user.endswith(after)
 
 
 def check_answer(card_id, answer_key):
@@ -2174,13 +2195,11 @@ def check_answer(card_id, answer_key):
     # removes one network round-trip on every Enter press against Supabase.
     answer_cache = st.session_state.setdefault("_review_answer_cache", {})
     answer = answer_cache.get(card_id)
-    card = {"answer": answer} if answer is not None else one(
-        "SELECT answer FROM cards WHERE id=?", (card_id,)
-    )
+    card = one("SELECT answer, flexible_grammar_span FROM cards WHERE id=?", (card_id,))
     user_answer = st.session_state.get(answer_key, "")
     if not card or not normalize(user_answer):
         return
-    result = "correct" if answer_is_correct(user_answer, card["answer"]) else "incorrect"
+    result = "correct" if answer_is_correct(user_answer, card["answer"], card.get("flexible_grammar_span", "")) else "incorrect"
     st.session_state["result_card_id"] = card_id
     st.session_state["result_user_answer"] = user_answer
     st.session_state["result_correct_answer"] = card["answer"]
@@ -2786,6 +2805,26 @@ def render_card(card):
     form_key = f"review_answer_form_{card['id']}_{nonce}"
     submit_key = f"submit_answer_{card['id']}_{nonce}"
     blank = f'<span class="inline-answer-slot" id="{slot_id}"></span>'
+    with st.expander("Edit this card"):
+        with st.form(key=f"edit_card_form_{card['id']}"):
+            edit_prompt = st.text_area("Korean sentence with ___", value=str(card["prompt"]))
+            edit_translation = st.text_area("English sentence", value=str(card["translation"]))
+            edit_answer = st.text_input("Expected answer", value=str(card["answer"]))
+            edit_highlight = st.text_input("English words to highlight", value=str(card.get("english_highlight", "") or ""))
+            edit_span = st.text_input("Answer substring whose grammatical form may vary", value=str(card.get("flexible_grammar_span", "") or ""), help="Mark the exact substring within the expected answer. You are not entering alternatives.")
+            edit_particles = st.text_input("Noun particle pair (optional)", value=str(card.get("noun_ending_rule", "") or ""), help="Example: 이, 가 or 은, 는")
+            saved = st.form_submit_button("Save card")
+            if saved:
+                if edit_prompt.count("___") != 1 or not edit_answer.strip():
+                    st.error("The Korean prompt must contain exactly one ___ and the answer cannot be empty.")
+                elif edit_span and edit_answer.count(edit_span) != 1:
+                    st.error("The marked grammar substring must appear once in the expected answer.")
+                else:
+                    c = db()
+                    c.execute("UPDATE cards SET prompt=?, translation=?, answer=?, english_highlight=?, flexible_grammar_span=?, noun_ending_rule=? WHERE id=?", (edit_prompt.strip(), edit_translation.strip(), edit_answer.strip(), edit_highlight.strip(), edit_span.strip(), edit_particles.strip(), card["id"]))
+                    c.commit(); c.close()
+                    st.success("Card saved. It will be used in this review.")
+                    st.rerun()
     prompt_html = escape(str(card["prompt"])).replace("___", blank, 1).replace("\n", "<br>")
     translation_html = escape(str(card["translation"])).replace("\n", "<br>")
     answer_form = inferred_answer_form(card) or "No speech-level ending — match the sentence context"
