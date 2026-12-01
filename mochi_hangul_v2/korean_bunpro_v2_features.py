@@ -653,6 +653,7 @@ def install_v2(namespace):
         ):
             conn.execute(statement)
         # User-editable review fields are additive and survive content syncs.
+        is_postgres = namespace["is_postgres_connection"](conn)
         if is_postgres:
             col_rows = conn.execute("SELECT column_name FROM information_schema.columns WHERE table_schema='public' AND table_name='v2_vocab_cards'").fetchall()
             existing_cols = {r["column_name"] for r in col_rows}
