@@ -650,7 +650,9 @@ st.markdown("""
     .st-key-mobile_nav_panel {position:fixed !important; top:55px; left:8px; z-index:2147483647 !important; width:min(280px,calc(100vw - 16px)); max-height:calc(100vh - 65px); overflow-y:auto; padding:10px 12px 12px; border:2px solid #efb8d6; border-radius:20px; background:rgba(255,250,255,.98); box-shadow:0 12px 28px rgba(91,71,112,.2); pointer-events:auto !important;}
     .st-key-mobile_nav_panel .stButton > button {width:100%; min-height:2.6rem; margin:3px 0; touch-action:manipulation;}
     @media (min-width: 701px) {
-        .st-key-mobile_nav_button, .st-key-mobile_nav_panel {display:none !important;}
+        /* Keep the app's own navigation launcher visible on desktop too. */
+        .st-key-mobile_nav_button {display:block !important; visibility:visible !important; opacity:1 !important;}
+        .st-key-mobile_nav_panel {display:block !important;}
         /* Keep the native collapsed-sidebar control available. The custom
            launcher is injected by an optional companion panel, so hiding this
            control made navigation disappear when that panel was disabled. */
@@ -1112,7 +1114,12 @@ def init_db():
         hint TEXT NOT NULL,
         explanation TEXT NOT NULL,
         answer_form TEXT DEFAULT '',
-        seed_index INTEGER
+        seed_index INTEGER,
+        blank_text TEXT DEFAULT '',
+        english_highlight TEXT DEFAULT '',
+        free_grammar_variants TEXT DEFAULT '[]',
+        noun_ending_rule TEXT DEFAULT '',
+        flexible_grammar_span TEXT DEFAULT ''
     );
     CREATE TABLE IF NOT EXISTS reviews (
         card_id INTEGER PRIMARY KEY,
@@ -1181,6 +1188,9 @@ def init_db():
             c.execute("ALTER TABLE cards ADD COLUMN answer_form TEXT DEFAULT ''")
         if "seed_index" not in card_columns:
             c.execute("ALTER TABLE cards ADD COLUMN seed_index INTEGER")
+        for column, definition in {"blank_text":"TEXT DEFAULT ''", "english_highlight":"TEXT DEFAULT ''", "free_grammar_variants":"TEXT DEFAULT '[]'", "noun_ending_rule":"TEXT DEFAULT ''", "flexible_grammar_span":"TEXT DEFAULT ''"}.items():
+            if column not in card_columns:
+                c.execute(f"ALTER TABLE cards ADD COLUMN {column} {definition}")
         review_columns = postgres_columns("reviews")
         for column, definition in review_migrations.items():
             if column not in review_columns:
@@ -1192,6 +1202,9 @@ def init_db():
             c.execute("ALTER TABLE cards ADD COLUMN answer_form TEXT DEFAULT ''")
         if "seed_index" not in card_columns:
             c.execute("ALTER TABLE cards ADD COLUMN seed_index INTEGER")
+        for column, definition in {"blank_text":"TEXT DEFAULT ''", "english_highlight":"TEXT DEFAULT ''", "free_grammar_variants":"TEXT DEFAULT '[]'", "noun_ending_rule":"TEXT DEFAULT ''", "flexible_grammar_span":"TEXT DEFAULT ''"}.items():
+            if column not in card_columns:
+                c.execute(f"ALTER TABLE cards ADD COLUMN {column} {definition}")
         for column, definition in review_migrations.items():
             if column not in review_columns:
                 c.execute(f"ALTER TABLE reviews ADD COLUMN {column} {definition}")
@@ -1662,8 +1675,11 @@ def streak_info():
     # making an existing streak appear to reset.
     activity = rows("SELECT day FROM study_activity WHERE lessons>0 OR reviews>0")
     activity += rows("SELECT day FROM daily_lessons WHERE status='studied'")
-    activity += rows("SELECT SUBSTR(created_at,1,10) AS day FROM answer_history")
-    activity += rows("SELECT SUBSTR(last_review,1,10) AS day FROM v2_vocab_progress WHERE reviews>0 AND last_review IS NOT NULL")
+    # Derive dates from durable timestamps in the app's Budapest timezone.
+    # Taking SUBSTR(timestamp, 1, 10) misattributes reviews made near midnight
+    # when Postgres stores UTC while the dashboard uses Europe/Budapest.
+    activity += rows("SELECT created_at AS day FROM answer_history")
+    activity += rows("SELECT last_review AS day FROM v2_vocab_progress WHERE reviews>0 AND last_review IS NOT NULL")
     days = set()
     for row in activity:
         try:
@@ -1673,11 +1689,24 @@ def streak_info():
             elif isinstance(raw_day, date):
                 days.add(raw_day)
             else:
-                days.add(date.fromisoformat(str(raw_day)[:10]))
+                raw = str(raw_day).strip()
+                if "T" in raw or " " in raw:
+                    stamp = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+                    if stamp.tzinfo is not None:
+                        stamp = stamp.astimezone(APP_TIMEZONE)
+                    else:
+                        # Legacy naive timestamps were created in local app time.
+                        stamp = stamp.replace(tzinfo=APP_TIMEZONE)
+                    days.add(stamp.date())
+                else:
+                    days.add(date.fromisoformat(raw[:10]))
         except (TypeError, ValueError):
             continue
 
     today_value = datetime.now(APP_TIMEZONE).date()
+    # Ignore malformed/future activity rows so they cannot make today's
+    # consecutive streak look longer than the calendar allows.
+    days = {day_value for day_value in days if day_value <= today_value}
     active_today = today_value in days
     cursor = today_value if active_today else today_value - timedelta(days=1)
     current = 0
@@ -2007,7 +2036,7 @@ def render_bts_motivation(in_dialog=False):
                         top: "10px",
                         left: "10px",
                         zIndex: "2147483647",
-                        display: "none",
+                        display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
                         width: "44px",
@@ -2055,6 +2084,11 @@ def render_bts_motivation(in_dialog=False):
                                 return;
                             }
                         }
+                        const collapsed = doc.querySelector('[data-testid="stSidebarCollapsedControl"]');
+                        if (!open && collapsed && typeof collapsed.click === "function") collapsed.click();
+                        const sidebar = doc.querySelector('[data-testid="stSidebar"]');
+                        const fallback = sidebar && sidebar.querySelector('button[aria-label*="sidebar" i], button[title*="sidebar" i]');
+                        if (fallback && typeof fallback.click === "function") fallback.click();
                     });
                     doc.body.appendChild(launcher);
                 }
@@ -2132,7 +2166,7 @@ def render_bts_motivation(in_dialog=False):
 
                 function update() {
                     const open = sidebarIsOpen();
-                    const display = win.innerWidth > 700 ? "flex" : "none";
+                    const display = "flex";
                     const title = open ? "Close navigation menu" : "Open navigation menu";
                     if (launcher.style.display !== display) launcher.style.display = display;
                     if (launcher.title !== title) launcher.title = title;
@@ -2487,6 +2521,66 @@ def highlight_grammar_translation(translation, pattern):
     return safe
 
 
+def highlight_explicit_english(translation, phrase):
+    """Highlight a user-selected English span; blank means legacy auto cue."""
+    safe = escape(str(translation or ""))
+    phrase = str(phrase or "").strip()
+    if not phrase:
+        return safe
+    escaped_phrase = escape(phrase)
+    return re.sub(re.escape(escaped_phrase), lambda m: f'<span class="grammar-target">{m.group(0)}</span>', safe, count=1, flags=re.IGNORECASE)
+
+
+def card_accepted_answers(card):
+    """Return the canonical answer; flexibility is defined by marked spans."""
+    value = card.get("answer", "") if hasattr(card, "get") else card["answer"]
+    return [normalize(value)] if normalize(value) else []
+
+
+def matches_flexible_grammar_span(entered, expected, span):
+    """Allow the marked answer substring to inflect while checking its context exactly.
+
+    For Korean noun allomorphy, mark the noun together with its particle (e.g.
+    학생이); this lets a batchim-conditioned form such as 학생은 differ without
+    making the lexical material elsewhere in the answer permissive.
+    """
+    expected, entered, span = normalize(expected), normalize(entered), normalize(span)
+    if not span or not expected or not entered:
+        return False
+    start = expected.find(span)
+    if start < 0 or expected.find(span, start + len(span)) >= 0:
+        return False
+    prefix, suffix = expected[:start], expected[start + len(span):]
+    if len(entered) <= len(prefix) + len(suffix):
+        return False
+    return entered.startswith(prefix) and entered.endswith(suffix)
+
+
+def noun_particle_answers(answer, configured):
+    """Return only batchim-correct alternatives for a configured particle family."""
+    answer = normalize(answer)
+    raw_endings = configured if isinstance(configured, (list, tuple, set)) else re.split(r"[,;|\n]", str(configured or ""))
+    endings = [normalize(part) for part in raw_endings if normalize(part)]
+    families = ({"이", "가"}, {"은", "는"}, {"을", "를"}, {"과", "와"}, {"아", "야"})
+    for family in families:
+        present = [ending for ending in endings if ending in family]
+        if not present:
+            continue
+        for ending in sorted(present, key=len, reverse=True):
+            if not answer.endswith(ending):
+                continue
+            stem = answer[:-len(ending)]
+            has_batchim = False
+            if stem:
+                code = ord(stem[-1]) - 0xAC00
+                has_batchim = 0 <= code <= 11171 and code % 28 != 0
+            with_final = {"이": "이", "은": "은", "을": "을", "과": "과", "아": "아"}
+            without_final = {"이": "가", "은": "는", "을": "를", "과": "와", "아": "야"}
+            valid = with_final if has_batchim else without_final
+            return [stem + particle for particle in valid.values() if particle in present]
+    return []
+
+
 def inferred_answer_form(card):
     """Return the checked speech/register instruction for this card."""
     return normalize(card["answer_form"] if "answer_form" in card.keys() else "")
@@ -2673,16 +2767,27 @@ def check_answer(card_id, answer_key):
     # The current card was already loaded for rendering.  Reusing its answer
     # removes one network round-trip on every Enter press against Supabase.
     answer_cache = st.session_state.setdefault("_review_answer_cache", {})
-    answer = answer_cache.get(card_id)
-    card = {"answer": answer} if answer is not None else one(
-        "SELECT answer FROM cards WHERE id=?", (card_id,)
+    cached = answer_cache.get(card_id)
+    card = cached if isinstance(cached, dict) else one(
+        "SELECT answer, free_grammar_variants, noun_ending_rule, flexible_grammar_span FROM cards WHERE id=?", (card_id,)
     )
     user_answer = st.session_state.get(answer_key, "")
     if not card or not normalize(user_answer):
         return
+    accepted_answers = card_accepted_answers(card)
+    # Korean nouns take different particles/surface endings according to
+    # their final consonant. A card editor can allow a suffix family (e.g.
+    # 은/는 or 이/가) without treating the noun itself as wrong.
+    noun_rule = str(card.get("noun_ending_rule", "") or "").strip()
+    if noun_rule:
+        variants = [part.strip() for part in re.split(r"[,;|\n]", noun_rule) if part.strip()]
+        accepted_answers.extend(noun_particle_answers(card["answer"], variants))
     expected = normalize(card["answer"])
     entered = normalize(user_answer)
-    if entered.casefold() != expected.casefold():
+    flexible_match = matches_flexible_grammar_span(
+        entered, card["answer"], card.get("flexible_grammar_span", "")
+    ) if hasattr(card, "get") else False
+    if not flexible_match and not any(entered.casefold() == value.casefold() for value in accepted_answers):
         context = st.session_state.setdefault("_review_card_context", {}).get(card_id, {})
         # Grammar cards get a free retry only for the two intentional
         # near-miss cases: speech level or a related grammar construction.
@@ -2701,7 +2806,7 @@ def check_answer(card_id, answer_key):
             }
             return
     st.session_state.pop("near_miss_feedback", None)
-    result = "correct" if answer_is_correct(user_answer, card["answer"]) else "incorrect"
+    result = "correct" if flexible_match or any(entered.casefold() == value.casefold() for value in accepted_answers) else "incorrect"
     st.session_state["result_card_id"] = card_id
     st.session_state["result_user_answer"] = user_answer
     st.session_state["result_correct_answer"] = card["answer"]
@@ -3535,7 +3640,7 @@ def meaningful_base_form_hint(card):
     return f"Base form: {lemma}"
 
 def render_card(card):
-    st.session_state.setdefault("_review_answer_cache", {})[card["id"]] = card["answer"]
+    st.session_state.setdefault("_review_answer_cache", {})[card["id"]] = dict(card)
     st.session_state.setdefault("_review_card_context", {})[card["id"]] = {
         "pattern": card.get("pattern", ""),
         "answer_form": inferred_answer_form(card) or "",
@@ -3563,7 +3668,8 @@ def render_card(card):
         retry_note = f'<div class="review-retry-hint">{escape(notice["text"])}</div>'
     blank = f'<span class="inline-answer-slot" id="{slot_id}">{blank_content}</span>'
     prompt_html = escape(str(card["prompt"])).replace("___", blank, 1).replace("\n", "<br>")
-    translation_html = highlight_grammar_translation(card["translation"], card["pattern"]).replace("\n", "<br>")
+    explicit_highlight = card.get("english_highlight", "") if hasattr(card, "get") else ""
+    translation_html = (highlight_explicit_english(card["translation"], explicit_highlight) if explicit_highlight else highlight_grammar_translation(card["translation"], card["pattern"])).replace("\n", "<br>")
     answer_form = explain_required_answer_form(card)
     st.markdown(
         f'''{retry_note}<div class="review-question-paper"><div class="review-prompt">{prompt_html}</div><div class="review-translation">{translation_html}</div><div class='answer-form-note'>Required answer form: {escape(answer_form)}</div></div>''',
@@ -3576,6 +3682,28 @@ def render_card(card):
                 f'<b>{escape(str(notice.get("correct_answer", card["answer"])) )}</b></div>',
                 unsafe_allow_html=True,
             )
+    if not st.session_state.get("result_card_id"):
+        with st.expander("Edit this card"):
+            st.caption("These settings apply to this card on future reviews.")
+            edit_prompt = st.text_area("Korean sentence with one ___ blank", value=str(card["prompt"]), key=f"edit_prompt_{card['id']}")
+            edit_translation = st.text_area("English sentence / translation", value=str(card["translation"]), key=f"edit_translation_{card['id']}")
+            edit_answer = st.text_input("Expected answer", value=str(card["answer"]), key=f"edit_answer_{card['id']}")
+            edit_highlight = st.text_input("Exact English words to highlight", value=str(explicit_highlight or ""), key=f"edit_highlight_{card['id']}")
+            flexible_span = st.text_input("Mark the answer part that is grammar and should not be checked strictly", value=str(card.get("flexible_grammar_span", "") or "") if hasattr(card, "get") else "", key=f"edit_flexible_span_{card['id']}", help="Select/copy the exact grammar substring from Expected answer (for example, a conjugated ending). You are marking the part of the correct answer whose surface form may vary; you do not enter alternative answers. The rest of the answer must still match. If a noun and its particle change together, include both in this span or configure the particle family below.")
+            noun_rule = st.text_input("Noun particle pair (optional)", value=str(card.get("noun_ending_rule", "") or "") if hasattr(card, "get") else "", key=f"edit_noun_rule_{card['id']}", help="Use a pair such as 이, 가; 은, 는; 을, 를; 과, 와; 아, 야. The app checks the noun stem and accepts only the particle that matches 받침. Use this when the noun itself stays the same and only its particle changes.")
+            if st.button("Save card changes", key=f"save_card_edit_{card['id']}", type="primary"):
+                if edit_prompt.count("___") != 1 or not edit_answer.strip():
+                    st.error("The Korean prompt must contain exactly one ___ and the answer cannot be empty.")
+                else:
+                    if flexible_span.strip() and edit_answer.count(flexible_span.strip()) != 1:
+                        st.error("The marked grammar part must appear exactly once in the expected answer.")
+                        st.stop()
+                    c = db()
+                    c.execute("UPDATE cards SET prompt=?, translation=?, answer=?, english_highlight=?, flexible_grammar_span=?, noun_ending_rule=? WHERE id=?", (edit_prompt.strip(), edit_translation.strip(), edit_answer.strip(), edit_highlight.strip(), flexible_span.strip(), noun_rule.strip(), card["id"]))
+                    c.commit(); c.close()
+                    st.session_state.pop("_review_answer_cache", None)
+                    st.success("Card updated.")
+                    st.rerun(scope="fragment")
     with st.expander("Show the word in its base form"):
         st.write(meaningful_base_form_hint(card))
     with st.expander("Show a grammar hint"):
