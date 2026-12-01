@@ -1119,7 +1119,8 @@ def init_db():
         english_highlight TEXT DEFAULT '',
         free_grammar_variants TEXT DEFAULT '[]',
         noun_ending_rule TEXT DEFAULT '',
-        flexible_grammar_span TEXT DEFAULT ''
+        flexible_grammar_span TEXT DEFAULT '',
+        related_grammar TEXT DEFAULT ''
     );
     CREATE TABLE IF NOT EXISTS reviews (
         card_id INTEGER PRIMARY KEY,
@@ -1188,7 +1189,7 @@ def init_db():
             c.execute("ALTER TABLE cards ADD COLUMN answer_form TEXT DEFAULT ''")
         if "seed_index" not in card_columns:
             c.execute("ALTER TABLE cards ADD COLUMN seed_index INTEGER")
-        for column, definition in {"blank_text":"TEXT DEFAULT ''", "english_highlight":"TEXT DEFAULT ''", "free_grammar_variants":"TEXT DEFAULT '[]'", "noun_ending_rule":"TEXT DEFAULT ''", "flexible_grammar_span":"TEXT DEFAULT ''"}.items():
+        for column, definition in {"blank_text":"TEXT DEFAULT ''", "english_highlight":"TEXT DEFAULT ''", "free_grammar_variants":"TEXT DEFAULT '[]'", "noun_ending_rule":"TEXT DEFAULT ''", "flexible_grammar_span":"TEXT DEFAULT ''", "related_grammar":"TEXT DEFAULT ''"}.items():
             if column not in card_columns:
                 c.execute(f"ALTER TABLE cards ADD COLUMN {column} {definition}")
         review_columns = postgres_columns("reviews")
@@ -1202,7 +1203,7 @@ def init_db():
             c.execute("ALTER TABLE cards ADD COLUMN answer_form TEXT DEFAULT ''")
         if "seed_index" not in card_columns:
             c.execute("ALTER TABLE cards ADD COLUMN seed_index INTEGER")
-        for column, definition in {"blank_text":"TEXT DEFAULT ''", "english_highlight":"TEXT DEFAULT ''", "free_grammar_variants":"TEXT DEFAULT '[]'", "noun_ending_rule":"TEXT DEFAULT ''", "flexible_grammar_span":"TEXT DEFAULT ''"}.items():
+        for column, definition in {"blank_text":"TEXT DEFAULT ''", "english_highlight":"TEXT DEFAULT ''", "free_grammar_variants":"TEXT DEFAULT '[]'", "noun_ending_rule":"TEXT DEFAULT ''", "flexible_grammar_span":"TEXT DEFAULT ''", "related_grammar":"TEXT DEFAULT ''"}.items():
             if column not in card_columns:
                 c.execute(f"ALTER TABLE cards ADD COLUMN {column} {definition}")
         for column, definition in review_migrations.items():
@@ -2797,6 +2798,10 @@ def check_answer(card_id, answer_key):
             or detect_grammar_nearmiss(entered, expected, context.get("pattern", ""))
             or detect_grammar_word_retry(entered, expected, context.get("hint", ""), context.get("pattern", ""))
         )
+        if not notice and card.get("related_grammar"):
+            similar = [x for x in str(card["related_grammar"]).split("\n") if x.strip()]
+            if similar:
+                notice = "Choose another grammar form for this sentence. Related lesson grammar: " + ", ".join(similar)
         if notice:
             st.session_state["near_miss_feedback"] = {
                 "card_id": card_id,
@@ -3693,6 +3698,10 @@ def render_card(card):
         edit_highlight = st.text_input("Exact English words to highlight", value=str(explicit_highlight or ""), key=f"edit_highlight_{card['id']}")
         flexible_span = st.text_input("Mark the answer part that is grammar and should not be checked strictly", value=str(flexible_value or ""), key=f"edit_flexible_span_{card['id']}", help="Select/copy the exact grammar substring from Expected answer (for example, a conjugated ending). You are marking the part of the correct answer whose surface form may vary; you do not enter alternative answers. The rest of the answer must still match. If a noun and its particle change together, include both in this span or configure the particle family below.")
         noun_rule = st.text_input("Noun particle pair (optional)", value=str(noun_rule_value or ""), key=f"edit_noun_rule_{card['id']}", help="Use a pair such as 이, 가; 은, 는; 을, 를; 과, 와; 아, 야. The app checks the noun stem and accepts only the particle that matches 받침. Use this when the noun itself stays the same and only its particle changes.")
+        edit_hint = st.text_input("Show the word in its base form", value=str(card["hint"] or ""), key=f"edit_hint_{card['id']}")
+        grammar_options = sorted({str(r["pattern"]).strip() for r in rows("SELECT DISTINCT pattern FROM lessons WHERE pattern IS NOT NULL AND pattern<>''") if str(r["pattern"]).strip()})
+        saved_related = [x for x in str(card["related_grammar"] or "").split("\n") if x in grammar_options]
+        similar_grammar = st.multiselect("Similar grammar for a correction hint", grammar_options, default=saved_related, key=f"edit_related_grammar_{card['id']}", help="Choose related patterns from the grammar lessons. If an answer is wrong, the app will prompt you to choose another grammar form.")
         if st.button("Save card changes", key=f"save_card_edit_{card['id']}", type="primary"):
             if edit_prompt.count("___") != 1 or not edit_answer.strip():
                 st.error("The Korean prompt must contain exactly one ___ and the answer cannot be empty.")
@@ -3701,7 +3710,7 @@ def render_card(card):
                     st.error("The marked grammar part must appear exactly once in the expected answer.")
                     st.stop()
                 c = db()
-                c.execute("UPDATE cards SET prompt=?, translation=?, answer=?, english_highlight=?, flexible_grammar_span=?, noun_ending_rule=? WHERE id=?", (edit_prompt.strip(), edit_translation.strip(), edit_answer.strip(), edit_highlight.strip(), flexible_span.strip(), noun_rule.strip(), card["id"]))
+                c.execute("UPDATE cards SET prompt=?, translation=?, answer=?, english_highlight=?, flexible_grammar_span=?, noun_ending_rule=?, hint=?, related_grammar=? WHERE id=?", (edit_prompt.strip(), edit_translation.strip(), edit_answer.strip(), edit_highlight.strip(), flexible_span.strip(), noun_rule.strip(), edit_hint.strip(), "\n".join(similar_grammar), card["id"]))
                 c.commit(); c.close()
                 st.session_state.pop("_review_answer_cache", None)
                 st.success("Card updated.")

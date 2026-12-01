@@ -625,7 +625,9 @@ def install_v2(namespace):
                 prompt TEXT NOT NULL, source_sentence TEXT NOT NULL, translation TEXT NOT NULL,
                 answer TEXT NOT NULL, base_form TEXT NOT NULL, answer_form TEXT NOT NULL,
                 explanation TEXT NOT NULL DEFAULT '', source_label TEXT NOT NULL,
-                source_url TEXT NOT NULL, artist TEXT NOT NULL DEFAULT '', song TEXT NOT NULL DEFAULT ''
+                source_url TEXT NOT NULL, artist TEXT NOT NULL DEFAULT '', song TEXT NOT NULL DEFAULT '',
+                english_highlight TEXT NOT NULL DEFAULT '', flexible_grammar_span TEXT NOT NULL DEFAULT '',
+                noun_ending_rule TEXT NOT NULL DEFAULT ''
             )""",
             """CREATE TABLE IF NOT EXISTS v2_vocab_progress (
                 card_id TEXT PRIMARY KEY, level INTEGER NOT NULL DEFAULT 0,
@@ -650,6 +652,15 @@ def install_v2(namespace):
             )""",
         ):
             conn.execute(statement)
+        # User-editable review fields are additive and survive content syncs.
+        if is_postgres:
+            col_rows = conn.execute("SELECT column_name FROM information_schema.columns WHERE table_schema='public' AND table_name='v2_vocab_cards'").fetchall()
+            existing_cols = {r["column_name"] for r in col_rows}
+        else:
+            existing_cols = {r[1] for r in conn.execute("PRAGMA table_info(v2_vocab_cards)").fetchall()}
+        for col in ("english_highlight", "flexible_grammar_span", "noun_ending_rule"):
+            if col not in existing_cols:
+                conn.execute(f"ALTER TABLE v2_vocab_cards ADD COLUMN {col} TEXT NOT NULL DEFAULT ''")
         synced = conn.execute("SELECT value FROM v2_content_meta WHERE key='seed_hash'").fetchone()
         if synced and synced["value"] == seed_hash:
             conn.commit()
@@ -1768,6 +1779,28 @@ def install_v2(namespace):
         # Do not render answer_form here: imported cards may store the exact Korean
         # answer in that field, which leaks the answer before the learner responds.
         st.markdown(f'{retry_note}<div class="review-question-paper"><div class="review-prompt">{korean}</div><div class="review-translation">{translation}</div></div>', unsafe_allow_html=True)
+        with st.expander("✏️ Edit this card", expanded=False):
+            st.caption("Fields start with this card's current values. Changes apply to this card in Vocabulary Review.")
+            with st.form(key=f"v2_vocab_edit_form_{card_id}"):
+                edit_prompt = st.text_area("Korean sentence with the blank (___)", value=str(card["prompt"]))
+                edit_translation = st.text_area("English sentence", value=str(card["translation"]))
+                edit_answer = st.text_input("Expected answer", value=str(card["answer"]))
+                edit_highlight = st.text_input("Exact English words to highlight", value=str(card.get("english_highlight", "") or ""))
+                edit_flexible = st.text_input("Mark the answer part that is grammar and may change", value=str(card.get("flexible_grammar_span", "") or ""), help="Mark the exact substring from the expected answer; do not enter a list of alternatives.")
+                edit_noun_rule = st.text_input("Noun particle pair (optional)", value=str(card.get("noun_ending_rule", "") or ""), help="For example 이, 가 or 은, 는. Use this when a noun particle changes according to 받침.")
+                save_vocab = st.form_submit_button("Save card")
+                if save_vocab:
+                    if edit_prompt.count("___") != 1 or not edit_answer.strip():
+                        st.error("The prompt must contain exactly one ___ and the answer cannot be empty.")
+                    elif edit_flexible.strip() and edit_answer.count(edit_flexible.strip()) != 1:
+                        st.error("The marked grammar part must appear once in the expected answer.")
+                    else:
+                        conn = namespace["db"]()
+                        conn.execute("UPDATE v2_vocab_cards SET prompt=?,translation=?,answer=?,english_highlight=?,flexible_grammar_span=?,noun_ending_rule=? WHERE id=?", (edit_prompt.strip(), edit_translation.strip(), edit_answer.strip(), edit_highlight.strip(), edit_flexible.strip(), edit_noun_rule.strip(), card_id))
+                        conn.commit(); conn.close()
+                        st.session_state.get("_vocab_review_card_cache", {}).pop(str(card_id), None)
+                        st.success("Card saved.")
+                        st.rerun(scope="fragment")
         if retry_active:
             with st.expander("Show the correct grammar"):
                 st.markdown(
