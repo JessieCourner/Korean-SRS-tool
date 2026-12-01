@@ -2805,14 +2805,18 @@ def render_card(card):
     form_key = f"review_answer_form_{card['id']}_{nonce}"
     submit_key = f"submit_answer_{card['id']}_{nonce}"
     blank = f'<span class="inline-answer-slot" id="{slot_id}"></span>'
+    card_keys = set(card.keys()) if hasattr(card, "keys") else set(card)
+    existing_highlight = card["english_highlight"] if "english_highlight" in card_keys else ""
+    existing_span = card["flexible_grammar_span"] if "flexible_grammar_span" in card_keys else ""
+    existing_particles = card["noun_ending_rule"] if "noun_ending_rule" in card_keys else ""
     with st.expander("Edit this card"):
         with st.form(key=f"edit_card_form_{card['id']}"):
             edit_prompt = st.text_area("Korean sentence with ___", value=str(card["prompt"]))
             edit_translation = st.text_area("English sentence", value=str(card["translation"]))
             edit_answer = st.text_input("Expected answer", value=str(card["answer"]))
-            edit_highlight = st.text_input("English words to highlight", value=str(card.get("english_highlight", "") or ""))
-            edit_span = st.text_input("Answer substring whose grammatical form may vary", value=str(card.get("flexible_grammar_span", "") or ""), help="Mark the exact substring within the expected answer. You are not entering alternatives.")
-            edit_particles = st.text_input("Noun particle pair (optional)", value=str(card.get("noun_ending_rule", "") or ""), help="Example: 이, 가 or 은, 는")
+            edit_highlight = st.text_input("English words to highlight", value=str(existing_highlight or ""))
+            edit_span = st.text_input("Answer substring whose grammatical form may vary", value=str(existing_span or ""), help="Mark the exact substring within the expected answer. You are not entering alternatives.")
+            edit_particles = st.text_input("Noun particle pair (optional)", value=str(existing_particles or ""), help="Example: 이, 가 or 은, 는")
             saved = st.form_submit_button("Save card")
             if saved:
                 if edit_prompt.count("___") != 1 or not edit_answer.strip():
