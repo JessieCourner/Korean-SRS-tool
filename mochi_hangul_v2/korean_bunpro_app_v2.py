@@ -3668,7 +3668,10 @@ def render_card(card):
         retry_note = f'<div class="review-retry-hint">{escape(notice["text"])}</div>'
     blank = f'<span class="inline-answer-slot" id="{slot_id}">{blank_content}</span>'
     prompt_html = escape(str(card["prompt"])).replace("___", blank, 1).replace("\n", "<br>")
-    explicit_highlight = card.get("english_highlight", "") if hasattr(card, "get") else ""
+    card_keys = set(card.keys()) if hasattr(card, "keys") else set(card)
+    explicit_highlight = card["english_highlight"] if "english_highlight" in card_keys else ""
+    flexible_value = card["flexible_grammar_span"] if "flexible_grammar_span" in card_keys else ""
+    noun_rule_value = card["noun_ending_rule"] if "noun_ending_rule" in card_keys else ""
     translation_html = (highlight_explicit_english(card["translation"], explicit_highlight) if explicit_highlight else highlight_grammar_translation(card["translation"], card["pattern"])).replace("\n", "<br>")
     answer_form = explain_required_answer_form(card)
     st.markdown(
@@ -3689,8 +3692,8 @@ def render_card(card):
             edit_translation = st.text_area("English sentence / translation", value=str(card["translation"]), key=f"edit_translation_{card['id']}")
             edit_answer = st.text_input("Expected answer", value=str(card["answer"]), key=f"edit_answer_{card['id']}")
             edit_highlight = st.text_input("Exact English words to highlight", value=str(explicit_highlight or ""), key=f"edit_highlight_{card['id']}")
-            flexible_span = st.text_input("Mark the answer part that is grammar and should not be checked strictly", value=str(card.get("flexible_grammar_span", "") or "") if hasattr(card, "get") else "", key=f"edit_flexible_span_{card['id']}", help="Select/copy the exact grammar substring from Expected answer (for example, a conjugated ending). You are marking the part of the correct answer whose surface form may vary; you do not enter alternative answers. The rest of the answer must still match. If a noun and its particle change together, include both in this span or configure the particle family below.")
-            noun_rule = st.text_input("Noun particle pair (optional)", value=str(card.get("noun_ending_rule", "") or "") if hasattr(card, "get") else "", key=f"edit_noun_rule_{card['id']}", help="Use a pair such as 이, 가; 은, 는; 을, 를; 과, 와; 아, 야. The app checks the noun stem and accepts only the particle that matches 받침. Use this when the noun itself stays the same and only its particle changes.")
+            flexible_span = st.text_input("Mark the answer part that is grammar and should not be checked strictly", value=str(flexible_value or ""), key=f"edit_flexible_span_{card['id']}", help="Select/copy the exact grammar substring from Expected answer (for example, a conjugated ending). You are marking the part of the correct answer whose surface form may vary; you do not enter alternative answers. The rest of the answer must still match. If a noun and its particle change together, include both in this span or configure the particle family below.")
+            noun_rule = st.text_input("Noun particle pair (optional)", value=str(noun_rule_value or ""), key=f"edit_noun_rule_{card['id']}", help="Use a pair such as 이, 가; 은, 는; 을, 를; 과, 와; 아, 야. The app checks the noun stem and accepts only the particle that matches 받침. Use this when the noun itself stays the same and only its particle changes.")
             if st.button("Save card changes", key=f"save_card_edit_{card['id']}", type="primary"):
                 if edit_prompt.count("___") != 1 or not edit_answer.strip():
                     st.error("The Korean prompt must contain exactly one ___ and the answer cannot be empty.")
