@@ -3698,11 +3698,11 @@ def render_card(card):
         edit_highlight = st.text_input("Exact English words to highlight", value=str(explicit_highlight or ""), key=f"edit_highlight_{card['id']}")
         flexible_span = st.text_input("Mark the answer part that is grammar and should not be checked strictly", value=str(flexible_value or ""), key=f"edit_flexible_span_{card['id']}", help="Select/copy the exact grammar substring from Expected answer (for example, a conjugated ending). You are marking the part of the correct answer whose surface form may vary; you do not enter alternative answers. The rest of the answer must still match. If a noun and its particle change together, include both in this span or configure the particle family below.")
         noun_rule = st.text_input("Noun particle pair (optional)", value=str(noun_rule_value or ""), key=f"edit_noun_rule_{card['id']}", help="Use a pair such as 이, 가; 은, 는; 을, 를; 과, 와; 아, 야. The app checks the noun stem and accepts only the particle that matches 받침. Use this when the noun itself stays the same and only its particle changes.")
-        edit_hint = st.text_input("Show the word in its base form", value=str(meaningful_base_form_hint(card) or ""), key=f"edit_hint_{card['id']}")
+        edit_hint = st.text_input("Show the word in its base form", value=str(card["hint"] or ""), key=f"edit_hint_{card['id']}")
         grammar_options = sorted({str(r["pattern"]).strip() for r in rows("SELECT DISTINCT pattern FROM lessons WHERE pattern IS NOT NULL AND pattern<>''") if str(r["pattern"]).strip()})
         saved_related = [x for x in str(card["related_grammar"] or "").split("\n") if x in grammar_options]
         similar_grammar = st.multiselect("Similar grammar for a correction hint", grammar_options, default=saved_related, key=f"edit_related_grammar_{card['id']}", help="Choose related patterns from the grammar lessons. If an answer is wrong, the app will prompt you to choose another grammar form.")
-        if st.button("Save card changes", key=f"save_card_edit_{card['id']}", type="primary"):
+        if st.button("Apply changes to this card", key=f"save_card_edit_{card['id']}", type="primary"):
             if edit_prompt.count("___") != 1 or not edit_answer.strip():
                 st.error("The Korean prompt must contain exactly one ___ and the answer cannot be empty.")
             else:
@@ -3716,7 +3716,7 @@ def render_card(card):
                 st.success("Card updated.")
                 st.rerun(scope="fragment")
     with st.expander("Show the word in its base form"):
-        st.write(str(card["hint"] or "Base form unavailable"))
+        st.write(meaningful_base_form_hint(card))
     with st.expander("Show a grammar hint"):
         st.write(card["explanation"])
     with st.form(key=form_key, clear_on_submit=False):

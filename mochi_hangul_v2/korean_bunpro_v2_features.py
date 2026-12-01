@@ -1530,29 +1530,25 @@ def install_v2(namespace):
             before, after = expected.split(span, 1)
             if len(entered) > len(before) + len(after) and entered.startswith(before) and entered.endswith(after):
                 return True
-        if any(entered == normalize(answer).casefold()
-               for answer in vocab_acceptable_answers(base_form, correct_answer)):
-            return True
-        # Optionally tolerate a configured noun-particle allomorph while keeping
-        # the lexical stem and rest of the answer fixed.
-        endings = [x.strip() for x in re.split(r"[,;|]+", str(noun_rule or "")) if x.strip()]
-        families = ({"이", "가"}, {"은", "는"}, {"을", "를"}, {"과", "와"}, {"아", "야"})
-        for family in families:
-            selected = family.intersection(endings)
-            for ending in selected:
-                if not correct_answer.endswith(ending):
-                    continue
-                stem = correct_answer[:-len(ending)]
-                if not stem or not entered.startswith(stem):
-                    continue
-                syllable = ord(stem[-1]) - 0xAC00
-                has_batchim = 0 <= syllable <= 11171 and syllable % 28 != 0
-                with_batchim = {"이": "이", "은": "은", "을": "을", "과": "과", "아": "아"}
-                without_batchim = {"이": "가", "은": "는", "을": "를", "과": "와", "아": "야"}
-                required = with_batchim.get(ending) if has_batchim else without_batchim.get(ending)
-                if required in selected and entered == stem + required:
-                    return True
-        return False
+        accepted = list(vocab_acceptable_answers(base_form, correct_answer))
+        pair = [normalize(x) for x in re.split(r"[,;|/]", str(noun_rule or "")) if normalize(x)]
+        if len(pair) == 2:
+            for particle in pair:
+                if expected.endswith(particle):
+                    stem = expected[:-len(particle)]
+                    # Enforce the Korean batchim-conditioned allomorph.
+                    if stem and re.fullmatch(r"[가-힣]+", stem[-1]):
+                        code = ord(stem[-1]) - 0xAC00
+                        has_final = 0 <= code <= 11171 and code % 28 != 0
+                        ending_set = set(pair)
+                        valid = (("이", "가") if ending_set == {"이", "가"} else
+                                 ("은", "는") if ending_set == {"은", "는"} else
+                                 ("을", "를") if ending_set == {"을", "를"} else
+                                 tuple(pair))
+                        correct_particle = valid[0] if has_final else valid[1]
+                        accepted.append(stem + correct_particle)
+        return any(entered == normalize(answer).casefold()
+                   for answer in accepted)
 
     def grade_vocab(card_id, input_key):
         conn = namespace["db"]()
@@ -1823,25 +1819,25 @@ def install_v2(namespace):
             expected_flexible = answer[common:] or answer
         with st.expander("✏️ Edit this card", expanded=False):
             st.caption("Fields are prefilled from this card. Changes apply to this card in Vocabulary Review.")
-            source_sentence_default = str(card.get("source_sentence") or str(card["prompt"]).replace("___", str(card["answer"]), 1))
+            current_source = str(card.get("source_sentence") or str(card["prompt"]).replace("___", str(card["answer"]), 1))
             with st.form(key=f"v2_vocab_edit_form_{card_id}"):
-                edit_source_sentence = st.text_area("Full Korean sentence", value=source_sentence_default)
-                edit_blank_target = st.text_input("Korean part to hide and ask for", value=str(card["answer"]), help="This exact text becomes the expected answer and is replaced by ___.")
+                edit_source = st.text_area("Full Korean sentence", value=current_source)
+                edit_blank = st.text_input("Korean part to hide and ask for", value=str(card["answer"]), help="The exact selected phrase becomes the expected answer and is replaced by ___.")
                 edit_translation = st.text_area("English sentence", value=str(card["translation"]))
-                edit_answer = edit_blank_target
+                edit_answer = edit_blank
                 edit_highlight = st.text_input("Exact English words to highlight", value=expected_highlight)
                 edit_flexible = st.text_input("Mark the answer part that is grammar and may change", value=expected_flexible, help="Mark the exact substring from the expected answer; do not enter a list of alternatives.")
                 edit_noun_rule = st.text_input("Noun particle pair (optional)", value=str(card.get("noun_ending_rule", "") or ""), help="For example 이, 가 or 은, 는. Use this when a noun particle changes according to 받침.")
-                save_vocab = st.form_submit_button("Save card")
+                save_vocab = st.form_submit_button("Apply changes to this card", type="primary")
                 if save_vocab:
-                    if not edit_blank_target.strip() or edit_source_sentence.count(edit_blank_target.strip()) != 1:
+                    if not edit_blank.strip() or edit_source.count(edit_blank.strip()) != 1:
                         st.error("The selected Korean part must appear exactly once in the full sentence.")
                     elif edit_flexible.strip() and edit_answer.count(edit_flexible.strip()) != 1:
                         st.error("The marked grammar part must appear once in the expected answer.")
                     else:
                         conn = namespace["db"]()
-                        rebuilt_prompt = edit_source_sentence.replace(edit_blank_target.strip(), "___", 1)
-                        conn.execute("UPDATE v2_vocab_cards SET prompt=?,source_sentence=?,translation=?,answer=?,english_highlight=?,flexible_grammar_span=?,noun_ending_rule=? WHERE id=?", (rebuilt_prompt.strip(), edit_source_sentence.strip(), edit_translation.strip(), edit_blank_target.strip(), edit_highlight.strip(), edit_flexible.strip(), edit_noun_rule.strip(), card_id))
+                        rebuilt_prompt = edit_source.replace(edit_blank.strip(), "___", 1)
+                        conn.execute("UPDATE v2_vocab_cards SET prompt=?,source_sentence=?,translation=?,answer=?,english_highlight=?,flexible_grammar_span=?,noun_ending_rule=? WHERE id=?", (rebuilt_prompt.strip(), edit_source.strip(), edit_translation.strip(), edit_blank.strip(), edit_highlight.strip(), edit_flexible.strip(), edit_noun_rule.strip(), card_id))
                         conn.commit(); conn.close()
                         st.session_state.get("_vocab_review_card_cache", {}).pop(str(card_id), None)
                         st.success("Card saved.")

@@ -1,6 +1,4 @@
-Replace both files in the deployed V2 app folder:
+Replace both files in the V2 project folder:
 - korean_bunpro_app_v2.py
 - korean_bunpro_v2_features.py
-The app adds required columns automatically on startup. Keep your existing database.
-The Vocabulary Review editor uses Full Korean sentence + Korean part to hide to rebuild the cloze and expected answer. English highlight controls the displayed highlight; the flexible span and noun particle pair affect answer grading.
-The Grammar Review editor changes the prompt, English highlight, base-form hint, and selected related grammar hint.
+Open the card's Edit this card section, make changes, and click the visible “Apply changes to this card” button. The app writes them to the database and rerenders the card. Do not edit the database manually.
