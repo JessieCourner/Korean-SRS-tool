@@ -3685,28 +3685,27 @@ def render_card(card):
                 f'<b>{escape(str(notice.get("correct_answer", card["answer"])) )}</b></div>',
                 unsafe_allow_html=True,
             )
-    if not st.session_state.get("result_card_id"):
-        with st.expander("Edit this card"):
-            st.caption("These settings apply to this card on future reviews.")
-            edit_prompt = st.text_area("Korean sentence with one ___ blank", value=str(card["prompt"]), key=f"edit_prompt_{card['id']}")
-            edit_translation = st.text_area("English sentence / translation", value=str(card["translation"]), key=f"edit_translation_{card['id']}")
-            edit_answer = st.text_input("Expected answer", value=str(card["answer"]), key=f"edit_answer_{card['id']}")
-            edit_highlight = st.text_input("Exact English words to highlight", value=str(explicit_highlight or ""), key=f"edit_highlight_{card['id']}")
-            flexible_span = st.text_input("Mark the answer part that is grammar and should not be checked strictly", value=str(flexible_value or ""), key=f"edit_flexible_span_{card['id']}", help="Select/copy the exact grammar substring from Expected answer (for example, a conjugated ending). You are marking the part of the correct answer whose surface form may vary; you do not enter alternative answers. The rest of the answer must still match. If a noun and its particle change together, include both in this span or configure the particle family below.")
-            noun_rule = st.text_input("Noun particle pair (optional)", value=str(noun_rule_value or ""), key=f"edit_noun_rule_{card['id']}", help="Use a pair such as 이, 가; 은, 는; 을, 를; 과, 와; 아, 야. The app checks the noun stem and accepts only the particle that matches 받침. Use this when the noun itself stays the same and only its particle changes.")
-            if st.button("Save card changes", key=f"save_card_edit_{card['id']}", type="primary"):
-                if edit_prompt.count("___") != 1 or not edit_answer.strip():
-                    st.error("The Korean prompt must contain exactly one ___ and the answer cannot be empty.")
-                else:
-                    if flexible_span.strip() and edit_answer.count(flexible_span.strip()) != 1:
-                        st.error("The marked grammar part must appear exactly once in the expected answer.")
-                        st.stop()
-                    c = db()
-                    c.execute("UPDATE cards SET prompt=?, translation=?, answer=?, english_highlight=?, flexible_grammar_span=?, noun_ending_rule=? WHERE id=?", (edit_prompt.strip(), edit_translation.strip(), edit_answer.strip(), edit_highlight.strip(), flexible_span.strip(), noun_rule.strip(), card["id"]))
-                    c.commit(); c.close()
-                    st.session_state.pop("_review_answer_cache", None)
-                    st.success("Card updated.")
-                    st.rerun(scope="fragment")
+    with st.expander("✏️ Edit this card", expanded=False):
+        st.caption("These settings apply to this card on future reviews.")
+        edit_prompt = st.text_area("Korean sentence with one ___ blank", value=str(card["prompt"]), key=f"edit_prompt_{card['id']}")
+        edit_translation = st.text_area("English sentence / translation", value=str(card["translation"]), key=f"edit_translation_{card['id']}")
+        edit_answer = st.text_input("Expected answer", value=str(card["answer"]), key=f"edit_answer_{card['id']}")
+        edit_highlight = st.text_input("Exact English words to highlight", value=str(explicit_highlight or ""), key=f"edit_highlight_{card['id']}")
+        flexible_span = st.text_input("Mark the answer part that is grammar and should not be checked strictly", value=str(flexible_value or ""), key=f"edit_flexible_span_{card['id']}", help="Select/copy the exact grammar substring from Expected answer (for example, a conjugated ending). You are marking the part of the correct answer whose surface form may vary; you do not enter alternative answers. The rest of the answer must still match. If a noun and its particle change together, include both in this span or configure the particle family below.")
+        noun_rule = st.text_input("Noun particle pair (optional)", value=str(noun_rule_value or ""), key=f"edit_noun_rule_{card['id']}", help="Use a pair such as 이, 가; 은, 는; 을, 를; 과, 와; 아, 야. The app checks the noun stem and accepts only the particle that matches 받침. Use this when the noun itself stays the same and only its particle changes.")
+        if st.button("Save card changes", key=f"save_card_edit_{card['id']}", type="primary"):
+            if edit_prompt.count("___") != 1 or not edit_answer.strip():
+                st.error("The Korean prompt must contain exactly one ___ and the answer cannot be empty.")
+            else:
+                if flexible_span.strip() and edit_answer.count(flexible_span.strip()) != 1:
+                    st.error("The marked grammar part must appear exactly once in the expected answer.")
+                    st.stop()
+                c = db()
+                c.execute("UPDATE cards SET prompt=?, translation=?, answer=?, english_highlight=?, flexible_grammar_span=?, noun_ending_rule=? WHERE id=?", (edit_prompt.strip(), edit_translation.strip(), edit_answer.strip(), edit_highlight.strip(), flexible_span.strip(), noun_rule.strip(), card["id"]))
+                c.commit(); c.close()
+                st.session_state.pop("_review_answer_cache", None)
+                st.success("Card updated.")
+                st.rerun(scope="fragment")
     with st.expander("Show the word in its base form"):
         st.write(meaningful_base_form_hint(card))
     with st.expander("Show a grammar hint"):
