@@ -1,6 +1,6 @@
-V2 update files
-Replace BOTH files in mochi_hangul_v2:
+Replace both files in the deployed V2 app folder:
 - korean_bunpro_app_v2.py
 - korean_bunpro_v2_features.py
-Keep the rest of the project and your database. On startup, the app adds the new card fields automatically.
-The V2 entry point is korean_bunpro_app_v2.py.
+The app adds required columns automatically on startup. Keep your existing database.
+The Vocabulary Review editor uses Full Korean sentence + Korean part to hide to rebuild the cloze and expected answer. English highlight controls the displayed highlight; the flexible span and noun particle pair affect answer grading.
+The Grammar Review editor changes the prompt, English highlight, base-form hint, and selected related grammar hint.
