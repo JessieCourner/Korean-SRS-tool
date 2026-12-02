@@ -11,13 +11,15 @@ Dashboard and vocabulary review
 Start vocabulary review opens the review queue immediately. Review Pack buttons open a queue scoped to that pack. The Dashboard includes a control to add 1–20 unseen vocabulary cards; the selected number becomes the daily new-card limit. Cards that do not fit today are scheduled on later days. The Dashboard also keeps a separate action for finding or adding one specific word.
 
 Streak
-The dashboard counts consecutive Budapest calendar days with completed grammar or vocabulary reviews, or studied lessons. Activity timestamps are converted to the learner's timezone before calculating the calendar day. The best streak is calculated from recorded activity days.
+The dashboard counts consecutive Budapest calendar days with completed grammar or vocabulary reviews, or studied lessons. Multiple cards on one date count as one study day. Activity timestamps are converted to the learner's timezone before calculating the calendar day. The best streak is calculated from recorded activity days.
 
 Vocabulary Review card editor
-The wide “✏️ Редактировать карточку / Edit this card” button is available both before answering and on the answer-result screen. It opens fields prefilled from the card. Adjust the Korean sentence and hidden answer, English sentence and highlighted phrase, the grammar substring that can be corrected for free, and a noun particle pair such as 이, 가 or 은, 는. The noun particle pair accepts only the form that matches the noun's final consonant. A wrong form in the marked grammar span allows another attempt without lowering SRS progress or the streak. Click either visible “Применить изменения / Apply changes” button to save; the card and displayed result refresh with the saved fields.
+Click Edit on a card to adjust the Korean sentence and hidden answer, English sentence and highlighted phrase, the grammar substring that can be corrected for free, and a noun particle pair such as 이, 가 or 은, 는. The noun particle pair accepts only the form that matches the noun's final consonant. A wrong form in the marked grammar span allows another attempt without lowering SRS progress or the streak. Click Apply changes to this card to save and refresh the card.
+
+The Edit button is also available on the answer-result screen, so a card can be corrected immediately after checking an answer. English highlight selections can contain multiple words; each selected word is highlighted separately even when the words are not adjacent.
 
 Grammar Review card editor
-The same wide edit button is available both before answering and on the answer-result screen. Adjust the Korean sentence and blank, English highlight, expected answer, and flexible grammar substring. Edit the base-form hint and whether it is shown. Similar grammar choices are listed by lesson number and pattern. Click either visible Apply changes button to persist edits and refresh the card/result.
+Click Edit on a card, including on the answer-result screen, to adjust its Korean blank, English highlight, expected answer, and flexible grammar substring. Edit the base-form hint and whether it is shown. Similar grammar choices are listed by lesson number and pattern. English highlight selections can contain multiple words; each selected word is highlighted wherever it appears. Click Apply changes to persist edits and refresh the card.
 
 Existing cards default to showing the base-form hint. The app adds the show_base_form column during its normal schema migration and retains existing card and review data.
 
@@ -25,4 +27,4 @@ Editor visibility
 Both editors show a prominent Apply changes button above and below their fields. After saving, the app confirms that the current card was updated.
 
 Review answer field
-The inline answer field reserves space based on the expected Korean answer, so it stays in place while typing. The small extra space accommodates short ending and particle variations.
+The inline answer blank reserves a server-rendered width based on the expected Korean answer, so its size stays in place before and during typing. The small extra space accommodates short ending and particle variations.
