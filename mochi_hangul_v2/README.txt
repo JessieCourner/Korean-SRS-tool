@@ -1,4 +1,4 @@
-Mochi Hangul V2 — streak and review editor fixes
+Mochi Hangul V2 — review, editor, streak and dashboard fixes
 
 Install
 Replace these two Python files in the existing V2 project folder:
@@ -6,6 +6,9 @@ Replace these two Python files in the existing V2 project folder:
 - korean_bunpro_v2_features.py
 
 Keep the project's existing lesson and vocabulary seed files beside them. This archive contains only the two replacement modules and this note; it is not a standalone copy of the complete app.
+
+Dashboard and vocabulary review
+Start vocabulary review opens the review queue immediately. Review Pack buttons open a queue scoped to that pack. The Dashboard includes a control to add 1–20 unseen vocabulary cards; the selected number becomes the daily new-card limit. Cards that do not fit today are scheduled on later days. The Dashboard also keeps a separate action for finding or adding one specific word.
 
 Streak
 The dashboard counts consecutive Budapest calendar days with completed grammar or vocabulary reviews, or studied lessons. Activity timestamps are converted to the learner's timezone before calculating the calendar day. The best streak is calculated from recorded activity days.

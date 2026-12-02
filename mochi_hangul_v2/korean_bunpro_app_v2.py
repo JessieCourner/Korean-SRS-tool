@@ -3929,7 +3929,28 @@ def page_dashboard():
             st.button("📖 Start grammar review", key="dashboard_review_top", type="primary", use_container_width=True, on_click=open_review)
         with vocab_col:
             st.button("🗂️ Start vocabulary review", key="v2_dashboard_vocab_review", type="primary", use_container_width=True, on_click=go_vocab_review)
-            st.button("Find or add words", key="v2_dashboard_vocab_add", use_container_width=True, on_click=go_vocab_review)
+            st.button("Find or add a specific word", key="v2_dashboard_vocab_add", use_container_width=True, on_click=go_vocab_add)
+
+    today_vocab_setting = one("SELECT daily_limit FROM v2_vocab_daily_settings WHERE study_date=?", (today(),))
+    vocab_add_count = int(today_vocab_setting["daily_limit"]) if today_vocab_setting else 20
+    scheduled_vocab_today = one("SELECT COUNT(*) AS n FROM v2_vocab_daily_selection WHERE study_date=?", (today(),))["n"]
+    with st.container(key="dashboard_add_vocab", border=True):
+        st.markdown("#### Add new words to study")
+        st.caption(f"{int(scheduled_vocab_today or 0)} new cards are already scheduled for today. Extra cards are placed on later days when today's limit is full.")
+        add_count = st.number_input("Number of new words to add", min_value=1, max_value=20,
+                                    value=vocab_add_count, step=1, key="dashboard_vocab_add_count")
+        add_col, _ = st.columns([1.5, 5])
+        with add_col:
+            if st.button("Add new words", key="dashboard_add_vocab_button", type="primary", use_container_width=True):
+                result = add_new_vocab_cards(add_count)
+                st.session_state["v2_dashboard_vocab_flash"] = result
+                st.rerun()
+        vocab_flash = st.session_state.pop("v2_dashboard_vocab_flash", None)
+        if vocab_flash:
+            if vocab_flash["added"]:
+                st.success(f"Added {vocab_flash['added']} new cards: {vocab_flash['today']} scheduled for today and {vocab_flash['later']} for later days.")
+            else:
+                st.info("There are no unstudied vocabulary cards left to add.")
     current_streak = streak_info()
     streak_status = "Your flame is lit today — keep it glowing!" if current_streak["active_today"] else "Study today to keep the flame glowing."
     st.markdown(
