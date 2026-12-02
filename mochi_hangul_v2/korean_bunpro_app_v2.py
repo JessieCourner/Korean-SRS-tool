@@ -503,8 +503,12 @@ st.markdown("""
     .inline-answer-element input, input.inline-answer-input, input[aria-label^="Answer for card "] {display:inline-block !important; width:1.35em; min-width:1.35em; max-width:none !important; height:1.45em; margin:0 !important; padding:0 !important; font:inherit !important; line-height:inherit !important; vertical-align:baseline !important; text-align:left; appearance:none !important; -webkit-appearance:none !important;}
     .inline-answer-element:focus-within, .inline-answer-element input:focus, input.inline-answer-input:focus, input[aria-label^="Answer for card "]:focus, .inline-answer-element input:hover, input.inline-answer-input:hover, input[aria-label^="Answer for card "]:hover {border:0 !important; border-width:0 !important; border-color:transparent !important; border-bottom:0 !important; outline:0 !important; box-shadow:none !important; background:transparent !important; background-color:transparent !important; background-image:none !important; color:inherit !important; -webkit-text-fill-color:inherit !important; text-decoration:none !important;}
     .inline-answer-element input::placeholder, input.inline-answer-input::placeholder, input[aria-label^="Answer for card "]::placeholder {color:inherit !important; -webkit-text-fill-color:inherit !important; opacity:1 !important;}
-    [data-testid="stForm"].review-answer-form, [data-testid="stForm"] {border:0 !important; background:transparent !important; padding:0 !important;}
-    [data-testid="stForm"] [data-testid="stFormSubmitButton"] {display:none !important; height:0 !important; min-height:0 !important; margin:0 !important; padding:0 !important; overflow:hidden !important;}
+    /* Keep inline review-answer forms visually minimal without hiding the
+       Apply buttons in the card editors, which are also Streamlit forms. */
+    [class*="st-key-review_answer_form_"] [data-testid="stForm"],
+    [class*="st-key-v2_vocab_form_"] [data-testid="stForm"] {border:0 !important; background:transparent !important; padding:0 !important;}
+    [class*="st-key-review_answer_form_"] [data-testid="stFormSubmitButton"],
+    [class*="st-key-v2_vocab_form_"] [data-testid="stFormSubmitButton"] {display:none !important; height:0 !important; min-height:0 !important; margin:0 !important; padding:0 !important; overflow:hidden !important;}
     .answer-widget-marker {display:none !important;}
     .answer-results {padding:8px 0; color:#514064; text-align:center; font-size:1.05rem; line-height:1.8;}
     .answer-results .answer-result-value {color:#4f3d64; font-weight:800;}
