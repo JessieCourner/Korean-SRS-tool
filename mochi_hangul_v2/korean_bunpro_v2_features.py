@@ -1765,7 +1765,8 @@ def install_v2(namespace):
 
     def render_vocab_card_editor(card, card_id):
         """Render the same vocabulary-card editor before and after grading."""
-        card_id = int(card_id)
+        # Vocabulary IDs may be UUID strings in Supabase; keep the original
+        # type for database queries and stringify only when building UI keys.
         state_key = f"v2_card_editor_open_{card_id}"
         if st.session_state.pop("v2_vocab_card_saved_flash", None) == str(card_id):
             st.success("Changes applied. This card now uses your edits.")
