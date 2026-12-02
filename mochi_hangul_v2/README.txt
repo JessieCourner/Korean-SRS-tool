@@ -1,4 +1,19 @@
-Replace both files in the V2 project folder:
+Mochi Hangul V2 — streak and review editor fixes
+
+Install
+Replace these two Python files in the existing V2 project folder:
 - korean_bunpro_app_v2.py
 - korean_bunpro_v2_features.py
-Open the card's Edit this card section, make changes, and click the visible “Apply changes to this card” button. The app writes them to the database and rerenders the card. Do not edit the database manually.
+
+Keep the project's existing lesson and vocabulary seed files beside them. This archive contains only the two replacement modules and this note; it is not a standalone copy of the complete app.
+
+Streak
+The dashboard counts consecutive Budapest calendar days with completed grammar or vocabulary reviews, or studied lessons. Activity timestamps are converted to the learner's timezone before calculating the calendar day. The best streak is calculated from recorded activity days.
+
+Vocabulary Review card editor
+Click Edit on a card to adjust the Korean sentence and hidden answer, English sentence and highlighted phrase, the grammar substring that can be corrected for free, and a noun particle pair such as 이, 가 or 은, 는. The noun particle pair accepts only the form that matches the noun's final consonant. A wrong form in the marked grammar span allows another attempt without lowering SRS progress or the streak. Click Apply changes to this card to save and refresh the card.
+
+Grammar Review card editor
+Click Edit on a card to adjust its Korean blank, English highlight, expected answer, and flexible grammar substring. Edit the base-form hint and whether it is shown. Similar grammar choices are listed by lesson number and pattern. Click Apply changes to persist edits and refresh the card.
+
+Existing cards default to showing the base-form hint. The app adds the show_base_form column during its normal schema migration and retains existing card and review data.

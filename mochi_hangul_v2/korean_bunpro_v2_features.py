@@ -1525,11 +1525,6 @@ def install_v2(namespace):
         normalize = namespace["normalize"]
         entered = normalize(str(user_answer or "")).casefold()
         expected = normalize(str(correct_answer or ""))
-        span = normalize(str(flexible_span or ""))
-        if span and expected.count(span) == 1:
-            before, after = expected.split(span, 1)
-            if len(entered) > len(before) + len(after) and entered.startswith(before) and entered.endswith(after):
-                return True
         accepted = list(vocab_acceptable_answers(base_form, correct_answer))
         pair = [normalize(x) for x in re.split(r"[,;|/]", str(noun_rule or "")) if normalize(x)]
         if len(pair) == 2:
@@ -1571,13 +1566,21 @@ def install_v2(namespace):
                 # Every card in the vocabulary review table gets the same
                 # target-word check: correct lexeme + wrong grammar means a
                 # free correction retry, with no SRS or streak update.
+                # The editor's marked grammar span is a targeted retry zone,
+                # not an automatic correct answer. This lets the learner fix
+                # that form before the card is graded.
+                flexible_retry = namespace["matches_flexible_grammar_span"](
+                    user_answer, card["answer"], card.get("flexible_grammar_span", "")
+                )
+                flexible_span = str(card.get("flexible_grammar_span", "") or "").strip()
                 lexical_retry = vocab_lexical_input_word_matches(
                     user_answer, card["base_form"], card["target"], card["part_of_speech"]
                 )
                 grammar_retry = is_grammar_vocab_card(card) and grammar_target_word_matches(
                     user_answer, card["answer"]
                 )
-                if lexical_retry or grammar_retry:
+                free_grammar_retry = lexical_retry and (flexible_retry or not flexible_span)
+                if free_grammar_retry or grammar_retry:
                     st.session_state["vocab_free_retry_card"] = str(card_id)
                     st.session_state["vocab_grammar_peek_card"] = None
                     return
@@ -1834,8 +1837,8 @@ def install_v2(namespace):
                 edit_translation = st.text_area("English sentence", value=str(card["translation"]))
                 edit_answer = edit_blank
                 edit_highlight = st.text_input("Exact English words to highlight", value=expected_highlight)
-                edit_flexible = st.text_input("Mark the answer part that is grammar and may change", value=expected_flexible, help="Mark the exact substring from the expected answer; do not enter a list of alternatives.")
-                edit_noun_rule = st.text_input("Noun particle pair (optional)", value=str(card.get("noun_ending_rule", "") or ""), help="For example 이, 가 or 은, 는. Use this when a noun particle changes according to 받침.")
+                edit_flexible = st.text_input("Mark the grammar part that can be corrected for free", value=expected_flexible, help="Mark the exact grammar substring in Expected answer. If the word and the rest of the answer are right but this part is wrong, you can retry it without lowering SRS progress or the streak.")
+                edit_noun_rule = st.text_input("Noun particle pair (optional)", value=str(card.get("noun_ending_rule", "") or ""), help="For example 이, 가 or 은, 는. Use this when the noun particle changes according to 받침; the app accepts only the particle that matches the noun's final consonant.")
                 save_vocab = st.form_submit_button("Apply changes to this card", type="primary")
                 if save_vocab:
                     if not edit_blank.strip() or edit_source.count(edit_blank.strip()) != 1:

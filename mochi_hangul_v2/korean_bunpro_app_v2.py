@@ -1058,7 +1058,12 @@ def db():
         st.session_state["_supabase_connection"] = cached_connection
         return cached_connection
     c = sqlite3.connect(DB_PATH)
-    c.row_factory = sqlite3.Row
+    # Match the mapping-style rows returned by the Postgres adapter. Review
+    # cards use .get() for optional migrated fields; sqlite3.Row has no .get()
+    # and otherwise fails as soon as the local SQLite fallback renders one.
+    c.row_factory = lambda cursor, values: CompatRow(
+        {column[0]: values[index] for index, column in enumerate(cursor.description)}
+    )
     return c
 
 
@@ -1120,7 +1125,8 @@ def init_db():
         free_grammar_variants TEXT DEFAULT '[]',
         noun_ending_rule TEXT DEFAULT '',
         flexible_grammar_span TEXT DEFAULT '',
-        related_grammar TEXT DEFAULT ''
+        related_grammar TEXT DEFAULT '',
+        show_base_form INTEGER NOT NULL DEFAULT 1
     );
     CREATE TABLE IF NOT EXISTS reviews (
         card_id INTEGER PRIMARY KEY,
@@ -1189,7 +1195,7 @@ def init_db():
             c.execute("ALTER TABLE cards ADD COLUMN answer_form TEXT DEFAULT ''")
         if "seed_index" not in card_columns:
             c.execute("ALTER TABLE cards ADD COLUMN seed_index INTEGER")
-        for column, definition in {"blank_text":"TEXT DEFAULT ''", "english_highlight":"TEXT DEFAULT ''", "free_grammar_variants":"TEXT DEFAULT '[]'", "noun_ending_rule":"TEXT DEFAULT ''", "flexible_grammar_span":"TEXT DEFAULT ''", "related_grammar":"TEXT DEFAULT ''"}.items():
+        for column, definition in {"blank_text":"TEXT DEFAULT ''", "english_highlight":"TEXT DEFAULT ''", "free_grammar_variants":"TEXT DEFAULT '[]'", "noun_ending_rule":"TEXT DEFAULT ''", "flexible_grammar_span":"TEXT DEFAULT ''", "related_grammar":"TEXT DEFAULT ''", "show_base_form":"INTEGER NOT NULL DEFAULT 1"}.items():
             if column not in card_columns:
                 c.execute(f"ALTER TABLE cards ADD COLUMN {column} {definition}")
         review_columns = postgres_columns("reviews")
@@ -1203,7 +1209,7 @@ def init_db():
             c.execute("ALTER TABLE cards ADD COLUMN answer_form TEXT DEFAULT ''")
         if "seed_index" not in card_columns:
             c.execute("ALTER TABLE cards ADD COLUMN seed_index INTEGER")
-        for column, definition in {"blank_text":"TEXT DEFAULT ''", "english_highlight":"TEXT DEFAULT ''", "free_grammar_variants":"TEXT DEFAULT '[]'", "noun_ending_rule":"TEXT DEFAULT ''", "flexible_grammar_span":"TEXT DEFAULT ''", "related_grammar":"TEXT DEFAULT ''"}.items():
+        for column, definition in {"blank_text":"TEXT DEFAULT ''", "english_highlight":"TEXT DEFAULT ''", "free_grammar_variants":"TEXT DEFAULT '[]'", "noun_ending_rule":"TEXT DEFAULT ''", "flexible_grammar_span":"TEXT DEFAULT ''", "related_grammar":"TEXT DEFAULT ''", "show_base_form":"INTEGER NOT NULL DEFAULT 1"}.items():
             if column not in card_columns:
                 c.execute(f"ALTER TABLE cards ADD COLUMN {column} {definition}")
         for column, definition in review_migrations.items():
@@ -1686,6 +1692,14 @@ def streak_info():
         try:
             raw_day = row["day"]
             if isinstance(raw_day, datetime):
+                # PostgreSQL drivers may return timestamp columns as datetime
+                # objects. Convert them to the learner's timezone before
+                # taking the calendar date (UTC near midnight can be the
+                # previous or next Budapest day).
+                if raw_day.tzinfo is not None:
+                    raw_day = raw_day.astimezone(APP_TIMEZONE)
+                else:
+                    raw_day = raw_day.replace(tzinfo=timezone.utc).astimezone(APP_TIMEZONE)
                 days.add(raw_day.date())
             elif isinstance(raw_day, date):
                 days.add(raw_day)
@@ -3676,6 +3690,11 @@ def render_card(card):
     prompt_html = escape(str(card["prompt"])).replace("___", blank, 1).replace("\n", "<br>")
     card_keys = set(card.keys()) if hasattr(card, "keys") else set(card)
     explicit_highlight = card["english_highlight"] if "english_highlight" in card_keys else ""
+    if not explicit_highlight:
+        legacy_markup = highlight_grammar_translation(card["translation"], card["pattern"])
+        legacy_match = re.search(r'<span class="grammar-target">(.*?)</span>', legacy_markup)
+        if legacy_match:
+            explicit_highlight = re.sub(r"<[^>]+>", "", legacy_match.group(1))
     flexible_value = card["flexible_grammar_span"] if "flexible_grammar_span" in card_keys else ""
     noun_rule_value = card["noun_ending_rule"] if "noun_ending_rule" in card_keys else ""
     translation_html = (highlight_explicit_english(card["translation"], explicit_highlight) if explicit_highlight else highlight_grammar_translation(card["translation"], card["pattern"])).replace("\n", "<br>")
@@ -3705,9 +3724,12 @@ def render_card(card):
         flexible_span = st.text_input("Mark the answer part that is grammar and should not be checked strictly", value=str(flexible_value or ""), key=f"edit_flexible_span_{card['id']}", help="Select/copy the exact grammar substring from Expected answer (for example, a conjugated ending). You are marking the part of the correct answer whose surface form may vary; you do not enter alternative answers. The rest of the answer must still match. If a noun and its particle change together, include both in this span or configure the particle family below.")
         noun_rule = st.text_input("Noun particle pair (optional)", value=str(noun_rule_value or ""), key=f"edit_noun_rule_{card['id']}", help="Use a pair such as 이, 가; 은, 는; 을, 를; 과, 와; 아, 야. The app checks the noun stem and accepts only the particle that matches 받침. Use this when the noun itself stays the same and only its particle changes.")
         edit_hint = st.text_input("Show the word in its base form", value=str(card["hint"] or ""), key=f"edit_hint_{card['id']}")
-        grammar_options = sorted({str(r["pattern"]).strip() for r in rows("SELECT DISTINCT pattern FROM lessons WHERE pattern IS NOT NULL AND pattern<>''") if str(r["pattern"]).strip()})
-        saved_related = [x for x in str(card["related_grammar"] or "").split("\n") if x in grammar_options]
-        similar_grammar = st.multiselect("Similar grammar for a correction hint", grammar_options, default=saved_related, key=f"edit_related_grammar_{card['id']}", help="Choose related patterns from the grammar lessons. If an answer is wrong, the app will prompt you to choose another grammar form.")
+        lesson_rows = rows("SELECT lesson_number, pattern FROM lessons WHERE pattern IS NOT NULL AND pattern<>'' ORDER BY lesson_number")
+        grammar_options = {f"Lesson {int(r['lesson_number'])}: {str(r['pattern']).strip()}": str(r['pattern']).strip() for r in lesson_rows}
+        saved_patterns = set(x for x in str(card["related_grammar"] or "").split("\n") if x)
+        saved_related = [label for label, pattern in grammar_options.items() if pattern in saved_patterns]
+        similar_grammar = st.multiselect("Similar grammar for a correction hint", list(grammar_options), default=saved_related, key=f"edit_related_grammar_{card['id']}", help="Choose the related lesson patterns. If an answer uses one of these forms, the app will ask you to choose a different grammar form.")
+        show_base = st.checkbox("Show the word in its base form", value=bool(card.get("show_base_form", 1)), key=f"edit_show_base_{card['id']}")
         if st.button("Apply changes", key=f"save_card_edit_{card['id']}", type="primary"):
             if edit_prompt.count("___") != 1 or not edit_answer.strip():
                 st.error("The Korean prompt must contain exactly one ___ and the answer cannot be empty.")
@@ -3716,14 +3738,15 @@ def render_card(card):
                     st.error("The marked grammar part must appear exactly once in the expected answer.")
                     st.stop()
                 c = db()
-                c.execute("UPDATE cards SET prompt=?, translation=?, answer=?, english_highlight=?, flexible_grammar_span=?, noun_ending_rule=?, hint=?, related_grammar=? WHERE id=?", (edit_prompt.strip(), edit_translation.strip(), edit_answer.strip(), edit_highlight.strip(), flexible_span.strip(), noun_rule.strip(), edit_hint.strip(), "\n".join(similar_grammar), card["id"]))
+                related_patterns = [grammar_options[label] for label in similar_grammar]
+                c.execute("UPDATE cards SET prompt=?, translation=?, answer=?, english_highlight=?, flexible_grammar_span=?, noun_ending_rule=?, hint=?, related_grammar=?, show_base_form=? WHERE id=?", (edit_prompt.strip(), edit_translation.strip(), edit_answer.strip(), edit_highlight.strip(), flexible_span.strip(), noun_rule.strip(), edit_hint.strip(), "\n".join(related_patterns), int(show_base), card["id"]))
                 c.commit(); c.close()
                 # Update the object currently rendered in this review frame as
                 # well as the durable row, so the change is visible at once.
                 for field, value in (("prompt", edit_prompt.strip()), ("translation", edit_translation.strip()),
                                      ("answer", edit_answer.strip()), ("english_highlight", edit_highlight.strip()),
                                      ("flexible_grammar_span", flexible_span.strip()), ("noun_ending_rule", noun_rule.strip()),
-                                     ("hint", edit_hint.strip()), ("related_grammar", "\n".join(similar_grammar))):
+                                     ("hint", edit_hint.strip()), ("related_grammar", "\n".join(related_patterns)), ("show_base_form", int(show_base))):
                     try:
                         card[field] = value
                     except Exception:
@@ -3731,8 +3754,9 @@ def render_card(card):
                 st.session_state.pop("_review_answer_cache", None)
                 st.session_state[f"card_editor_open_{card['id']}"] = False
                 st.rerun()
-    with st.expander("Show the word in its base form"):
-        st.write(meaningful_base_form_hint(card))
+    if bool(card.get("show_base_form", 1)):
+        with st.expander("Show the word in its base form"):
+            st.write(meaningful_base_form_hint(card))
     with st.expander("Show a grammar hint"):
         st.write(card["explanation"])
     with st.form(key=form_key, clear_on_submit=False):
