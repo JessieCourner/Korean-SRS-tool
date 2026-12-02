@@ -2601,6 +2601,21 @@ def noun_particle_answers(answer, configured):
     return []
 
 
+def answer_matches_card_definition(user_answer, card):
+    """Check a stored answer against the card's current correction rules."""
+    entered = normalize(user_answer)
+    expected = normalize(card["answer"])
+    accepted = card_accepted_answers(card)
+    noun_rule = str(card.get("noun_ending_rule", "") or "").strip()
+    if noun_rule:
+        variants = [part.strip() for part in re.split(r"[,;|\n]", noun_rule) if part.strip()]
+        accepted.extend(noun_particle_answers(expected, variants))
+    flexible = matches_flexible_grammar_span(
+        entered, expected, card.get("flexible_grammar_span", "")
+    )
+    return flexible or any(entered.casefold() == value.casefold() for value in accepted)
+
+
 def inferred_answer_form(card):
     """Return the checked speech/register instruction for this card."""
     return normalize(card["answer_form"] if "answer_form" in card.keys() else "")
@@ -3161,15 +3176,21 @@ def mount_inline_answer(slot_id, marker_id, input_label, feedback=None):
             measure.style.whiteSpace = 'pre';
             copyPromptFont(measure, promptStyle);
             measure.style.fontWeight = slot.querySelector('.inline-answer-feedback') ? '850' : promptStyle.fontWeight;
-            measure.textContent = input.value || input.placeholder || '...';
+            // Reserve the blank's width from the expected answer so the
+            // centered sentence does not shift as the learner types.
+            const sizingText = String(feedbackData.sizing_answer || feedbackData.correct_answer || '');
+            measure.textContent = sizingText || input.value || input.placeholder || '...';
             parentWindow.document.body.appendChild(measure);
-            const minimum = (parseFloat(promptStyle.fontSize) || 16) * 1.25;
-            const width = Math.max(minimum, measure.getBoundingClientRect().width + 6);
+            const fontSize = parseFloat(promptStyle.fontSize) || 16;
+            const minimum = fontSize * 1.25;
+            // Keep the slot fixed while typing. The extra room covers a
+            // short ending or particle variation without shifting the line.
+            const width = Math.max(minimum, measure.getBoundingClientRect().width + fontSize * 1.25 + 6);
             const widthText = Math.ceil(width) + 'px';
             const lineHeightText = Math.ceil(lineHeightPx(promptStyle)) + 'px';
             // The blank is a real inline box in the Korean sentence. Its
-            // width changes with the value, so the complete sentence remains
-            // centered and never runs underneath the answer text.
+            // reserved width stays constant as the answer is typed, so the
+            // centered sentence and input position remain stable.
             slot.style.setProperty('display', 'inline-block', 'important');
             slot.style.setProperty('width', widthText, 'important');
             slot.style.setProperty('min-width', widthText, 'important');
@@ -3663,6 +3684,121 @@ def meaningful_base_form_hint(card):
     construction = stem + "지 " + auxiliary + "다"
     return f"Base form: {lemma}"
 
+def render_grammar_card_editor(card):
+    """Show the same per-card editor in the question and answer-result states."""
+    card_id = card["id"]
+    if st.session_state.pop(f"card_edit_saved_{card_id}", False):
+        st.success("Changes applied. This card now uses your edits.")
+    if st.button(
+        "✏️ Редактировать карточку / Edit this card",
+        key=f"toggle_card_edit_{card_id}",
+        help="Edit the sentence, answer, English highlight, or grammar settings for this card.",
+        use_container_width=True,
+    ):
+        state_key = f"card_editor_open_{card_id}"
+        st.session_state[state_key] = not st.session_state.get(state_key, False)
+
+    if not st.session_state.get(f"card_editor_open_{card_id}", False):
+        return
+
+    card_keys = set(card.keys()) if hasattr(card, "keys") else set(card)
+    explicit_highlight = card["english_highlight"] if "english_highlight" in card_keys else ""
+    if not explicit_highlight:
+        legacy_markup = highlight_grammar_translation(card["translation"], card["pattern"])
+        legacy_match = re.search(r'<span class="grammar-target">(.*?)</span>', legacy_markup)
+        if legacy_match:
+            explicit_highlight = re.sub(r"<[^>]+>", "", legacy_match.group(1))
+    flexible_value = card["flexible_grammar_span"] if "flexible_grammar_span" in card_keys else ""
+    noun_rule_value = card["noun_ending_rule"] if "noun_ending_rule" in card_keys else ""
+    revision_key = f"card_editor_revision_{card_id}"
+    revision = int(st.session_state.get(revision_key, 0))
+    suffix = f"{card_id}_r{revision}"
+    with st.container(border=True, key=f"card_editor_panel_{card_id}"):
+        st.markdown("#### Edit this card")
+        st.caption("Fields are prefilled from this card. Press Apply changes to save them.")
+        with st.form(key=f"grammar_card_editor_{suffix}", clear_on_submit=False):
+            apply_top = st.form_submit_button(
+                "✅ Применить изменения / Apply changes",
+                key=f"save_card_edit_top_{suffix}", type="primary", use_container_width=True,
+            )
+            edit_prompt = st.text_area(
+                "Korean sentence with one ___ blank", value=str(card["prompt"]), key=f"edit_prompt_{suffix}"
+            )
+            edit_translation = st.text_area(
+                "English sentence / translation", value=str(card["translation"]), key=f"edit_translation_{suffix}"
+            )
+            edit_answer = st.text_input(
+                "Expected answer", value=str(card["answer"]), key=f"edit_answer_{suffix}"
+            )
+            edit_highlight = st.text_input(
+                "Exact English words to highlight", value=str(explicit_highlight or ""), key=f"edit_highlight_{suffix}"
+            )
+            flexible_span = st.text_input(
+                "Mark the answer part that is grammar and should not be checked strictly",
+                value=str(flexible_value or ""), key=f"edit_flexible_span_{suffix}",
+                help="Select the exact grammar substring from Expected answer. The rest of the answer must still match. If a noun and its particle change together, include both here or configure the particle family below.",
+            )
+            noun_rule = st.text_input(
+                "Noun particle pair (optional)", value=str(noun_rule_value or ""), key=f"edit_noun_rule_{suffix}",
+                help="Use a pair such as 이, 가; 은, 는; 을, 를; 과, 와; 아, 야. The app accepts only the particle that matches 받침.",
+            )
+            edit_hint = st.text_input(
+                "Show the word in its base form", value=str(card["hint"] or ""), key=f"edit_hint_{suffix}"
+            )
+            lesson_rows = rows("SELECT lesson_number, pattern FROM lessons WHERE pattern IS NOT NULL AND pattern<>'' ORDER BY lesson_number")
+            grammar_options = {
+                f"Lesson {int(r['lesson_number'])}: {str(r['pattern']).strip()}": str(r["pattern"]).strip()
+                for r in lesson_rows
+            }
+            saved_patterns = set(x for x in str(card["related_grammar"] or "").split("\n") if x)
+            saved_related = [label for label, pattern in grammar_options.items() if pattern in saved_patterns]
+            similar_grammar = st.multiselect(
+                "Similar grammar for a correction hint", list(grammar_options), default=saved_related,
+                key=f"edit_related_grammar_{suffix}",
+                help="Choose related patterns from the grammar lessons. If an answer uses one, the app asks you to choose a different grammar form.",
+            )
+            show_base = st.checkbox(
+                "Show the word in its base form", value=bool(card.get("show_base_form", 1)), key=f"edit_show_base_{suffix}"
+            )
+            apply_bottom = st.form_submit_button(
+                "✅ Применить изменения / Apply changes",
+                key=f"save_card_edit_bottom_{suffix}", type="primary", use_container_width=True,
+            )
+
+        if apply_top or apply_bottom:
+            if edit_prompt.count("___") != 1 or not edit_answer.strip():
+                st.error("The Korean prompt must contain exactly one ___ and the answer cannot be empty.")
+            elif flexible_span.strip() and edit_answer.count(flexible_span.strip()) != 1:
+                st.error("The marked grammar part must appear exactly once in the expected answer.")
+            else:
+                c = db()
+                related_patterns = [grammar_options[label] for label in similar_grammar]
+                c.execute(
+                    "UPDATE cards SET prompt=?, translation=?, answer=?, english_highlight=?, flexible_grammar_span=?, noun_ending_rule=?, hint=?, related_grammar=?, show_base_form=? WHERE id=?",
+                    (edit_prompt.strip(), edit_translation.strip(), edit_answer.strip(), edit_highlight.strip(),
+                     flexible_span.strip(), noun_rule.strip(), edit_hint.strip(), "\n".join(related_patterns),
+                     int(show_base), card_id),
+                )
+                c.commit()
+                c.close()
+                for field, value in (
+                    ("prompt", edit_prompt.strip()), ("translation", edit_translation.strip()),
+                    ("answer", edit_answer.strip()), ("english_highlight", edit_highlight.strip()),
+                    ("flexible_grammar_span", flexible_span.strip()), ("noun_ending_rule", noun_rule.strip()),
+                    ("hint", edit_hint.strip()), ("related_grammar", "\n".join(related_patterns)),
+                    ("show_base_form", int(show_base)),
+                ):
+                    try:
+                        card[field] = value
+                    except Exception:
+                        pass
+                st.session_state.pop("_review_answer_cache", None)
+                st.session_state[revision_key] = revision + 1
+                st.session_state[f"card_editor_open_{card_id}"] = False
+                st.session_state[f"card_edit_saved_{card_id}"] = True
+                st.rerun()
+
+
 def render_card(card):
     st.session_state.setdefault("_review_answer_cache", {})[card["id"]] = dict(card)
     st.session_state.setdefault("_review_card_context", {})[card["id"]] = {
@@ -3681,14 +3817,15 @@ def render_card(card):
     if not notice or int(notice.get("card_id", -1)) != int(card["id"]):
         notice = None
     card_hint = card["hint"] if "hint" in card.keys() else ""
-    feedback = None
+    feedback = {"sizing_answer": str(card["answer"])}
     blank_content = ""
     retry_note = ""
     if notice:
         correct_answer = str(notice.get("correct_answer", card["answer"]))
         typed_markup = answer_diff_markup(notice.get("user_answer", ""), correct_answer, card_hint)
         blank_content = f'<span class="inline-answer-feedback">{typed_markup}</span>'
-        feedback = {"correct_answer": correct_answer, "lexical_hint": card_hint}
+        feedback = {"correct_answer": correct_answer, "lexical_hint": card_hint,
+                    "sizing_answer": str(card["answer"])}
         retry_note = f'<div class="review-retry-hint">{escape(notice["text"])}</div>'
     blank = f'<span class="inline-answer-slot" id="{slot_id}">{blank_content}</span>'
     prompt_html = escape(str(card["prompt"])).replace("___", blank, 1).replace("\n", "<br>")
@@ -3714,58 +3851,7 @@ def render_card(card):
                 f'<b>{escape(str(notice.get("correct_answer", card["answer"])) )}</b></div>',
                 unsafe_allow_html=True,
             )
-    if st.session_state.pop(f"card_edit_saved_{card['id']}", False):
-        st.success("Changes applied. This card now uses your edits.")
-    edit_left, edit_button_col = st.columns([8, 1])
-    with edit_button_col:
-        if st.button("✏️ Edit", key=f"toggle_card_edit_{card['id']}", help="Edit this card"):
-            state_key = f"card_editor_open_{card['id']}"
-            st.session_state[state_key] = not st.session_state.get(state_key, False)
-    if st.session_state.get(f"card_editor_open_{card['id']}", False):
-        with st.container(border=True, key=f"card_editor_panel_{card['id']}"):
-            st.markdown("#### Edit this card")
-            st.caption("Changes are saved only when you press the Apply changes button.")
-            with st.form(key=f"grammar_card_editor_{card['id']}", clear_on_submit=False):
-                apply_top = st.form_submit_button("✅ Применить изменения / Apply changes", key=f"save_card_edit_top_{card['id']}", type="primary", use_container_width=True)
-                edit_prompt = st.text_area("Korean sentence with one ___ blank", value=str(card["prompt"]), key=f"edit_prompt_{card['id']}")
-                edit_translation = st.text_area("English sentence / translation", value=str(card["translation"]), key=f"edit_translation_{card['id']}")
-                edit_answer = st.text_input("Expected answer", value=str(card["answer"]), key=f"edit_answer_{card['id']}")
-                edit_highlight = st.text_input("Exact English words to highlight", value=str(explicit_highlight or ""), key=f"edit_highlight_{card['id']}")
-                flexible_span = st.text_input("Mark the answer part that is grammar and should not be checked strictly", value=str(flexible_value or ""), key=f"edit_flexible_span_{card['id']}", help="Select/copy the exact grammar substring from Expected answer (for example, a conjugated ending). You are marking the part of the correct answer whose surface form may vary; you do not enter alternative answers. The rest of the answer must still match. If a noun and its particle change together, include both in this span or configure the particle family below.")
-                noun_rule = st.text_input("Noun particle pair (optional)", value=str(noun_rule_value or ""), key=f"edit_noun_rule_{card['id']}", help="Use a pair such as 이, 가; 은, 는; 을, 를; 과, 와; 아, 야. The app checks the noun stem and accepts only the particle that matches 받침. Use this when the noun itself stays the same and only its particle changes.")
-                edit_hint = st.text_input("Show the word in its base form", value=str(card["hint"] or ""), key=f"edit_hint_{card['id']}")
-                lesson_rows = rows("SELECT lesson_number, pattern FROM lessons WHERE pattern IS NOT NULL AND pattern<>'' ORDER BY lesson_number")
-                grammar_options = {f"Lesson {int(r['lesson_number'])}: {str(r['pattern']).strip()}": str(r['pattern']).strip() for r in lesson_rows}
-                saved_patterns = set(x for x in str(card["related_grammar"] or "").split("\n") if x)
-                saved_related = [label for label, pattern in grammar_options.items() if pattern in saved_patterns]
-                similar_grammar = st.multiselect("Similar grammar for a correction hint", list(grammar_options), default=saved_related, key=f"edit_related_grammar_{card['id']}", help="Choose the related lesson patterns. If an answer uses one of these forms, the app will ask you to choose a different grammar form.")
-                show_base = st.checkbox("Show the word in its base form", value=bool(card.get("show_base_form", 1)), key=f"edit_show_base_{card['id']}")
-                apply_bottom = st.form_submit_button("✅ Применить изменения / Apply changes", key=f"save_card_edit_bottom_{card['id']}", type="primary", use_container_width=True)
-        if apply_top or apply_bottom:
-            if edit_prompt.count("___") != 1 or not edit_answer.strip():
-                st.error("The Korean prompt must contain exactly one ___ and the answer cannot be empty.")
-            else:
-                if flexible_span.strip() and edit_answer.count(flexible_span.strip()) != 1:
-                    st.error("The marked grammar part must appear exactly once in the expected answer.")
-                    st.stop()
-                c = db()
-                related_patterns = [grammar_options[label] for label in similar_grammar]
-                c.execute("UPDATE cards SET prompt=?, translation=?, answer=?, english_highlight=?, flexible_grammar_span=?, noun_ending_rule=?, hint=?, related_grammar=?, show_base_form=? WHERE id=?", (edit_prompt.strip(), edit_translation.strip(), edit_answer.strip(), edit_highlight.strip(), flexible_span.strip(), noun_rule.strip(), edit_hint.strip(), "\n".join(related_patterns), int(show_base), card["id"]))
-                c.commit(); c.close()
-                # Update the object currently rendered in this review frame as
-                # well as the durable row, so the change is visible at once.
-                for field, value in (("prompt", edit_prompt.strip()), ("translation", edit_translation.strip()),
-                                     ("answer", edit_answer.strip()), ("english_highlight", edit_highlight.strip()),
-                                     ("flexible_grammar_span", flexible_span.strip()), ("noun_ending_rule", noun_rule.strip()),
-                                     ("hint", edit_hint.strip()), ("related_grammar", "\n".join(related_patterns)), ("show_base_form", int(show_base))):
-                    try:
-                        card[field] = value
-                    except Exception:
-                        pass
-                st.session_state.pop("_review_answer_cache", None)
-                st.session_state[f"card_editor_open_{card['id']}"] = False
-                st.session_state[f"card_edit_saved_{card['id']}"] = True
-                st.rerun()
+    render_grammar_card_editor(card)
     if bool(card.get("show_base_form", 1)):
         with st.expander("Show the word in its base form"):
             st.write(meaningful_base_form_hint(card))
@@ -4050,25 +4136,37 @@ def render_review_contents():
         """, (result_card_id,))
         if result_card:
             user_answer = str(st.session_state.get("result_user_answer", ""))
-            correct_answer = str(st.session_state.get("result_correct_answer", result_card["answer"]))
+            # Use the current database value so an edit made from this result
+            # immediately changes the answer shown here as well.
+            correct_answer = str(result_card["answer"])
             card_hint = result_card["hint"] if "hint" in result_card.keys() else ""
-            answer_markup = answer_diff_markup(user_answer, correct_answer, card_hint)
+            matches_current_card = answer_matches_card_definition(user_answer, result_card)
+            answer_markup = (
+                f'<span class="answer-part-correct">{escape(user_answer)}</span>'
+                if matches_current_card else answer_diff_markup(user_answer, correct_answer, card_hint)
+            )
             answered_prompt = escape(str(result_card["prompt"])).replace(
                 "___",
                 f'''<span class="answer-result-value">{answer_markup}</span>''',
                 1,
             )
+            result_keys = set(result_card.keys())
+            result_highlight = result_card["english_highlight"] if "english_highlight" in result_keys else ""
+            result_translation = (
+                highlight_explicit_english(result_card["translation"], result_highlight)
+                if result_highlight else highlight_grammar_translation(result_card["translation"], result_card["pattern"])
+            )
             st.markdown(
-                f'''<div class="review-question-paper"><div class="review-prompt">{answered_prompt.replace(chr(10), "<br>")}</div><div class="review-translation">{highlight_grammar_translation(result_card["translation"], result_card["pattern"]).replace(chr(10), "<br>")}</div></div>''',
+                f'''<div class="review-question-paper"><div class="review-prompt">{answered_prompt.replace(chr(10), "<br>")}</div><div class="review-translation">{result_translation.replace(chr(10), "<br>")}</div></div>''',
                 unsafe_allow_html=True,
             )
-            result_grade = st.session_state.get("result_grade")
-            if result_grade != "correct":
+            if not matches_current_card:
                 st.markdown(
                     f'<div class="correct-answer-line">Correct answer: '
                     f'<b>{escape(correct_answer)}</b></div>',
                     unsafe_allow_html=True,
                 )
+            render_grammar_card_editor(result_card)
             if st.button("Continue →", key="continue_after_grade", type="primary", use_container_width=True):
                 for key in ("result_card_id", "result_user_answer", "result_correct_answer", "result_grade"):
                     st.session_state.pop(key, None)
