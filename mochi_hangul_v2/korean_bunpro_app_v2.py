@@ -3710,27 +3710,34 @@ def render_card(card):
                 f'<b>{escape(str(notice.get("correct_answer", card["answer"])) )}</b></div>',
                 unsafe_allow_html=True,
             )
+    if st.session_state.pop(f"card_edit_saved_{card['id']}", False):
+        st.success("Changes applied. This card now uses your edits.")
     edit_left, edit_button_col = st.columns([8, 1])
     with edit_button_col:
         if st.button("✏️ Edit", key=f"toggle_card_edit_{card['id']}", help="Edit this card"):
             state_key = f"card_editor_open_{card['id']}"
             st.session_state[state_key] = not st.session_state.get(state_key, False)
     if st.session_state.get(f"card_editor_open_{card['id']}", False):
-        st.caption("These settings apply to this card on future reviews.")
-        edit_prompt = st.text_area("Korean sentence with one ___ blank", value=str(card["prompt"]), key=f"edit_prompt_{card['id']}")
-        edit_translation = st.text_area("English sentence / translation", value=str(card["translation"]), key=f"edit_translation_{card['id']}")
-        edit_answer = st.text_input("Expected answer", value=str(card["answer"]), key=f"edit_answer_{card['id']}")
-        edit_highlight = st.text_input("Exact English words to highlight", value=str(explicit_highlight or ""), key=f"edit_highlight_{card['id']}")
-        flexible_span = st.text_input("Mark the answer part that is grammar and should not be checked strictly", value=str(flexible_value or ""), key=f"edit_flexible_span_{card['id']}", help="Select/copy the exact grammar substring from Expected answer (for example, a conjugated ending). You are marking the part of the correct answer whose surface form may vary; you do not enter alternative answers. The rest of the answer must still match. If a noun and its particle change together, include both in this span or configure the particle family below.")
-        noun_rule = st.text_input("Noun particle pair (optional)", value=str(noun_rule_value or ""), key=f"edit_noun_rule_{card['id']}", help="Use a pair such as 이, 가; 은, 는; 을, 를; 과, 와; 아, 야. The app checks the noun stem and accepts only the particle that matches 받침. Use this when the noun itself stays the same and only its particle changes.")
-        edit_hint = st.text_input("Show the word in its base form", value=str(card["hint"] or ""), key=f"edit_hint_{card['id']}")
-        lesson_rows = rows("SELECT lesson_number, pattern FROM lessons WHERE pattern IS NOT NULL AND pattern<>'' ORDER BY lesson_number")
-        grammar_options = {f"Lesson {int(r['lesson_number'])}: {str(r['pattern']).strip()}": str(r['pattern']).strip() for r in lesson_rows}
-        saved_patterns = set(x for x in str(card["related_grammar"] or "").split("\n") if x)
-        saved_related = [label for label, pattern in grammar_options.items() if pattern in saved_patterns]
-        similar_grammar = st.multiselect("Similar grammar for a correction hint", list(grammar_options), default=saved_related, key=f"edit_related_grammar_{card['id']}", help="Choose the related lesson patterns. If an answer uses one of these forms, the app will ask you to choose a different grammar form.")
-        show_base = st.checkbox("Show the word in its base form", value=bool(card.get("show_base_form", 1)), key=f"edit_show_base_{card['id']}")
-        if st.button("Apply changes", key=f"save_card_edit_{card['id']}", type="primary"):
+        with st.container(border=True, key=f"card_editor_panel_{card['id']}"):
+            st.markdown("#### Edit this card")
+            st.caption("Changes are saved only when you press the Apply changes button.")
+            with st.form(key=f"grammar_card_editor_{card['id']}", clear_on_submit=False):
+                apply_top = st.form_submit_button("✅ Применить изменения / Apply changes", key=f"save_card_edit_top_{card['id']}", type="primary", use_container_width=True)
+                edit_prompt = st.text_area("Korean sentence with one ___ blank", value=str(card["prompt"]), key=f"edit_prompt_{card['id']}")
+                edit_translation = st.text_area("English sentence / translation", value=str(card["translation"]), key=f"edit_translation_{card['id']}")
+                edit_answer = st.text_input("Expected answer", value=str(card["answer"]), key=f"edit_answer_{card['id']}")
+                edit_highlight = st.text_input("Exact English words to highlight", value=str(explicit_highlight or ""), key=f"edit_highlight_{card['id']}")
+                flexible_span = st.text_input("Mark the answer part that is grammar and should not be checked strictly", value=str(flexible_value or ""), key=f"edit_flexible_span_{card['id']}", help="Select/copy the exact grammar substring from Expected answer (for example, a conjugated ending). You are marking the part of the correct answer whose surface form may vary; you do not enter alternative answers. The rest of the answer must still match. If a noun and its particle change together, include both in this span or configure the particle family below.")
+                noun_rule = st.text_input("Noun particle pair (optional)", value=str(noun_rule_value or ""), key=f"edit_noun_rule_{card['id']}", help="Use a pair such as 이, 가; 은, 는; 을, 를; 과, 와; 아, 야. The app checks the noun stem and accepts only the particle that matches 받침. Use this when the noun itself stays the same and only its particle changes.")
+                edit_hint = st.text_input("Show the word in its base form", value=str(card["hint"] or ""), key=f"edit_hint_{card['id']}")
+                lesson_rows = rows("SELECT lesson_number, pattern FROM lessons WHERE pattern IS NOT NULL AND pattern<>'' ORDER BY lesson_number")
+                grammar_options = {f"Lesson {int(r['lesson_number'])}: {str(r['pattern']).strip()}": str(r['pattern']).strip() for r in lesson_rows}
+                saved_patterns = set(x for x in str(card["related_grammar"] or "").split("\n") if x)
+                saved_related = [label for label, pattern in grammar_options.items() if pattern in saved_patterns]
+                similar_grammar = st.multiselect("Similar grammar for a correction hint", list(grammar_options), default=saved_related, key=f"edit_related_grammar_{card['id']}", help="Choose the related lesson patterns. If an answer uses one of these forms, the app will ask you to choose a different grammar form.")
+                show_base = st.checkbox("Show the word in its base form", value=bool(card.get("show_base_form", 1)), key=f"edit_show_base_{card['id']}")
+                apply_bottom = st.form_submit_button("✅ Применить изменения / Apply changes", key=f"save_card_edit_bottom_{card['id']}", type="primary", use_container_width=True)
+        if apply_top or apply_bottom:
             if edit_prompt.count("___") != 1 or not edit_answer.strip():
                 st.error("The Korean prompt must contain exactly one ___ and the answer cannot be empty.")
             else:
@@ -3753,6 +3760,7 @@ def render_card(card):
                         pass
                 st.session_state.pop("_review_answer_cache", None)
                 st.session_state[f"card_editor_open_{card['id']}"] = False
+                st.session_state[f"card_edit_saved_{card['id']}"] = True
                 st.rerun()
     if bool(card.get("show_base_form", 1)):
         with st.expander("Show the word in its base form"):

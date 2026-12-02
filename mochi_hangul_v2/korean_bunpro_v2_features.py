@@ -1850,6 +1850,8 @@ def install_v2(namespace):
         # Do not render answer_form here: imported cards may store the exact Korean
         # answer in that field, which leaks the answer before the learner responds.
         st.markdown(f'{retry_note}<div class="review-question-paper"><div class="review-prompt">{korean}</div><div class="review-translation">{translation}</div></div>', unsafe_allow_html=True)
+        if st.session_state.pop("v2_vocab_card_saved_flash", None) == str(card_id):
+            st.success("Changes applied. This card now uses your edits.")
         expected_highlight = str(card.get("english_highlight") or card.get("target_translation") or "")
         expected_flexible = str(card.get("flexible_grammar_span") or "")
         if not expected_flexible:
@@ -1864,18 +1866,21 @@ def install_v2(namespace):
                 state_key = f"v2_card_editor_open_{card_id}"
                 st.session_state[state_key] = not st.session_state.get(state_key, False)
         if st.session_state.get(f"v2_card_editor_open_{card_id}", False):
-            st.caption("Fields are prefilled from this card. Changes apply to this card in Vocabulary Review.")
-            current_source = str(card.get("source_sentence") or str(card["prompt"]).replace("___", str(card["answer"]), 1))
-            with st.form(key=f"v2_vocab_edit_form_{card_id}"):
-                edit_source = st.text_area("Full Korean sentence", value=current_source)
-                edit_blank = st.text_input("Korean part to hide and ask for", value=str(card["answer"]), help="The exact selected phrase becomes the expected answer and is replaced by ___.")
-                edit_translation = st.text_area("English sentence", value=str(card["translation"]))
-                edit_answer = edit_blank
-                edit_highlight = st.text_input("Exact English words to highlight", value=expected_highlight)
-                edit_flexible = st.text_input("Mark the grammar part that can be corrected for free", value=expected_flexible, help="Mark the exact grammar substring in Expected answer. If the word and the rest of the answer are right but this part is wrong, you can retry it without lowering SRS progress or the streak.")
-                edit_noun_rule = st.text_input("Noun particle pair (optional)", value=str(card.get("noun_ending_rule", "") or ""), help="For example 이, 가 or 은, 는. Use this when the noun particle changes according to 받침; the app accepts only the particle that matches the noun's final consonant.")
-                save_vocab = st.form_submit_button("Apply changes to this card", type="primary")
-                if save_vocab:
+            with st.container(border=True, key=f"v2_vocab_editor_panel_{card_id}"):
+                st.markdown("#### Edit this card")
+                st.caption("Fields are prefilled from this card. Changes are saved only when you press Apply changes.")
+                current_source = str(card.get("source_sentence") or str(card["prompt"]).replace("___", str(card["answer"]), 1))
+                with st.form(key=f"v2_vocab_edit_form_{card_id}", clear_on_submit=False):
+                    save_vocab_top = st.form_submit_button("✅ Применить изменения / Apply changes", key=f"v2_vocab_apply_top_{card_id}", type="primary", use_container_width=True)
+                    edit_source = st.text_area("Full Korean sentence", value=current_source)
+                    edit_blank = st.text_input("Korean part to hide and ask for", value=str(card["answer"]), help="The exact selected phrase becomes the expected answer and is replaced by ___.")
+                    edit_translation = st.text_area("English sentence", value=str(card["translation"]))
+                    edit_answer = edit_blank
+                    edit_highlight = st.text_input("Exact English words to highlight", value=expected_highlight)
+                    edit_flexible = st.text_input("Mark the grammar part that can be corrected for free", value=expected_flexible, help="Mark the exact grammar substring in Expected answer. If the word and the rest of the answer are right but this part is wrong, you can retry it without lowering SRS progress or the streak.")
+                    edit_noun_rule = st.text_input("Noun particle pair (optional)", value=str(card.get("noun_ending_rule", "") or ""), help="For example 이, 가 or 은, 는. Use this when the noun particle changes according to 받침; the app accepts only the particle that matches the noun's final consonant.")
+                    save_vocab_bottom = st.form_submit_button("✅ Применить изменения / Apply changes", key=f"v2_vocab_apply_bottom_{card_id}", type="primary", use_container_width=True)
+                if save_vocab_top or save_vocab_bottom:
                     if not edit_blank.strip() or edit_source.count(edit_blank.strip()) != 1:
                         st.error("The selected Korean part must appear exactly once in the full sentence.")
                     elif edit_flexible.strip() and edit_answer.count(edit_flexible.strip()) != 1:
@@ -1886,8 +1891,8 @@ def install_v2(namespace):
                         conn.execute("UPDATE v2_vocab_cards SET prompt=?,source_sentence=?,translation=?,answer=?,english_highlight=?,flexible_grammar_span=?,noun_ending_rule=? WHERE id=?", (rebuilt_prompt.strip(), edit_source.strip(), edit_translation.strip(), edit_blank.strip(), edit_highlight.strip(), edit_flexible.strip(), edit_noun_rule.strip(), card_id))
                         conn.commit(); conn.close()
                         st.session_state.get("_vocab_review_card_cache", {}).pop(str(card_id), None)
-                        st.success("Card saved.")
                         st.session_state[f"v2_card_editor_open_{card_id}"] = False
+                        st.session_state["v2_vocab_card_saved_flash"] = str(card_id)
                         st.rerun()
         if retry_active:
             with st.expander("Show the correct grammar"):

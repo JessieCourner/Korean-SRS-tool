@@ -20,3 +20,6 @@ Grammar Review card editor
 Click Edit on a card to adjust its Korean blank, English highlight, expected answer, and flexible grammar substring. Edit the base-form hint and whether it is shown. Similar grammar choices are listed by lesson number and pattern. Click Apply changes to persist edits and refresh the card.
 
 Existing cards default to showing the base-form hint. The app adds the show_base_form column during its normal schema migration and retains existing card and review data.
+
+Editor visibility
+Both editors show a prominent Apply changes button above and below their fields. After saving, the app confirms that the current card was updated.
