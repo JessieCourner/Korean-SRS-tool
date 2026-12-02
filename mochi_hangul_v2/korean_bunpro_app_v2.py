@@ -5,7 +5,7 @@ import random
 import sqlite3
 import time
 from html import escape
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 from pathlib import Path
 
@@ -1696,8 +1696,9 @@ def streak_info():
                     if stamp.tzinfo is not None:
                         stamp = stamp.astimezone(APP_TIMEZONE)
                     else:
-                        # Legacy naive timestamps were created in local app time.
-                        stamp = stamp.replace(tzinfo=APP_TIMEZONE)
+                        # Older deployments wrote naive UTC timestamps. Treat
+                        # these as UTC before deriving the learner's local day.
+                        stamp = stamp.replace(tzinfo=timezone.utc).astimezone(APP_TIMEZONE)
                     days.add(stamp.date())
                 else:
                     days.add(date.fromisoformat(raw[:10]))
@@ -1734,7 +1735,7 @@ def record_activity(kind):
     if kind not in {"lesson", "review"}:
         return streak_info()
     column = "lessons" if kind == "lesson" else "reviews"
-    now = datetime.now().isoformat(timespec="seconds")
+    now = datetime.now(APP_TIMEZONE).isoformat(timespec="seconds")
     day = today()
     c = db()
     c.execute(
@@ -3320,7 +3321,7 @@ def activate_lesson(lesson_id):
                            last_review=NULL, last_result=NULL, mistakes=0
         WHERE card_id IN (SELECT id FROM cards WHERE lesson_id=?)
           AND active=0 AND retired=0
-    """, (today(), datetime.now().isoformat(timespec="seconds"), lesson_id))
+    """, (today(), datetime.now(APP_TIMEZONE).isoformat(timespec="seconds"), lesson_id))
     c.execute("UPDATE lessons SET status='studying' WHERE id=?", (lesson_id,))
     c.commit()
     c.close()
@@ -3437,7 +3438,7 @@ def grade(card_id, result):
         return
     old_level = max(0, int(current["level"] or 0))
     mistakes = int(current["mistakes"] or 0)
-    now_dt = datetime.now()
+    now_dt = datetime.now(APP_TIMEZONE)
     if result == "correct":
         new_level = min(SRS_MAX_LEVEL, old_level + 1)
         interval = BUNPRO_INTERVALS.get(old_level)
@@ -3690,7 +3691,12 @@ def render_card(card):
                 f'<b>{escape(str(notice.get("correct_answer", card["answer"])) )}</b></div>',
                 unsafe_allow_html=True,
             )
-    with st.expander("✏️ Edit this card", expanded=False):
+    edit_left, edit_button_col = st.columns([8, 1])
+    with edit_button_col:
+        if st.button("✏️ Edit", key=f"toggle_card_edit_{card['id']}", help="Edit this card"):
+            state_key = f"card_editor_open_{card['id']}"
+            st.session_state[state_key] = not st.session_state.get(state_key, False)
+    if st.session_state.get(f"card_editor_open_{card['id']}", False):
         st.caption("These settings apply to this card on future reviews.")
         edit_prompt = st.text_area("Korean sentence with one ___ blank", value=str(card["prompt"]), key=f"edit_prompt_{card['id']}")
         edit_translation = st.text_area("English sentence / translation", value=str(card["translation"]), key=f"edit_translation_{card['id']}")
@@ -3702,7 +3708,7 @@ def render_card(card):
         grammar_options = sorted({str(r["pattern"]).strip() for r in rows("SELECT DISTINCT pattern FROM lessons WHERE pattern IS NOT NULL AND pattern<>''") if str(r["pattern"]).strip()})
         saved_related = [x for x in str(card["related_grammar"] or "").split("\n") if x in grammar_options]
         similar_grammar = st.multiselect("Similar grammar for a correction hint", grammar_options, default=saved_related, key=f"edit_related_grammar_{card['id']}", help="Choose related patterns from the grammar lessons. If an answer is wrong, the app will prompt you to choose another grammar form.")
-        if st.button("Apply changes to this card", key=f"save_card_edit_{card['id']}", type="primary"):
+        if st.button("Apply changes", key=f"save_card_edit_{card['id']}", type="primary"):
             if edit_prompt.count("___") != 1 or not edit_answer.strip():
                 st.error("The Korean prompt must contain exactly one ___ and the answer cannot be empty.")
             else:
@@ -3712,9 +3718,19 @@ def render_card(card):
                 c = db()
                 c.execute("UPDATE cards SET prompt=?, translation=?, answer=?, english_highlight=?, flexible_grammar_span=?, noun_ending_rule=?, hint=?, related_grammar=? WHERE id=?", (edit_prompt.strip(), edit_translation.strip(), edit_answer.strip(), edit_highlight.strip(), flexible_span.strip(), noun_rule.strip(), edit_hint.strip(), "\n".join(similar_grammar), card["id"]))
                 c.commit(); c.close()
+                # Update the object currently rendered in this review frame as
+                # well as the durable row, so the change is visible at once.
+                for field, value in (("prompt", edit_prompt.strip()), ("translation", edit_translation.strip()),
+                                     ("answer", edit_answer.strip()), ("english_highlight", edit_highlight.strip()),
+                                     ("flexible_grammar_span", flexible_span.strip()), ("noun_ending_rule", noun_rule.strip()),
+                                     ("hint", edit_hint.strip()), ("related_grammar", "\n".join(similar_grammar))):
+                    try:
+                        card[field] = value
+                    except Exception:
+                        pass
                 st.session_state.pop("_review_answer_cache", None)
-                st.success("Card updated.")
-                st.rerun(scope="fragment")
+                st.session_state[f"card_editor_open_{card['id']}"] = False
+                st.rerun()
     with st.expander("Show the word in its base form"):
         st.write(meaningful_base_form_hint(card))
     with st.expander("Show a grammar hint"):

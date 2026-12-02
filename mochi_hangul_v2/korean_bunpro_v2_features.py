@@ -1583,9 +1583,12 @@ def install_v2(namespace):
                     return
             old_level = max(0, int(card["progress_level"] or 0))
             new_level = min(namespace["SRS_MAX_LEVEL"], old_level + 1) if correct else max(0, old_level - 1)
-            now_dt = datetime.now()
+            # Use the same Budapest-local clock as the dashboard's streak day
+            # and grammar review timestamps.
+            app_tz = namespace.get("APP_TIMEZONE")
+            now_dt = datetime.now(app_tz) if app_tz else datetime.now()
             interval = namespace["BUNPRO_INTERVALS"].get(old_level if correct else new_level)
-            due = now_dt + interval if interval else datetime(2999, 1, 1)
+            due = now_dt + interval if interval else now_dt.replace(year=2999)
             now = now_dt.isoformat(timespec="seconds")
             conn.execute("""UPDATE v2_vocab_progress SET level=?,next_review=?,last_review=?,
                 reviews=reviews+1,mastered=? WHERE card_id=?""", (new_level, due.isoformat(timespec="seconds"), now, int(new_level >= namespace["SRS_MAX_LEVEL"]), card_id))
@@ -1817,7 +1820,12 @@ def install_v2(namespace):
             while common < min(len(base), len(answer)) and base[common] == answer[common]:
                 common += 1
             expected_flexible = answer[common:] or answer
-        with st.expander("✏️ Edit this card", expanded=False):
+        edit_left, edit_button_col = st.columns([8, 1])
+        with edit_button_col:
+            if st.button("✏️ Edit", key=f"v2_toggle_card_edit_{card_id}", help="Edit this card"):
+                state_key = f"v2_card_editor_open_{card_id}"
+                st.session_state[state_key] = not st.session_state.get(state_key, False)
+        if st.session_state.get(f"v2_card_editor_open_{card_id}", False):
             st.caption("Fields are prefilled from this card. Changes apply to this card in Vocabulary Review.")
             current_source = str(card.get("source_sentence") or str(card["prompt"]).replace("___", str(card["answer"]), 1))
             with st.form(key=f"v2_vocab_edit_form_{card_id}"):
@@ -1841,7 +1849,8 @@ def install_v2(namespace):
                         conn.commit(); conn.close()
                         st.session_state.get("_vocab_review_card_cache", {}).pop(str(card_id), None)
                         st.success("Card saved.")
-                        st.rerun(scope="fragment")
+                        st.session_state[f"v2_card_editor_open_{card_id}"] = False
+                        st.rerun()
         if retry_active:
             with st.expander("Show the correct grammar"):
                 st.markdown(
