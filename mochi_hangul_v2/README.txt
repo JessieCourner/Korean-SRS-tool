@@ -9,6 +9,7 @@ Keep the project's existing lesson and vocabulary seed files beside them. This a
 
 Dashboard and vocabulary review
 Start vocabulary review opens the review queue immediately. Review Pack buttons open a queue scoped to that pack. The Dashboard includes a control to add 1–20 unseen vocabulary cards; the selected number becomes the daily new-card limit. Cards that do not fit today are scheduled on later days. The Dashboard also keeps a separate action for finding or adding one specific word.
+The Grammar Review and Vocabulary Review launch buttons show the number of cards in their queues. Closing either review window with its X, Escape, or the close button returns to the Dashboard and refreshes the streak display.
 
 Streak
 The dashboard counts consecutive Budapest calendar days with completed grammar or vocabulary reviews, or studied lessons. Multiple cards on one date count as one study day. Activity timestamps are converted to the learner's timezone before calculating the calendar day. The best streak is calculated from recorded activity days.

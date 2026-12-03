@@ -1749,11 +1749,14 @@ def install_v2(namespace):
         </script>
         ''', height=1)
 
-    def close_vocab_review():
+    def dismiss_vocab_review():
         st.session_state["nav"] = "Dashboard"
         st.session_state["nav_menu"] = "Dashboard"
-        for key in ("vocab_queue_ids", "vocab_queue_index", "vocab_queue_mode", "vocab_queue_pack", "vocab_result", "vocab_free_retry_card", "vocab_grammar_peek_card", "vocab_free_retry_used"):
+        for key in ("vocab_queue_ids", "vocab_queue_index", "vocab_queue_mode", "vocab_queue_pack", "vocab_review_pack", "vocab_result", "vocab_free_retry_card", "vocab_grammar_peek_card", "vocab_free_retry_used"):
             st.session_state.pop(key, None)
+
+    def close_vocab_review():
+        dismiss_vocab_review()
         st.rerun(scope="app")
 
     def render_vocab_card_editor(card, card_id):
@@ -2040,7 +2043,16 @@ def install_v2(namespace):
     namespace["page_vocabulary_review"] = page_vocabulary_review
 
     if hasattr(st, "dialog"):
-        @st.dialog("🌸 Vocabulary Review", width="large")
+        try:
+            _vocabulary_dialog_decorator = st.dialog(
+                "🌸 Vocabulary Review", width="large", on_dismiss=dismiss_vocab_review
+            )
+        except TypeError:
+            # Older Streamlit builds lack on_dismiss; the explicit Dashboard
+            # buttons inside the review window continue to work there.
+            _vocabulary_dialog_decorator = st.dialog("🌸 Vocabulary Review", width="large")
+
+        @_vocabulary_dialog_decorator
         def vocabulary_review_dialog():
             page_vocabulary_review()
     else:

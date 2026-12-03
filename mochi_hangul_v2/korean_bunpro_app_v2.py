@@ -3600,6 +3600,7 @@ def next_due_card():
     # Rotation rule: cards reviewed today go last; NULL/old last_review go first.
     # A newly added card has no last_review yet, so it belongs in Review even
     # if an older database left its placeholder next_review in the future.
+    now_local = datetime.now(APP_TIMEZONE).isoformat(timespec="seconds")
     return one("""
         SELECT cards.*, lessons.title AS lesson_title, lessons.pattern,
                reviews.level, reviews.next_review, reviews.due_at, reviews.last_review
@@ -3615,7 +3616,7 @@ def next_due_card():
             COALESCE(reviews.last_review,'0000-01-01T00:00:00'),
             reviews.next_review, cards.id
         LIMIT 1
-    """, (datetime.now().isoformat(timespec="seconds"), today(), today()))
+    """, (now_local, today(), today()))
 
 
 def open_review():
@@ -3642,6 +3643,7 @@ def start_review_session():
     Review must finish the cards that were due when it was opened, so the
     session owns an immutable queue and removes cards only after submission.
     """
+    now_local = datetime.now(APP_TIMEZONE).isoformat(timespec="seconds")
     queue_rows = rows("""
         SELECT reviews.card_id
         FROM reviews
@@ -3655,7 +3657,7 @@ def start_review_session():
             CASE WHEN substr(reviews.last_review,1,10)=? THEN 1 ELSE 0 END,
             COALESCE(reviews.last_review,'0000-01-01T00:00:00'),
             reviews.next_review, reviews.card_id
-    """, (datetime.now().isoformat(timespec="seconds"), today(), today()))
+    """, (now_local, today(), today()))
     queue_ids = [int(row["card_id"]) for row in queue_rows]
     random.shuffle(queue_ids)
     st.session_state["review_queue_ids"] = queue_ids
@@ -3922,8 +3924,26 @@ def render_review_dialog():
         render_review_contents()
 
 
+def return_to_dashboard_after_review():
+    """Leave the grammar-review dialog on the dashboard after dismissal."""
+    st.session_state["nav"] = "Dashboard"
+    st.session_state["nav_menu"] = "Dashboard"
+    st.session_state["_review_page_active"] = False
+    for key in (
+        "review_total", "review_completed", "review_queue_ids",
+        "review_graded_ids", "checked", "result_card_id",
+        "result_user_answer", "result_correct_answer", "result_grade",
+        "retry_card_id", "wrong_feedback",
+    ):
+        st.session_state.pop(key, None)
+
+
 def page_dashboard():
     st.title("Mochi Hangul")
+    dashboard_now = datetime.now(APP_TIMEZONE).isoformat(timespec="seconds")
+    today_key = today()
+    daily_vocab_setting = one("SELECT daily_limit FROM v2_vocab_daily_settings WHERE study_date=?", (today_key,))
+    daily_vocab_limit = int(daily_vocab_setting["daily_limit"]) if daily_vocab_setting else 20
     summary = one("""
         SELECT
           (SELECT COUNT(*) FROM reviews JOIN cards ON cards.id=reviews.card_id
@@ -3941,14 +3961,23 @@ def page_dashboard():
                      AND m.item_id=CAST(lessons.lesson_number AS TEXT)
                      AND m.mastered=1
                ))) AS mastered
-    """, (datetime.now().isoformat(timespec="seconds"), today()))
+    """, (dashboard_now, today_key))
     due = summary["due"]
     active = summary["active"]
     mastered = summary["mastered"]
     vocab_summary = one("""SELECT
-        (SELECT COUNT(*) FROM v2_vocab_progress WHERE reviews>0 AND next_review<=?) AS due,
-        (SELECT COUNT(*) FROM v2_vocab_daily_selection d JOIN v2_vocab_progress v ON v.card_id=d.card_id
-         WHERE d.study_date<=? AND v.reviews=0) AS fresh""", (datetime.now().isoformat(timespec="seconds"), today()))
+        (SELECT COUNT(*) FROM v2_vocab_cards c JOIN v2_vocab_progress v ON v.card_id=c.id
+         WHERE COALESCE(v.reviews,0)>0 AND v.next_review<=?
+           AND NOT EXISTS (SELECT 1 FROM manual_mastery m WHERE m.item_kind='vocab_pack' AND m.item_id=c.pack_id AND m.mastered=1)
+           AND NOT EXISTS (SELECT 1 FROM manual_mastery m WHERE m.item_kind='vocab_word' AND m.item_id=(c.pack_id || ':' || c.target) AND m.mastered=1)) AS due,
+        (SELECT COUNT(*) FROM (
+            SELECT c.id FROM v2_vocab_daily_selection d
+            JOIN v2_vocab_cards c ON c.id=d.card_id JOIN v2_vocab_progress v ON v.card_id=c.id
+            WHERE d.study_date<=? AND COALESCE(v.reviews,0)=0
+              AND NOT EXISTS (SELECT 1 FROM manual_mastery m WHERE m.item_kind='vocab_pack' AND m.item_id=c.pack_id AND m.mastered=1)
+              AND NOT EXISTS (SELECT 1 FROM manual_mastery m WHERE m.item_kind='vocab_word' AND m.item_id=(c.pack_id || ':' || c.target) AND m.mastered=1)
+            ORDER BY d.study_date, c.id LIMIT ?
+        ) AS selected_today) AS fresh""", (dashboard_now, today_key, daily_vocab_limit))
 
     vocab_totals = one("""SELECT COUNT(*) AS total,
         SUM(CASE WHEN COALESCE(v.mastered,0)=1
@@ -3983,12 +4012,14 @@ def page_dashboard():
         review_col, vocab_col = st.columns(2, gap="large")
         with review_col:
             st.button("📖 Start grammar review", key="dashboard_review_top", type="primary", use_container_width=True, on_click=open_review)
+            st.caption(f"{int(due or 0):,} cards due")
         with vocab_col:
             st.button("🗂️ Start vocabulary review", key="v2_dashboard_vocab_review", type="primary", use_container_width=True, on_click=go_vocab_review)
+            vocab_review_count = int(vocab_summary["due"] or 0) + int(vocab_summary["fresh"] or 0)
+            st.caption(f"{vocab_review_count:,} cards in today’s deck")
             st.button("Find or add a specific word", key="v2_dashboard_vocab_add", use_container_width=True, on_click=go_vocab_add)
 
-    today_vocab_setting = one("SELECT daily_limit FROM v2_vocab_daily_settings WHERE study_date=?", (today(),))
-    vocab_add_count = int(today_vocab_setting["daily_limit"]) if today_vocab_setting else 20
+    vocab_add_count = daily_vocab_limit
     scheduled_vocab_today = one("SELECT COUNT(*) AS n FROM v2_vocab_daily_selection WHERE study_date=?", (today(),))["n"]
     with st.container(key="dashboard_add_vocab", border=True):
         st.markdown("#### Add new words to study")
@@ -4163,9 +4194,7 @@ def render_review_contents():
     if not due:
         st.success("No reviews due today. Your review quest is complete! ✨")
         if st.button("← Close Review", key="close_review_modal_empty", use_container_width=True):
-            st.session_state["nav"] = "Dashboard"
-            st.session_state.pop("review_total", None)
-            st.session_state.pop("review_completed", None)
+            return_to_dashboard_after_review()
             st.rerun()
         return
     st.markdown(
@@ -4186,9 +4215,7 @@ def render_review_contents():
             unsafe_allow_html=True,
         )
     if st.button("← Close Review", key="close_review_modal", use_container_width=True):
-        st.session_state["nav"] = "Dashboard"
-        for key in ("review_total", "review_completed", "checked"):
-            st.session_state.pop(key, None)
+        return_to_dashboard_after_review()
         st.rerun()
 
 
@@ -4197,7 +4224,16 @@ if hasattr(st, "dialog"):
     def lesson_dialog(lesson_id, daily=False):
         lesson_preview(lesson_id, daily)
 
-    @st.dialog("✨ Review", width="large")
+    try:
+        _review_dialog_decorator = st.dialog(
+            "✨ Review", width="large", on_dismiss=return_to_dashboard_after_review
+        )
+    except TypeError:
+        # Older Streamlit builds lack on_dismiss; the explicit Close Review
+        # button above still returns the learner to the dashboard.
+        _review_dialog_decorator = st.dialog("✨ Review", width="large")
+
+    @_review_dialog_decorator
     def review_dialog():
         # The dialog contains only the progress bar, result/current card and
         # one Continue action. The old result is cleared with st.rerun()
