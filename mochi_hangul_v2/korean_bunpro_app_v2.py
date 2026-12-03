@@ -493,15 +493,20 @@ st.markdown("""
     .review-retry-hint {margin:8px auto 12px; padding:9px 13px; max-width:760px; border:1px solid #edc4dc; border-radius:14px; background:#fff5fa; color:#654b78; text-align:center; line-height:1.5;}
     .answer-form-note {margin-top:7px; color:#886d91; font-size:.9rem; line-height:1.4; text-align:center;}
     .review-cloze-placeholder {display:inline-flex; align-items:center; justify-content:center; min-width:3.2em; min-height:1.2em; margin:0 .16em; padding:0 .2em; box-sizing:border-box; vertical-align:baseline; border:1px dashed #d996b8; border-radius:.35em; background:#fff0f7; color:#93466e; font-size:.78em; line-height:1.2; white-space:pre;}
-    [class*="st-key-review_answer_form_"] [data-testid="stTextInput"] {width:280px; max-width:100%; margin:0 auto !important;}
-    [class*="st-key-review_answer_form_"] input[aria-label^="Answer for card "] {display:block !important; box-sizing:border-box !important; width:100% !important; min-width:0 !important; max-width:none !important; height:50px !important; margin:0 !important; padding:9px 14px !important; border:2px solid #e8cfe1 !important; border-radius:14px !important; outline:0 !important; background:#fff !important; color:#4f3d64 !important; -webkit-text-fill-color:#4f3d64 !important; box-shadow:0 2px 8px rgba(104,77,123,.08) !important; font-size:1.15rem !important; line-height:1.35 !important; text-align:left; appearance:none !important; -webkit-appearance:none !important;}
-    [class*="st-key-review_answer_form_"] input[aria-label^="Answer for card "]:focus {border-color:#bd7ea5 !important; outline:3px solid rgba(189,126,165,.16) !important;}
+    [class*="st-key-review_answer_form_"] [data-testid="stTextInput"] {display:block !important; visibility:visible !important; opacity:1 !important; width:100% !important; max-width:100% !important; margin:0 auto !important;}
+    [class*="st-key-v2_vocab_form_"] [data-testid="stTextInput"] {display:block !important; visibility:visible !important; opacity:1 !important; width:100% !important; max-width:100% !important; margin:0 auto !important;}
+    input[aria-label="Your answer"] {display:block !important; visibility:visible !important; opacity:1 !important; box-sizing:border-box !important; width:100% !important; min-width:0 !important; max-width:none !important; height:50px !important; margin:0 !important; padding:9px 14px !important; border:2px solid #e8cfe1 !important; border-radius:14px !important; outline:0 !important; background:#fff !important; background-color:#fff !important; color:#4f3d64 !important; -webkit-text-fill-color:#4f3d64 !important; caret-color:#4f3d64 !important; box-shadow:0 2px 8px rgba(104,77,123,.08) !important; font-size:1.15rem !important; line-height:1.35 !important; text-align:left; appearance:none !important; -webkit-appearance:none !important;}
+    input[aria-label="Your answer"]:focus {border-color:#bd7ea5 !important; outline:3px solid rgba(189,126,165,.16) !important;}
+    [data-testid="stTextInput"] input[aria-label="Your answer"].answer-feedback-overlay-active {color:transparent !important; -webkit-text-fill-color:transparent !important; caret-color:#4f3d64 !important;}
+    .answer-feedback-overlay {position:absolute !important; inset:0 !important; z-index:2 !important; display:flex !important; align-items:center !important; box-sizing:border-box !important; padding:9px 14px !important; overflow:hidden !important; white-space:pre !important; pointer-events:none !important; color:#4f3d64 !important; font-size:1.15rem !important; line-height:1.35 !important; text-align:left !important;}
     /* Keep review forms visually minimal without hiding the Apply buttons in
        the card editors, which are also Streamlit forms. */
     [class*="st-key-review_answer_form_"] [data-testid="stForm"],
     [class*="st-key-v2_vocab_form_"] [data-testid="stForm"] {border:0 !important; background:transparent !important; padding:0 !important;}
-    [class*="st-key-review_answer_form_"] [data-testid="stFormSubmitButton"],
-    [class*="st-key-v2_vocab_form_"] [data-testid="stFormSubmitButton"] {display:none !important; height:0 !important; min-height:0 !important; margin:0 !important; padding:0 !important; overflow:hidden !important;}
+    [class*="st-key-review_answer_form_"] [data-testid="stFormSubmitButton"] {display:block !important; visibility:visible !important; opacity:1 !important; margin:8px 0 0 !important;}
+    [class*="st-key-review_answer_form_"] [data-testid="stFormSubmitButton"] button {display:block !important; visibility:visible !important; opacity:1 !important; width:100% !important; min-height:42px !important;}
+    [class*="st-key-v2_vocab_form_"] [data-testid="stFormSubmitButton"] {display:block !important; visibility:visible !important; opacity:1 !important; margin:8px 0 0 !important;}
+    [class*="st-key-v2_vocab_form_"] [data-testid="stFormSubmitButton"] button {display:block !important; visibility:visible !important; opacity:1 !important; width:100% !important; min-height:42px !important;}
     .answer-results {padding:8px 0; color:#514064; text-align:center; font-size:1.05rem; line-height:1.8;}
     .answer-results .answer-result-value, .review-prompt .answer-result-value {display:inline-block; box-sizing:border-box; vertical-align:baseline; color:#4f3d64; font-weight:800; white-space:pre; text-align:left;}
     .answer-part-correct {color:#176b4a !important; -webkit-text-fill-color:#176b4a !important; background:#e5f7ed; border-radius:.28em; padding:0 .08em; font-weight:850;}
@@ -2885,9 +2890,8 @@ def check_answer(card_id, answer_key):
                 activity_conn.commit()
             finally:
                 activity_conn.close()
-            # Keep the same widget key so Streamlit preserves this submitted
-            # wording in the answer field. The learner can edit it in place
-            # and submit the corrected grammar without an SRS penalty.
+            # Keep the same widget key and value so the learner can edit this
+            # attempt in place; colored feedback is drawn over the retained text.
             return
     st.session_state.pop("near_miss_feedback", None)
     result = "correct" if flexible_match or any(entered.casefold() == value.casefold() for value in accepted_answers) else "incorrect"
@@ -3013,7 +3017,7 @@ def detect_grammar_word_retry(entered, expected, hint, pattern):
         if callable(target_matcher):
             matched = target_matcher(entered, expected)
     if matched:
-        return "The target word is correct, but the grammar needs correction. Your answer is kept; revise the grammar and try again. This attempt will not count as incorrect."
+    return "The target word is correct, but the grammar needs correction. This attempt will not count as incorrect."
     return ""
 
 
@@ -3024,7 +3028,9 @@ def focus_answer_field():
     (function() {
         const parentWindow = window.parent;
         function focusAnswer() {
-            const inputs = Array.from(parentWindow.document.querySelectorAll('input[aria-label^="Answer for card "]'));
+            const inputs = Array.from(parentWindow.document.querySelectorAll(
+                'input[aria-label="Your answer"], input[aria-label^="Answer for card "]'
+            ));
             const input = inputs.filter((item) => item.isConnected && item.getClientRects().length).at(-1);
             if (!input) return false;
             input.focus();
@@ -3045,13 +3051,14 @@ def focus_answer_field():
     """, height=1)
 
 
-def grow_review_answer_field(input_label):
-    """Keep the answer widget in normal layout and grow it to fit typed text."""
+def grow_review_answer_field(input_label, feedback_markup=""):
+    """Keep the answer widget visible and show colored feedback over retained text."""
     components.html(f"""
     <script>
     (function() {{
         const parentWindow = window.parent;
         const inputLabel = {json.dumps(input_label)};
+        const feedbackMarkup = {json.dumps(feedback_markup or "", ensure_ascii=False)};
         function mount() {{
             const inputs = Array.from(parentWindow.document.querySelectorAll(
                 'input[aria-label="' + inputLabel + '"]'
@@ -3062,6 +3069,33 @@ def grow_review_answer_field(input_label):
             if (!input) return false;
             const block = input.closest('[data-testid="stTextInput"]') || input.parentElement;
             const outer = block.closest('[data-testid="stElementContainer"]') || block.parentElement;
+            const inputParent = input.parentElement;
+
+            function updateFeedback() {{
+                if (!inputParent) return;
+                let overlay = inputParent.querySelector(':scope > .answer-feedback-overlay');
+                if (!feedbackMarkup || !input.value) {{
+                    if (overlay) overlay.remove();
+                    input.classList.remove('answer-feedback-overlay-active');
+                    return;
+                }}
+                inputParent.style.setProperty('position', 'relative', 'important');
+                if (!overlay) {{
+                    overlay = parentWindow.document.createElement('div');
+                    overlay.className = 'answer-feedback-overlay';
+                    inputParent.appendChild(overlay);
+                }}
+                overlay.innerHTML = feedbackMarkup;
+                input.classList.add('answer-feedback-overlay-active');
+                if (!input.dataset.answerFeedbackBound) {{
+                    input.dataset.answerFeedbackBound = '1';
+                    input.addEventListener('input', function() {{
+                        input.classList.remove('answer-feedback-overlay-active');
+                        const liveOverlay = inputParent.querySelector(':scope > .answer-feedback-overlay');
+                        if (liveOverlay) liveOverlay.remove();
+                    }});
+                }}
+            }}
 
             function fitWidth() {{
                 if (!input.isConnected) return;
@@ -3074,6 +3108,8 @@ def grow_review_answer_field(input_label):
                 const available = Math.max(160, (outer && outer.getBoundingClientRect().width) || parentWindow.innerWidth - 48);
                 const width = Math.min(available, Math.max(Math.min(220, available), Math.ceil(measured + 44)));
                 block.style.setProperty('display', 'block', 'important');
+                block.style.setProperty('visibility', 'visible', 'important');
+                block.style.setProperty('opacity', '1', 'important');
                 block.style.setProperty('width', width + 'px', 'important');
                 block.style.setProperty('max-width', '100%', 'important');
                 block.style.setProperty('margin-left', 'auto', 'important');
@@ -3088,6 +3124,7 @@ def grow_review_answer_field(input_label):
                 input.addEventListener('compositionend', fitWidth);
             }}
             fitWidth();
+            updateFeedback();
             const registry = parentWindow.__mochiReviewAnswerResize || (parentWindow.__mochiReviewAnswerResize = {{}});
             const old = registry[inputLabel];
             if (old) parentWindow.removeEventListener('resize', old);
@@ -3439,7 +3476,9 @@ def start_review_session():
     st.session_state["review_graded_ids"] = []
     st.session_state["review_total"] = len(queue_ids)
     st.session_state["review_completed"] = 0
-    st.session_state["review_nonce"] = 0
+    # Give a newly opened Review visit fresh widget keys so an old submitted
+    # answer cannot reappear when the learner starts a new session.
+    st.session_state["review_nonce"] = int(st.session_state.get("review_nonce", 0) or 0) + 1
     for key in (
         "result_card_id", "result_user_answer", "result_correct_answer",
         "result_grade", "checked", "retry_card_id", "wrong_feedback",
@@ -3548,21 +3587,25 @@ def render_card(card):
     }
     nonce = st.session_state.get("review_nonce", 0)
     answer_key = f"answer_{card['id']}_{nonce}"
-    input_label = f"Answer for card {card['id']}"
+    input_label = "Your answer"
     form_key = f"review_answer_form_{card['id']}_{nonce}"
     submit_key = f"submit_answer_{card['id']}_{nonce}"
     notice = st.session_state.get("near_miss_feedback")
     if not notice or int(notice.get("card_id", -1)) != int(card["id"]):
         notice = None
     retry_note = ""
+    feedback_markup = ""
     if notice:
         retry_text = str(notice["text"]).replace(
-            "Your answer is kept; revise the grammar and try again.",
+            "This attempt will not count as incorrect.",
             "",
+        )
+        feedback_markup = answer_diff_markup(
+            notice.get("user_answer", ""), card["answer"], card.get("hint", "")
         )
         retry_note = (
             f'<div class="review-retry-hint">{escape(retry_text)}<br>'
-            f'<b>Your answer remains in the field below. Edit it and press Enter to resubmit; this retry is free.</b></div>'
+            f'<b>Correct the grammar in the answer field below. This retry is free.</b></div>'
         )
     blank_em = inline_blank_width_em(card["answer"])
     blank = f'<span class="review-cloze-placeholder" style="min-width:{blank_em}em" aria-label="answer blank">…</span>'
@@ -3584,22 +3627,22 @@ def render_card(card):
         unsafe_allow_html=True,
     )
     with st.form(key=form_key, clear_on_submit=False):
-        st.caption("Enter the missing Korean text below. Press Enter to submit.")
+        st.caption("Enter the missing Korean text below. Press Enter or use the button to submit.")
         st.text_input(
             input_label,
             key=answer_key,
             placeholder="Your answer",
-            label_visibility="collapsed",
         )
         # A form batches the widget value. The callback therefore runs only
         # when Enter submits the form, never when a hint expander steals focus.
         st.form_submit_button(
-            "Submit",
+            "Check answer",
             key=submit_key,
             on_click=check_answer,
             args=(card["id"], answer_key),
+            use_container_width=True,
         )
-    grow_review_answer_field(input_label)
+    grow_review_answer_field(input_label, feedback_markup)
     focus_answer_field()
     if notice:
         with st.expander("Show the correct grammar"):
@@ -3906,7 +3949,12 @@ def render_review_contents():
             user_answer = str(st.session_state.get("result_user_answer", ""))
             correct_answer = str(st.session_state.get("result_correct_answer", result_card["answer"]))
             card_hint = result_card["hint"] if "hint" in result_card.keys() else ""
-            answer_markup = answer_diff_markup(user_answer, correct_answer, card_hint)
+            result_grade = st.session_state.get("result_grade")
+            answer_markup = (
+                f'<span class="answer-part-correct">{escape(user_answer)}</span>'
+                if result_grade == "correct"
+                else answer_diff_markup(user_answer, correct_answer, card_hint)
+            )
             answer_width = inline_blank_width_em(correct_answer)
             answered_prompt = escape(str(result_card["prompt"])).replace(
                 "___",
@@ -3920,7 +3968,6 @@ def render_review_contents():
                 f'''<div class="review-question-paper"><div class="review-prompt">{answered_prompt.replace(chr(10), "<br>")}</div><div class="review-translation">{result_translation.replace(chr(10), "<br>")}</div></div>''',
                 unsafe_allow_html=True,
             )
-            result_grade = st.session_state.get("result_grade")
             if result_grade != "correct":
                 st.markdown(
                     f'<div class="correct-answer-line">Correct answer: '
