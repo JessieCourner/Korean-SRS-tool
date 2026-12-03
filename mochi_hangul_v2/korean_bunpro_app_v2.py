@@ -3017,7 +3017,7 @@ def detect_grammar_word_retry(entered, expected, hint, pattern):
         if callable(target_matcher):
             matched = target_matcher(entered, expected)
     if matched:
-    return "The target word is correct, but the grammar needs correction. This attempt will not count as incorrect."
+        return "The target word is correct, but the grammar needs correction. This attempt will not count as incorrect."
     return ""
 
 
