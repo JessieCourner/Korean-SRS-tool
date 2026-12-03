@@ -515,7 +515,6 @@ st.markdown("""
     .answer-part-correct {color:#176b4a !important; -webkit-text-fill-color:#176b4a !important; background:#e5f7ed; border-radius:.28em; padding:0 .08em; font-weight:850;}
     .answer-part-wrong {color:#b42318 !important; -webkit-text-fill-color:#b42318 !important; background:#fee8e6; border-radius:.28em; padding:0 .08em; font-weight:850; text-decoration:none !important;}
     .inline-answer-feedback {pointer-events:none; white-space:pre;}
-    input.inline-answer-has-feedback {color:transparent !important; -webkit-text-fill-color:transparent !important; caret-color:#4f3d64 !important;}
     .correct-answer-line {margin:7px 0 13px; padding:9px 12px; border:1px solid #b8e2d1; border-radius:12px; background:#effaf4; color:#245d49; text-align:center; line-height:1.55;}
     .retry-answer-line {margin:6px auto 10px; color:#3f5264; text-align:center; line-height:1.65;}
     .retry-answer-line .answer-part-correct, .retry-answer-line .answer-part-wrong {font-size:1.04em;}
@@ -3185,17 +3184,19 @@ def mount_inline_answer(slot_id, marker_id, input_label, feedback=None):
             }}
             return '<span class="answer-part-wrong">' + escapeHtml(raw) + '</span>';
         }}
-        function updateFeedback(input, slot) {{
+        function updateFeedback(input, slot, prompt) {{
             const overlay = slot && slot.querySelector('.inline-answer-feedback');
-            if (!overlay) {{
-                input.classList.remove('inline-answer-has-feedback');
-                return;
-            }}
-            overlay.innerHTML = feedbackMarkup(input.value);
-            input.classList.add('inline-answer-has-feedback');
-            input.style.setProperty('color', 'transparent', 'important');
-            input.style.setProperty('-webkit-text-fill-color', 'transparent', 'important');
-            input.style.setProperty('caret-color', '#4f3d64', 'important');
+            // Keep the actual input text visible. Rendering a second colored
+            // copy over a transparent input was unreliable in Streamlit's
+            // fixed-position widget: the overlay could remain empty while the
+            // typed answer itself was hidden. Submitted results and saved
+            // previous attempts still receive their normal color markup.
+            if (overlay) overlay.textContent = '';
+            input.classList.remove('inline-answer-has-feedback');
+            const color = parentWindow.getComputedStyle(prompt || input).color || '#4f3d64';
+            input.style.setProperty('color', color, 'important');
+            input.style.setProperty('-webkit-text-fill-color', color, 'important');
+            input.style.setProperty('caret-color', color, 'important');
         }}
         function copyPromptFont(node, style) {{
             if (!node) return;
@@ -3257,12 +3258,6 @@ def mount_inline_answer(slot_id, marker_id, input_label, feedback=None):
                 node.style.setProperty('min-height', '0', 'important');
                 node.style.setProperty('line-height', lineHeightText, 'important');
             }});
-            if (slot.querySelector('.inline-answer-feedback')) {{
-                // Keep the real field editable but show its text only once,
-                // in the colored overlay inside the sentence.
-                input.style.setProperty('color', 'transparent', 'important');
-                input.style.setProperty('-webkit-text-fill-color', 'transparent', 'important');
-            }}
         }}
         function position(input, inputElement, slot) {{
             const rect = slot.getBoundingClientRect();
@@ -3326,12 +3321,12 @@ def mount_inline_answer(slot_id, marker_id, input_label, feedback=None):
             if (!input.dataset.inlineResizeBound) {{
                 input.dataset.inlineResizeBound = '1';
                 input.addEventListener('input', function() {{
-                    updateFeedback(input, slot);
+                    updateFeedback(input, slot, prompt);
                     syncGeometry(input, inputElement, slot, prompt);
                     position(input, inputElement, slot);
                 }});
             }}
-            updateFeedback(input, slot);
+            updateFeedback(input, slot, prompt);
             syncGeometry(input, inputElement, slot, prompt);
             position(input, inputElement, slot);
             const registry = parentWindow.__mochiInlineAnswerRegistry || (parentWindow.__mochiInlineAnswerRegistry = {{}});
@@ -3819,9 +3814,10 @@ def render_card(card):
     if notice:
         correct_answer = str(notice.get("correct_answer", card["answer"]))
         typed_markup = answer_diff_markup(notice.get("user_answer", ""), correct_answer, card_hint)
-        blank_content = '<span class="inline-answer-feedback"></span>'
-        feedback = {"correct_answer": correct_answer, "lexical_hint": card_hint,
-                    "sizing_answer": str(card["answer"])}
+        # The previous attempt is shown above the sentence. Keep the new
+        # answer field visible and empty instead of layering a colored copy
+        # over a transparent input.
+        feedback = {"sizing_answer": str(card["answer"])}
         retry_text = str(notice["text"]).replace(
             "Your answer is kept; revise the grammar and try again.",
             "Your previous attempt is shown below; enter a corrected form.",
