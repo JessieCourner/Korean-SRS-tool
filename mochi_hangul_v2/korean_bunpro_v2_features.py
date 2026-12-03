@@ -1572,6 +1572,10 @@ def install_v2(namespace):
                 return
             raw_user_answer = str(st.session_state.get(input_key, ""))
             user_answer = namespace["normalize"](raw_user_answer)
+            if not user_answer:
+                return
+            nonce_key = f"v2_vocab_input_nonce_{card_id}"
+            st.session_state[nonce_key] = int(st.session_state.get(nonce_key, 0) or 0) + 1
             correct_answer = namespace["normalize"](card["answer"])
             correct = vocab_answer_is_correct(user_answer, card["base_form"], card["answer"], card.get("flexible_grammar_span", ""), card.get("noun_ending_rule", ""))
             part_of_speech = str(card["part_of_speech"] or "").casefold()
@@ -1579,7 +1583,8 @@ def install_v2(namespace):
             if not correct:
                 # Every card in the vocabulary review table gets the same
                 # target-word check: correct lexeme + wrong grammar means a
-                # free correction retry, with no SRS or streak update.
+                # free correction retry. It records a study day below, but
+                # leaves SRS progress and mistakes unchanged.
                 # The editor's marked grammar span is a targeted retry zone,
                 # not an automatic correct answer. This lets the learner fix
                 # that form before the card is graded.
@@ -1596,7 +1601,16 @@ def install_v2(namespace):
                 free_grammar_retry = lexical_retry and (flexible_retry or not flexible_span)
                 if free_grammar_retry or grammar_retry:
                     st.session_state["vocab_free_retry_card"] = str(card_id)
+                    st.session_state["vocab_free_retry_previous_answer"] = raw_user_answer
                     st.session_state["vocab_grammar_peek_card"] = None
+                    # A correction try counts as studying for the calendar
+                    # streak, but it does not change the SRS level or mistakes.
+                    app_tz = namespace.get("APP_TIMEZONE")
+                    retry_now = datetime.now(app_tz) if app_tz else datetime.now()
+                    namespace["record_review_activity_in_connection"](
+                        conn, retry_now.isoformat(timespec="seconds")
+                    )
+                    conn.commit()
                     return
             old_level = max(0, int(card["progress_level"] or 0))
             new_level = min(namespace["SRS_MAX_LEVEL"], old_level + 1) if correct else max(0, old_level - 1)
@@ -1610,17 +1624,9 @@ def install_v2(namespace):
             conn.execute("""UPDATE v2_vocab_progress SET level=?,next_review=?,last_review=?,
                 reviews=reviews+1,mastered=? WHERE card_id=?""", (new_level, due.isoformat(timespec="seconds"), now, int(new_level >= namespace["SRS_MAX_LEVEL"]), card_id))
             # Vocabulary answers count toward the same study streak as grammar
-            # reviews. Free grammar-correction retries return above and do not
-            # increment either SRS history or activity.
-            activity_day = namespace["today"]()
-            conn.execute(
-                "INSERT OR IGNORE INTO study_activity(day,lessons,reviews,last_activity) VALUES(?,?,?,?)",
-                (activity_day, 0, 0, now),
-            )
-            conn.execute(
-                "UPDATE study_activity SET reviews=reviews+1,last_activity=? WHERE day=?",
-                (now, activity_day),
-            )
+            # reviews. The helper also records correction attempts without
+            # changing the SRS level or mistakes.
+            namespace["record_review_activity_in_connection"](conn, now)
             conn.commit()
             st.session_state.setdefault("_vocab_review_card_cache", {})[str(card_id)] = dict(card)
         finally:
@@ -1628,6 +1634,7 @@ def install_v2(namespace):
         st.session_state["vocab_result"] = {"card_id": card_id, "user_answer": raw_user_answer,
                                              "correct": correct, "correct_answer": card["answer"]}
         st.session_state.pop("vocab_free_retry_card", None)
+        st.session_state.pop("vocab_free_retry_previous_answer", None)
         st.session_state.pop("vocab_grammar_peek_card", None)
 
     namespace["grade_vocab"] = grade_vocab
@@ -1677,6 +1684,7 @@ def install_v2(namespace):
         st.session_state["vocab_queue_version"] = 6
         st.session_state.pop("vocab_result", None)
         st.session_state.pop("vocab_free_retry_card", None)
+        st.session_state.pop("vocab_free_retry_previous_answer", None)
         st.session_state.pop("vocab_grammar_peek_card", None)
         st.session_state["vocab_free_retry_used"] = []
         st.session_state["_vocab_review_card_cache"] = {}
@@ -1752,7 +1760,7 @@ def install_v2(namespace):
     def dismiss_vocab_review():
         st.session_state["nav"] = "Dashboard"
         st.session_state["nav_menu"] = "Dashboard"
-        for key in ("vocab_queue_ids", "vocab_queue_index", "vocab_queue_mode", "vocab_queue_pack", "vocab_review_pack", "vocab_result", "vocab_free_retry_card", "vocab_grammar_peek_card", "vocab_free_retry_used"):
+        for key in ("vocab_queue_ids", "vocab_queue_index", "vocab_queue_mode", "vocab_queue_pack", "vocab_review_pack", "vocab_result", "vocab_free_retry_card", "vocab_free_retry_previous_answer", "vocab_grammar_peek_card", "vocab_free_retry_used"):
             st.session_state.pop(key, None)
 
     def close_vocab_review():
@@ -1814,7 +1822,13 @@ def install_v2(namespace):
                     result["correct_answer"] = edit_blank.strip()
                 st.session_state[state_key] = False
                 st.session_state["v2_vocab_card_saved_flash"] = card_key
-                st.rerun()
+                # Keep the vocabulary review dialog mounted while refreshing
+                # the just-edited result card. A full app rerun can close the
+                # modal and lose the learner's place in the deck.
+                if hasattr(st, "dialog") and st.session_state.get("nav") == "Vocabulary Review":
+                    st.rerun(scope="fragment")
+                else:
+                    st.rerun()
 
     def render_vocab_review_session():
         st.markdown('<div class="review-page-heading">🌸 Vocabulary Review</div>', unsafe_allow_html=True)
@@ -1876,7 +1890,8 @@ def install_v2(namespace):
         slot_id = f"v2_vocab_slot_{card_id}"
         marker_id = f"v2_vocab_marker_{card_id}"
         label = f"Answer for card {card_id}"
-        key = f"v2_vocab_answer_{card_id}"
+        input_nonce = int(st.session_state.get(f"v2_vocab_input_nonce_{card_id}", 0) or 0)
+        key = f"v2_vocab_answer_{card_id}_{input_nonce}"
         translation = vocab_translation_html(card)
         retry_active = st.session_state.get("vocab_free_retry_card") == str(card_id)
         feedback = {"sizing_answer": str(card["answer"])}
@@ -1884,16 +1899,15 @@ def install_v2(namespace):
         retry_note = ""
         if retry_active:
             grammar_target_retry = is_grammar_vocab_card(card)
+            blank_content = '<span class="inline-answer-feedback"></span>'
+            previous_answer = str(st.session_state.get("vocab_free_retry_previous_answer", ""))
             if grammar_target_retry:
-                typed_markup = grammar_target_retry_answer_markup(
-                    st.session_state.get(key, ""), card["answer"]
-                )
+                previous_markup = grammar_target_retry_answer_markup(previous_answer, card["answer"])
             else:
-                typed_markup = vocab_retry_answer_markup(
-                    st.session_state.get(key, ""), card["base_form"], card["target"],
+                previous_markup = vocab_retry_answer_markup(
+                    previous_answer, card["base_form"], card["target"],
                     card["answer"], card["part_of_speech"]
                 )
-            blank_content = f'<span class="inline-answer-feedback">{typed_markup}</span>'
             all_lexical_forms = globals()["vocab_lexical_candidate_forms"](
                 card["base_form"], card["target"], card["part_of_speech"]
             )
@@ -1911,7 +1925,8 @@ def install_v2(namespace):
                 "lexical_forms": lexical_forms,
             }
             retry_note = ('<div class="review-retry-hint">The target word is correct. '
-                          'Adjust the grammar and try again; this attempt does not count as an error.</div>')
+                          'Enter the corrected grammar form; this attempt does not count as an error.'
+                          f'<br><b>Previous attempt:</b> {previous_markup}</div>')
         blank_em = namespace["inline_blank_width_em"](card["answer"])
         korean = escape(str(card["prompt"])).replace(
             "___", f'<span class="inline-answer-slot" id="{slot_id}" data-blank-em="{blank_em}" style="width:{blank_em}em;min-width:{blank_em}em">{blank_content}</span>', 1

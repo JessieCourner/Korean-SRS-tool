@@ -1690,6 +1690,10 @@ def streak_info():
     # Taking SUBSTR(timestamp, 1, 10) misattributes reviews made near midnight
     # when Postgres stores UTC while the dashboard uses Europe/Budapest.
     activity += rows("SELECT created_at AS day FROM answer_history")
+    # Older app versions sometimes updated the SRS row without keeping a
+    # matching answer_history row. The persisted review timestamp is also a
+    # real completed review, so include it when rebuilding historical streaks.
+    activity += rows("SELECT last_review AS day FROM reviews WHERE last_review IS NOT NULL")
     activity += rows("SELECT last_review AS day FROM v2_vocab_progress WHERE reviews>0 AND last_review IS NOT NULL")
     days = set()
     for row in activity:
@@ -1770,6 +1774,26 @@ def record_activity(kind):
     # The event key makes this idempotent: reviewing ten cards today does not
     # multiply the streak bonus ten times.
     return current
+
+
+def record_review_activity_in_connection(connection, now=None):
+    """Persist that a real review answer was entered, including free retries.
+
+    Near-miss grammar corrections do not change SRS progress, but they are
+    still genuine study activity and should keep the calendar streak alive.
+    The caller owns the transaction so a graded card can record its progress
+    and activity together.
+    """
+    activity_day = today()
+    stamp = now or datetime.now(APP_TIMEZONE).isoformat(timespec="seconds")
+    connection.execute(
+        "INSERT OR IGNORE INTO study_activity(day,lessons,reviews,last_activity) VALUES(?,?,?,?)",
+        (activity_day, 0, 0, stamp),
+    )
+    connection.execute(
+        "UPDATE study_activity SET reviews=reviews+1,last_activity=? WHERE day=?",
+        (stamp, activity_day),
+    )
 
 
 def learner_level():
@@ -2862,6 +2886,19 @@ def check_answer(card_id, answer_key):
                 "user_answer": user_answer,
                 "correct_answer": card["answer"],
             }
+            # A grammar correction is still a real study attempt for the
+            # calendar streak, even though it does not change SRS progress.
+            activity_conn = db()
+            try:
+                activity_now = datetime.now(APP_TIMEZONE).isoformat(timespec="seconds")
+                record_review_activity_in_connection(activity_conn, activity_now)
+                activity_conn.commit()
+            finally:
+                activity_conn.close()
+            # Give the correction a new widget key. The submitted wording is
+            # retained in near_miss_feedback and rendered beside the fresh,
+            # empty input instead of being appended to it.
+            st.session_state["review_nonce"] = int(st.session_state.get("review_nonce", 0)) + 1
             return
     st.session_state.pop("near_miss_feedback", None)
     result = "correct" if flexible_match or any(entered.casefold() == value.casefold() for value in accepted_answers) else "incorrect"
@@ -3247,7 +3284,9 @@ def mount_inline_answer(slot_id, marker_id, input_label, feedback=None):
         function mount() {{
             const slot = parentWindow.document.getElementById(slotId);
             const marker = parentWindow.document.getElementById(markerId);
-            const input = parentWindow.document.querySelector('input[aria-label="' + inputLabel + '"]');
+            const input = Array.from(parentWindow.document.querySelectorAll(
+                'input[aria-label="' + inputLabel + '"]'
+            )).filter((item) => item.isConnected && item.getClientRects().length).at(-1);
             if (!slot || !marker || !input) return false;
             const prompt = slot.closest('.review-prompt');
             // Position the actual text-input block, not the larger Streamlit
@@ -3509,15 +3548,7 @@ def grade(card_id, result):
     c.execute("INSERT INTO answer_history(card_id,result,created_at) VALUES(?,?,?)", (card_id, result, now))
     # Keep the review write and activity counter in one database transaction.
     # Crystal reward writes are disabled; streak activity remains enabled.
-    day = today()
-    c.execute(
-        "INSERT OR IGNORE INTO study_activity(day,lessons,reviews,last_activity) VALUES(?,?,?,?)",
-        (day, 0, 0, now),
-    )
-    c.execute(
-        "UPDATE study_activity SET reviews=reviews+1, last_activity=? WHERE day=?",
-        (now, day),
-    )
+    record_review_activity_in_connection(c, now)
     c.commit()
     c.close()
     # Both a correct and an incorrect submission finish this card in the
@@ -3755,7 +3786,13 @@ def render_card_editor(card, explicit_highlight=""):
             st.session_state.pop("_review_answer_cache", None)
             st.session_state[state_key] = False
             st.session_state[f"card_edit_saved_{card_id}"] = True
-            st.rerun()
+            # The editor lives inside the review dialog (a Streamlit
+            # fragment). An app-wide rerun can dismiss that dialog while the
+            # answer-result screen is open; redraw only this dialog instead.
+            if hasattr(st, "dialog") and st.session_state.get("nav") == "Review":
+                st.rerun(scope="fragment")
+            else:
+                st.rerun()
 
 
 def render_card(card):
@@ -3782,10 +3819,17 @@ def render_card(card):
     if notice:
         correct_answer = str(notice.get("correct_answer", card["answer"]))
         typed_markup = answer_diff_markup(notice.get("user_answer", ""), correct_answer, card_hint)
-        blank_content = f'<span class="inline-answer-feedback">{typed_markup}</span>'
+        blank_content = '<span class="inline-answer-feedback"></span>'
         feedback = {"correct_answer": correct_answer, "lexical_hint": card_hint,
                     "sizing_answer": str(card["answer"])}
-        retry_note = f'<div class="review-retry-hint">{escape(notice["text"])}</div>'
+        retry_text = str(notice["text"]).replace(
+            "Your answer is kept; revise the grammar and try again.",
+            "Your previous attempt is shown below; enter a corrected form.",
+        )
+        retry_note = (
+            f'<div class="review-retry-hint">{escape(retry_text)}<br>'
+            f'<b>Previous attempt:</b> {typed_markup}</div>'
+        )
     blank_em = inline_blank_width_em(card["answer"])
     blank = f'<span class="inline-answer-slot" id="{slot_id}" data-blank-em="{blank_em}" style="width:{blank_em}em;min-width:{blank_em}em">{blank_content}</span>'
     prompt_html = escape(str(card["prompt"])).replace("___", blank, 1).replace("\n", "<br>")
