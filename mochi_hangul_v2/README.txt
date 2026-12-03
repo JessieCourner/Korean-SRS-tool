@@ -30,6 +30,5 @@ Editor visibility
 Both editors show a prominent Apply changes button above and below their fields. After saving, the app confirms that the current card was updated.
 
 Review answer field
-The inline answer blank reserves a server-rendered width based on the expected Korean answer, so its size stays in place before and during typing. The small extra space accommodates short ending and particle variations.
-After a free correction retry, the next input starts empty and the previous attempt is shown separately for comparison. Empty submissions do not count as review activity.
-The text in the active answer field stays visible while typing; the app no longer hides it under a separate live-color overlay. Submitted answers and the saved previous attempt still use colored feedback.
+The sentence keeps a stable cloze marker, and the answer field sits below it in the normal page layout. It stays visible and interactive, and its width grows with the text being entered without floating over the sentence. Enter submits the answer.
+After a free grammar correction retry, the submitted text stays in the same field so it can be edited and resubmitted. Empty submissions do not count as review activity. Submitted answers still use colored feedback.
