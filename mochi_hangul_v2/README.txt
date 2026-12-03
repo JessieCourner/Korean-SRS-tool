@@ -30,5 +30,5 @@ Editor visibility
 Both editors show a prominent Apply changes button above and below their fields. After saving, the app confirms that the current card was updated.
 
 Review answer field
-The sentence keeps a stable cloze marker, and the answer field sits below it in the normal page layout. The field and its Check answer button are explicitly visible in both Grammar Review and Vocabulary Review. The field grows with the text being entered without floating over the sentence. Enter or the button submits the answer.
-After a free grammar correction retry, the submitted text stays in the answer field. Correct parts are highlighted green and the part to correct is red. When you edit the answer, the text remains visible and editable; submitting the next attempt refreshes the colored feedback. Empty submissions do not count as review activity.
+The answer is entered directly in the Korean sentence. At first, the blank shows only an unframed ellipsis. As the learner types, the inline space expands to fit and reflows the rest of the sentence. The typed text remains visible.
+After a free correction retry, the next input starts empty and the previous attempt is shown separately. Empty submissions do not count as review activity.

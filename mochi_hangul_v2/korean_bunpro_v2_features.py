@@ -1575,6 +1575,7 @@ def install_v2(namespace):
             if not user_answer:
                 return
             nonce_key = f"v2_vocab_input_nonce_{card_id}"
+            st.session_state[nonce_key] = int(st.session_state.get(nonce_key, 0) or 0) + 1
             correct_answer = namespace["normalize"](card["answer"])
             correct = vocab_answer_is_correct(user_answer, card["base_form"], card["answer"], card.get("flexible_grammar_span", ""), card.get("noun_ending_rule", ""))
             part_of_speech = str(card["part_of_speech"] or "").casefold()
@@ -1611,9 +1612,6 @@ def install_v2(namespace):
                     )
                     conn.commit()
                     return
-            # Keep the submitted value in the same widget for a free grammar
-            # retry. Only advance the key when this card reaches its result.
-            st.session_state[nonce_key] = int(st.session_state.get(nonce_key, 0) or 0) + 1
             old_level = max(0, int(card["progress_level"] or 0))
             new_level = min(namespace["SRS_MAX_LEVEL"], old_level + 1) if correct else max(0, old_level - 1)
             # Use the same Budapest-local clock as the dashboard's streak day
@@ -1684,11 +1682,6 @@ def install_v2(namespace):
         st.session_state["vocab_queue_pack"] = "__all__"
         st.session_state["vocab_queue_mode"] = "mixed"
         st.session_state["vocab_queue_version"] = 6
-        # A fresh queue gets new widget keys, while free grammar retries keep
-        # their current key and therefore retain the submitted answer.
-        st.session_state["vocab_input_session_nonce"] = int(
-            st.session_state.get("vocab_input_session_nonce", 0) or 0
-        ) + 1
         st.session_state.pop("vocab_result", None)
         st.session_state.pop("vocab_free_retry_card", None)
         st.session_state.pop("vocab_free_retry_previous_answer", None)
@@ -1894,16 +1887,19 @@ def install_v2(namespace):
             st.session_state["vocab_queue_index"] = index + 1
             st.rerun()
         render_vocab_progress(index, len(queue))
-        label = "Your answer"
+        slot_id = f"v2_vocab_slot_{card_id}"
+        marker_id = f"v2_vocab_marker_{card_id}"
+        label = f"Answer for card {card_id}"
         input_nonce = int(st.session_state.get(f"v2_vocab_input_nonce_{card_id}", 0) or 0)
-        session_nonce = int(st.session_state.get("vocab_input_session_nonce", 0) or 0)
-        key = f"v2_vocab_answer_{card_id}_{session_nonce}_{input_nonce}"
+        key = f"v2_vocab_answer_{card_id}_{input_nonce}"
         translation = vocab_translation_html(card)
         retry_active = st.session_state.get("vocab_free_retry_card") == str(card_id)
+        feedback = {"sizing_answer": str(card["answer"])}
+        blank_content = ""
         retry_note = ""
-        feedback_markup = ""
         if retry_active:
             grammar_target_retry = is_grammar_vocab_card(card)
+            blank_content = '<span class="inline-answer-feedback"></span>'
             previous_answer = str(st.session_state.get("vocab_free_retry_previous_answer", ""))
             if grammar_target_retry:
                 previous_markup = grammar_target_retry_answer_markup(previous_answer, card["answer"])
@@ -1912,12 +1908,28 @@ def install_v2(namespace):
                     previous_answer, card["base_form"], card["target"],
                     card["answer"], card["part_of_speech"]
                 )
-            feedback_markup = previous_markup
+            all_lexical_forms = globals()["vocab_lexical_candidate_forms"](
+                card["base_form"], card["target"], card["part_of_speech"]
+            )
+            expected_forms = [
+                item for item in all_lexical_forms
+                if _surface_match(card["answer"], item["form"]) is not None
+            ]
+            lexical_forms = list({item["form"]: item for item in (all_lexical_forms[:100] + expected_forms)}.values())
+            feedback = {
+                "correct_answer": str(card["answer"]),
+                "sizing_answer": str(card["answer"]),
+                "lexical_hint": str(card["base_form"]),
+                "grammar_retry": True,
+                "grammar_target_retry": grammar_target_retry,
+                "lexical_forms": lexical_forms,
+            }
             retry_note = ('<div class="review-retry-hint">The target word is correct. '
-                          'Correct the grammar in the answer field below. This retry does not count as an error.</div>')
+                          'Enter the corrected grammar form; this attempt does not count as an error.'
+                          f'<br><b>Previous attempt:</b> {previous_markup}</div>')
         blank_em = namespace["inline_blank_width_em"](card["answer"])
         korean = escape(str(card["prompt"])).replace(
-            "___", f'<span class="review-cloze-placeholder" style="min-width:{blank_em}em" aria-label="answer blank">…</span>', 1
+            "___", f'<span class="inline-answer-slot" id="{slot_id}" data-blank-em="{blank_em}" style="width:{blank_em}em;min-width:{blank_em}em">{blank_content}</span>', 1
         )
         # Vocabulary cards already show the English target in the translation.
         # Do not render answer_form here: imported cards may store the exact Korean
@@ -1934,15 +1946,10 @@ def install_v2(namespace):
         with st.expander("Show the word in its base form"):
             st.write(card["base_form"])
         with st.form(key=f"v2_vocab_form_{card_id}", clear_on_submit=False):
-            st.caption("Enter the missing Korean text below. Press Enter or use the button to submit.")
-            st.text_input(label, key=key, placeholder="Your answer")
-            st.form_submit_button(
-                "Try again" if retry_active else "Check answer",
-                on_click=grade_vocab,
-                args=(card_id, key),
-                use_container_width=True,
-            )
-        namespace["grow_review_answer_field"](label, feedback_markup)
+            st.markdown(f'<span id="{marker_id}" class="answer-widget-marker"></span>', unsafe_allow_html=True)
+            st.text_input(label, key=key, placeholder="...", label_visibility="collapsed")
+            st.form_submit_button("Try again" if retry_active else "Check answer", on_click=grade_vocab, args=(card_id, key))
+        namespace["mount_inline_answer"](slot_id, marker_id, label, feedback)
         namespace["focus_answer_field"]()
 
 

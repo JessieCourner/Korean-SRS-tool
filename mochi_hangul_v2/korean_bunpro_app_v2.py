@@ -492,25 +492,29 @@ st.markdown("""
     .review-result-chip.is-retry {color:#80512f; background:#fff5e8; border-color:#f0d2aa;}
     .review-retry-hint {margin:8px auto 12px; padding:9px 13px; max-width:760px; border:1px solid #edc4dc; border-radius:14px; background:#fff5fa; color:#654b78; text-align:center; line-height:1.5;}
     .answer-form-note {margin-top:7px; color:#886d91; font-size:.9rem; line-height:1.4; text-align:center;}
-    .review-cloze-placeholder {display:inline-flex; align-items:center; justify-content:center; min-width:3.2em; min-height:1.2em; margin:0 .16em; padding:0 .2em; box-sizing:border-box; vertical-align:baseline; border:1px dashed #d996b8; border-radius:.35em; background:#fff0f7; color:#93466e; font-size:.78em; line-height:1.2; white-space:pre;}
-    [class*="st-key-review_answer_form_"] [data-testid="stTextInput"] {display:block !important; visibility:visible !important; opacity:1 !important; width:100% !important; max-width:100% !important; margin:0 auto !important;}
-    [class*="st-key-v2_vocab_form_"] [data-testid="stTextInput"] {display:block !important; visibility:visible !important; opacity:1 !important; width:100% !important; max-width:100% !important; margin:0 auto !important;}
-    input[aria-label="Your answer"] {display:block !important; visibility:visible !important; opacity:1 !important; box-sizing:border-box !important; width:100% !important; min-width:0 !important; max-width:none !important; height:50px !important; margin:0 !important; padding:9px 14px !important; border:2px solid #e8cfe1 !important; border-radius:14px !important; outline:0 !important; background:#fff !important; background-color:#fff !important; color:#4f3d64 !important; -webkit-text-fill-color:#4f3d64 !important; caret-color:#4f3d64 !important; box-shadow:0 2px 8px rgba(104,77,123,.08) !important; font-size:1.15rem !important; line-height:1.35 !important; text-align:left; appearance:none !important; -webkit-appearance:none !important;}
-    input[aria-label="Your answer"]:focus {border-color:#bd7ea5 !important; outline:3px solid rgba(189,126,165,.16) !important;}
-    [data-testid="stTextInput"] input[aria-label="Your answer"].answer-feedback-overlay-active {color:transparent !important; -webkit-text-fill-color:transparent !important; caret-color:#4f3d64 !important;}
-    .answer-feedback-overlay {position:absolute !important; inset:0 !important; z-index:2 !important; display:flex !important; align-items:center !important; box-sizing:border-box !important; padding:9px 14px !important; overflow:hidden !important; white-space:pre !important; pointer-events:none !important; color:#4f3d64 !important; font-size:1.15rem !important; line-height:1.35 !important; text-align:left !important;}
-    /* Keep review forms visually minimal without hiding the Apply buttons in
-       the card editors, which are also Streamlit forms. */
+    .inline-answer-slot {display:inline-block; box-sizing:border-box; vertical-align:baseline; width:1em; min-width:1em; min-height:1.15em; text-align:left; white-space:pre;}
+    .inline-answer-slot > .inline-answer-element {display:inline-flex !important; align-items:baseline; width:auto !important; min-width:0 !important; margin:0 !important; padding:0 !important; vertical-align:baseline;}
+    .inline-answer-element[data-testid="stTextInput"], .inline-answer-element[data-baseweb="base-input"] {display:inline-flex !important; align-items:baseline !important; width:auto !important; min-width:0 !important; margin:0 !important; padding:0 !important; vertical-align:baseline !important;}
+    .inline-answer-element[data-testid="stTextInput"] > div, .inline-answer-element[data-baseweb="base-input"] > div {display:inline-flex !important; align-items:baseline !important; width:auto !important; min-width:0 !important; margin:0 !important; padding:0 !important;}
+    .inline-answer-element [data-testid="stTextInput"] {display:inline-flex !important; align-items:baseline; width:auto !important; min-width:0 !important; margin:0 !important; padding:0 !important;}
+    .inline-answer-element [data-testid="stTextInput"] > div {display:inline-flex !important; width:auto !important; min-width:0 !important; margin:0 !important; padding:0 !important;}
+    .inline-answer-element label, .inline-answer-element [data-testid="InputInstructions"] {display:none !important;}
+    .inline-answer-element, .inline-answer-element *, .inline-answer-element [data-testid="stTextInput"], .inline-answer-element [data-baseweb="input"], .inline-answer-element [data-baseweb="base-input"], .inline-answer-element input, input.inline-answer-input, input[aria-label^="Answer for card "] {border:0 !important; border-width:0 !important; border-color:transparent !important; border-bottom:0 !important; border-radius:0 !important; outline:0 !important; background:transparent !important; background-color:transparent !important; background-image:none !important; box-shadow:none !important; color:inherit !important; -webkit-text-fill-color:inherit !important; text-decoration:none !important;}
+    .inline-answer-element input, input.inline-answer-input, input[aria-label^="Answer for card "] {display:inline-block !important; width:1.35em; min-width:1.35em; max-width:none !important; height:1.45em; margin:0 !important; padding:0 !important; font:inherit !important; line-height:inherit !important; vertical-align:baseline !important; text-align:left; appearance:none !important; -webkit-appearance:none !important;}
+    .inline-answer-element:focus-within, .inline-answer-element input:focus, input.inline-answer-input:focus, input[aria-label^="Answer for card "]:focus, .inline-answer-element input:hover, input.inline-answer-input:hover, input[aria-label^="Answer for card "]:hover {border:0 !important; border-width:0 !important; border-color:transparent !important; border-bottom:0 !important; outline:0 !important; box-shadow:none !important; background:transparent !important; background-color:transparent !important; background-image:none !important; color:inherit !important; -webkit-text-fill-color:inherit !important; text-decoration:none !important;}
+    .inline-answer-element input::placeholder, input.inline-answer-input::placeholder, input[aria-label^="Answer for card "]::placeholder {color:inherit !important; -webkit-text-fill-color:inherit !important; opacity:1 !important;}
+    /* Keep inline review-answer forms visually minimal without hiding the
+       Apply buttons in the card editors, which are also Streamlit forms. */
     [class*="st-key-review_answer_form_"] [data-testid="stForm"],
     [class*="st-key-v2_vocab_form_"] [data-testid="stForm"] {border:0 !important; background:transparent !important; padding:0 !important;}
-    [class*="st-key-review_answer_form_"] [data-testid="stFormSubmitButton"] {display:block !important; visibility:visible !important; opacity:1 !important; margin:8px 0 0 !important;}
-    [class*="st-key-review_answer_form_"] [data-testid="stFormSubmitButton"] button {display:block !important; visibility:visible !important; opacity:1 !important; width:100% !important; min-height:42px !important;}
-    [class*="st-key-v2_vocab_form_"] [data-testid="stFormSubmitButton"] {display:block !important; visibility:visible !important; opacity:1 !important; margin:8px 0 0 !important;}
-    [class*="st-key-v2_vocab_form_"] [data-testid="stFormSubmitButton"] button {display:block !important; visibility:visible !important; opacity:1 !important; width:100% !important; min-height:42px !important;}
+    [class*="st-key-review_answer_form_"] [data-testid="stFormSubmitButton"],
+    [class*="st-key-v2_vocab_form_"] [data-testid="stFormSubmitButton"] {display:none !important; height:0 !important; min-height:0 !important; margin:0 !important; padding:0 !important; overflow:hidden !important;}
+    .answer-widget-marker {display:none !important;}
     .answer-results {padding:8px 0; color:#514064; text-align:center; font-size:1.05rem; line-height:1.8;}
     .answer-results .answer-result-value, .review-prompt .answer-result-value {display:inline-block; box-sizing:border-box; vertical-align:baseline; color:#4f3d64; font-weight:800; white-space:pre; text-align:left;}
     .answer-part-correct {color:#176b4a !important; -webkit-text-fill-color:#176b4a !important; background:#e5f7ed; border-radius:.28em; padding:0 .08em; font-weight:850;}
     .answer-part-wrong {color:#b42318 !important; -webkit-text-fill-color:#b42318 !important; background:#fee8e6; border-radius:.28em; padding:0 .08em; font-weight:850; text-decoration:none !important;}
+    .inline-answer-feedback {pointer-events:none; white-space:pre;}
     .correct-answer-line {margin:7px 0 13px; padding:9px 12px; border:1px solid #b8e2d1; border-radius:12px; background:#effaf4; color:#245d49; text-align:center; line-height:1.55;}
     .retry-answer-line {margin:6px auto 10px; color:#3f5264; text-align:center; line-height:1.65;}
     .retry-answer-line .answer-part-correct, .retry-answer-line .answer-part-wrong {font-size:1.04em;}
@@ -2890,8 +2894,10 @@ def check_answer(card_id, answer_key):
                 activity_conn.commit()
             finally:
                 activity_conn.close()
-            # Keep the same widget key and value so the learner can edit this
-            # attempt in place; colored feedback is drawn over the retained text.
+            # Give the correction a new widget key. The submitted wording is
+            # retained in near_miss_feedback and rendered beside the fresh,
+            # empty input instead of being appended to it.
+            st.session_state["review_nonce"] = int(st.session_state.get("review_nonce", 0)) + 1
             return
     st.session_state.pop("near_miss_feedback", None)
     result = "correct" if flexible_match or any(entered.casefold() == value.casefold() for value in accepted_answers) else "incorrect"
@@ -3017,7 +3023,7 @@ def detect_grammar_word_retry(entered, expected, hint, pattern):
         if callable(target_matcher):
             matched = target_matcher(entered, expected)
     if matched:
-        return "The target word is correct, but the grammar needs correction. This attempt will not count as incorrect."
+        return "The target word is correct, but the grammar needs correction. Your answer is kept; revise the grammar and try again. This attempt will not count as incorrect."
     return ""
 
 
@@ -3028,9 +3034,7 @@ def focus_answer_field():
     (function() {
         const parentWindow = window.parent;
         function focusAnswer() {
-            const inputs = Array.from(parentWindow.document.querySelectorAll(
-                'input[aria-label="Your answer"], input[aria-label^="Answer for card "]'
-            ));
+            const inputs = Array.from(parentWindow.document.querySelectorAll('input[aria-label^="Answer for card "]'));
             const input = inputs.filter((item) => item.isConnected && item.getClientRects().length).at(-1);
             if (!input) return false;
             input.focus();
@@ -3051,85 +3055,306 @@ def focus_answer_field():
     """, height=1)
 
 
-def grow_review_answer_field(input_label, feedback_markup=""):
-    """Keep the answer widget visible and show colored feedback over retained text."""
+def mount_inline_answer(slot_id, marker_id, input_label, feedback=None):
+    """Visually place the real Streamlit widget over the sentence blank.
+
+    Streamlit must keep ownership of the widget DOM. Reparenting a native
+    Streamlit input into an HTML markdown span makes the next rerun unstable,
+    especially when a dialog fragment is involved. The bridge therefore
+    leaves the widget in its original Streamlit container and positions that
+    container over the blank with ``position: fixed``. Enter still goes
+    through the normal ``on_change`` callback and typing remains local.
+    """
+    feedback_json = json.dumps(feedback or {}, ensure_ascii=False)
     components.html(f"""
     <script>
     (function() {{
         const parentWindow = window.parent;
+        const slotId = {json.dumps(slot_id)};
+        const markerId = {json.dumps(marker_id)};
         const inputLabel = {json.dumps(input_label)};
-        const feedbackMarkup = {json.dumps(feedback_markup or "", ensure_ascii=False)};
-        function mount() {{
-            const inputs = Array.from(parentWindow.document.querySelectorAll(
-                'input[aria-label="' + inputLabel + '"]'
-            )).filter(function(input) {{
-                return input.isConnected && input.getClientRects().length > 0;
+        const feedbackData = {feedback_json};
+        function escapeHtml(value) {{
+            return String(value || '').replace(/&/g, '&amp;').replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;').replace(/\"/g, '&quot;').replace(/'/g, '&#39;');
+        }}
+        function compactHangul(value) {{
+            const chars = Array.from(String(value || ''));
+            const compact = [], positions = [];
+            chars.forEach((char, index) => {{
+                if (/[가-힣]/.test(char)) {{ compact.push(char); positions.push(index); }}
             }});
-            const input = inputs[inputs.length - 1];
-            if (!input) return false;
-            const block = input.closest('[data-testid="stTextInput"]') || input.parentElement;
-            const outer = block.closest('[data-testid="stElementContainer"]') || block.parentElement;
-            const inputParent = input.parentElement;
-
-            function updateFeedback() {{
-                if (!inputParent) return;
-                let overlay = inputParent.querySelector(':scope > .answer-feedback-overlay');
-                if (!feedbackMarkup || !input.value) {{
-                    if (overlay) overlay.remove();
-                    input.classList.remove('answer-feedback-overlay-active');
-                    return;
-                }}
-                inputParent.style.setProperty('position', 'relative', 'important');
-                if (!overlay) {{
-                    overlay = parentWindow.document.createElement('div');
-                    overlay.className = 'answer-feedback-overlay';
-                    inputParent.appendChild(overlay);
-                }}
-                overlay.innerHTML = feedbackMarkup;
-                input.classList.add('answer-feedback-overlay-active');
-                if (!input.dataset.answerFeedbackBound) {{
-                    input.dataset.answerFeedbackBound = '1';
-                    input.addEventListener('input', function() {{
-                        input.classList.remove('answer-feedback-overlay-active');
-                        const liveOverlay = inputParent.querySelector(':scope > .answer-feedback-overlay');
-                        if (liveOverlay) liveOverlay.remove();
-                    }});
+            return {{ chars, compact: compact.join(''), positions }};
+        }}
+        function findHangulForm(value, form) {{
+            const data = compactHangul(value);
+            const index = data.compact.indexOf(form);
+            if (index < 0) return null;
+            return {{ data, index }};
+        }}
+        function lexicalRetryMarkup(raw, expected) {{
+            const forms = Array.isArray(feedbackData.lexical_forms) ? feedbackData.lexical_forms : [];
+            const inputMatches = [], expectedMatches = [];
+            forms.forEach(function(item) {{
+                const form = String(item.form || '');
+                const inputMatch = findHangulForm(raw, form);
+                const expectedMatch = findHangulForm(expected, form);
+                const lexicalLength = Math.max(1, Number(item.lexical_length || 1));
+                const span = function(match) {{
+                    const endAt = Math.min(match.index + lexicalLength, match.data.positions.length) - 1;
+                    return {{ start: match.data.positions[match.index], lexicalEnd: match.data.positions[endAt] + 1 }};
+                }};
+                if (inputMatch) inputMatches.push({{ span: span(inputMatch), score: lexicalLength }});
+                if (expectedMatch) expectedMatches.push({{ span: span(expectedMatch), score: lexicalLength }});
+            }});
+            let best = null;
+            inputMatches.forEach(function(inputMatch) {{
+                expectedMatches.forEach(function(expectedMatch) {{
+                    const score = Math.min(inputMatch.score, expectedMatch.score);
+                    if (!best || score > best.score) best = {{ inputSpan: inputMatch.span, expectedSpan: expectedMatch.span, score }};
+                }});
+            }});
+            if (!best) return '';
+            const chars = Array.from(raw), expectedChars = Array.from(expected);
+            const a = best.inputSpan, b = best.expectedSpan;
+            const before = chars.slice(0, a.start).join('');
+            const word = chars.slice(a.start, a.lexicalEnd).join('');
+            const after = chars.slice(a.lexicalEnd).join('');
+            const expectedBefore = expectedChars.slice(0, b.start).join('');
+            const expectedAfter = expectedChars.slice(b.lexicalEnd).join('');
+            const beforeClass = before === expectedBefore ? 'answer-part-correct' : 'answer-part-wrong';
+            const afterClass = after === expectedAfter ? 'answer-part-correct' : 'answer-part-wrong';
+            return '<span class="' + beforeClass + '">' + escapeHtml(before) + '</span>' +
+                '<span class="answer-part-correct">' + escapeHtml(word) + '</span>' +
+                '<span class="' + afterClass + '">' + escapeHtml(after) + '</span>';
+        }}
+        function feedbackMarkup(rawValue) {{
+            const raw = String(rawValue || '');
+            const expected = String(feedbackData.correct_answer || '');
+            if (!raw) return '';
+            const normalize = value => String(value || '').trim().replace(/\\s+/g, ' ').toLocaleLowerCase();
+            if (normalize(raw) === normalize(expected))
+                return '<span class="answer-part-correct">' + escapeHtml(raw) + '</span>';
+            if (feedbackData.grammar_retry) {{
+                const lexicalMarkup = lexicalRetryMarkup(raw, expected);
+                if (lexicalMarkup) return lexicalMarkup;
+                return '<span class="answer-part-wrong">' + escapeHtml(raw) + '</span>';
+            }}
+            const compact = value => String(value || '').replace(/\\s+/g, '');
+            const rawCompact = compact(raw), expectedCompact = compact(expected);
+            let split = 0;
+            let hint = (String(feedbackData.lexical_hint || '').match(/[가-힣]+/g) || []).join('');
+            if (hint.endsWith('다') && hint.length > 1) hint = hint.slice(0, -1);
+            if (hint && rawCompact.startsWith(hint) && expectedCompact.startsWith(hint)) {{
+                let syllables = 0;
+                const chars = Array.from(raw);
+                for (let i = 0; i < chars.length; i++) {{
+                    if (/[가-힣]/.test(chars[i])) syllables++;
+                    if (syllables >= hint.length) {{ split = i + 1; break; }}
                 }}
             }}
-
-            function fitWidth() {{
-                if (!input.isConnected) return;
-                const style = parentWindow.getComputedStyle(input);
-                const canvas = parentWindow.document.createElement('canvas');
-                const context = canvas.getContext('2d');
-                if (context) context.font = style.fontWeight + ' ' + style.fontSize + ' ' + style.fontFamily;
-                const sample = input.value || input.placeholder || 'Your answer';
-                const measured = context ? context.measureText(sample).width : Array.from(sample).length * 18;
-                const available = Math.max(160, (outer && outer.getBoundingClientRect().width) || parentWindow.innerWidth - 48);
-                const width = Math.min(available, Math.max(Math.min(220, available), Math.ceil(measured + 44)));
-                block.style.setProperty('display', 'block', 'important');
-                block.style.setProperty('visibility', 'visible', 'important');
-                block.style.setProperty('opacity', '1', 'important');
-                block.style.setProperty('width', width + 'px', 'important');
-                block.style.setProperty('max-width', '100%', 'important');
-                block.style.setProperty('margin-left', 'auto', 'important');
-                block.style.setProperty('margin-right', 'auto', 'important');
-                input.style.setProperty('width', '100%', 'important');
-                input.style.setProperty('box-sizing', 'border-box', 'important');
+            if (!split) {{
+                const left = Array.from(raw), right = Array.from(expected);
+                let common = 0;
+                while (common < left.length && common < right.length && left[common] === right[common]) common++;
+                if ((left.slice(0, common).join('').match(/[가-힣]/g) || []).length >= 2) split = common;
             }}
-
-            if (!input.dataset.reviewGrowBound) {{
-                input.dataset.reviewGrowBound = '1';
-                input.addEventListener('input', fitWidth);
-                input.addEventListener('compositionend', fitWidth);
+            // A grammar retry has already been verified server-side as the same
+            // vocabulary lemma in a different inflection. Compare its lexical
+            // onset with the base form even when Korean vowel changes make it
+            // differ from the expected surface (e.g. 흐린 vs 흐려서).
+            if (!split && feedbackData.grammar_retry) {{
+                let root = hint;
+                if (root.endsWith('다') && root.length > 1) root = root.slice(0, -1);
+                const left = Array.from(raw), right = Array.from(root);
+                let common = 0;
+                while (common < left.length && common < right.length && left[common] === right[common]) common++;
+                if (common >= 1) {{
+                    let syllables = 0;
+                    for (let i = 0; i < left.length; i++) {{
+                        if (/[가-힣]/.test(left[i])) syllables++;
+                        if (syllables >= common) {{ split = i + 1; break; }}
+                    }}
+                }}
             }}
-            fitWidth();
-            updateFeedback();
-            const registry = parentWindow.__mochiReviewAnswerResize || (parentWindow.__mochiReviewAnswerResize = {{}});
-            const old = registry[inputLabel];
-            if (old) parentWindow.removeEventListener('resize', old);
-            registry[inputLabel] = fitWidth;
-            parentWindow.addEventListener('resize', fitWidth, {{passive:true}});
+            if (split) {{
+                const chars = Array.from(raw);
+                return '<span class="answer-part-correct">' + escapeHtml(chars.slice(0, split).join('')) + '</span>' +
+                    '<span class="answer-part-wrong">' + escapeHtml(chars.slice(split).join('')) + '</span>';
+            }}
+            return '<span class="answer-part-wrong">' + escapeHtml(raw) + '</span>';
+        }}
+        function updateFeedback(input, slot, prompt) {{
+            const overlay = slot && slot.querySelector('.inline-answer-feedback');
+            // Keep the actual input text visible. Rendering a second colored
+            // copy over a transparent input was unreliable in Streamlit's
+            // fixed-position widget: the overlay could remain empty while the
+            // typed answer itself was hidden. Submitted results and saved
+            // previous attempts still receive their normal color markup.
+            if (overlay) overlay.textContent = '';
+            input.classList.remove('inline-answer-has-feedback');
+            const color = parentWindow.getComputedStyle(prompt || input).color || '#4f3d64';
+            input.style.setProperty('color', color, 'important');
+            input.style.setProperty('-webkit-text-fill-color', color, 'important');
+            input.style.setProperty('caret-color', color, 'important');
+        }}
+        function copyPromptFont(node, style) {{
+            if (!node) return;
+            [
+                ['font-family', style.fontFamily],
+                ['font-size', style.fontSize],
+                ['font-weight', style.fontWeight],
+                ['font-style', style.fontStyle],
+                ['font-variant', style.fontVariant],
+                ['line-height', style.lineHeight],
+                ['letter-spacing', style.letterSpacing],
+                ['color', style.color],
+                ['-webkit-text-fill-color', style.color],
+            ].forEach(function(pair) {{
+                if (pair[1]) node.style.setProperty(pair[0], pair[1], 'important');
+            }});
+        }}
+        function lineHeightPx(style) {{
+            const size = parseFloat(style.fontSize) || 16;
+            if (style.lineHeight && style.lineHeight !== 'normal') {{
+                const value = parseFloat(style.lineHeight);
+                if (Number.isFinite(value)) return value;
+            }}
+            return size * 1.45;
+        }}
+        function syncGeometry(input, inputElement, slot, prompt) {{
+            if (!input || !inputElement || !slot) return;
+            const promptStyle = parentWindow.getComputedStyle(prompt || input);
+            copyPromptFont(input, promptStyle);
+            copyPromptFont(inputElement, promptStyle);
+            const fontSize = parseFloat(promptStyle.fontSize) || 16;
+            // Start with just enough room for the visible ellipsis, then grow
+            // the inline blank to fit the learner's current answer. Because
+            // the slot is part of the sentence, its Korean text reflows around
+            // the answer instead of the input floating over later words.
+            const canvas = parentWindow.document.createElement('canvas');
+            const context = canvas.getContext('2d');
+            if (context) {{
+                context.font = `${{promptStyle.fontStyle}} ${{promptStyle.fontWeight}} ${{promptStyle.fontSize}} ${{promptStyle.fontFamily}}`;
+            }}
+            const letterSpacing = parseFloat(promptStyle.letterSpacing) || 0;
+            const measure = function(value) {{
+                const text = String(value || '');
+                if (!context) return Array.from(text).length * fontSize;
+                return context.measureText(text).width + Math.max(0, Array.from(text).length - 1) * letterSpacing;
+            }};
+            const placeholderWidth = measure(input.getAttribute('placeholder') || '...');
+            const answerWidth = measure(input.value);
+            const width = Math.ceil(Math.max(fontSize, placeholderWidth, answerWidth) + 2);
+            const widthText = Math.ceil(width) + 'px';
+            const lineHeightText = Math.ceil(lineHeightPx(promptStyle)) + 'px';
+            // Updating the real inline box pushes the remaining sentence as
+            // the answer grows; the input is then repositioned over that box.
+            slot.style.setProperty('display', 'inline-block', 'important');
+            slot.style.setProperty('width', widthText, 'important');
+            slot.style.setProperty('min-width', widthText, 'important');
+            slot.style.setProperty('height', lineHeightText, 'important');
+            input.style.setProperty('width', widthText, 'important');
+            input.style.setProperty('height', lineHeightText, 'important');
+            input.style.setProperty('padding', '0', 'important');
+            input.style.setProperty('line-height', lineHeightText, 'important');
+            input.style.setProperty('vertical-align', 'baseline', 'important');
+            // The whole Streamlit widget is positioned against the inline
+            // blank below. Keep the input itself untransformed; the baseline
+            // correction is applied to the widget container in position(),
+            // otherwise Streamlit can reset it during reconciliation.
+            input.style.setProperty('transform', 'none', 'important');
+            inputElement.style.setProperty('height', lineHeightText, 'important');
+            inputElement.querySelectorAll('div').forEach(function(node) {{
+                node.style.setProperty('height', lineHeightText, 'important');
+                node.style.setProperty('min-height', '0', 'important');
+                node.style.setProperty('line-height', lineHeightText, 'important');
+            }});
+        }}
+        function position(input, inputElement, slot) {{
+            const rect = slot.getBoundingClientRect();
+            if (!rect.width && !rect.height) return;
+            const height = Math.max(24, Math.ceil(rect.height));
+            const baselineOffset = 10;
+            inputElement.style.setProperty('position', 'fixed', 'important');
+            inputElement.style.setProperty('left', Math.round(rect.left) + 'px', 'important');
+            inputElement.style.setProperty('top', Math.round(rect.top + Math.max(0, (rect.height - height) / 2) + baselineOffset) + 'px', 'important');
+            inputElement.style.setProperty('width', Math.ceil(rect.width) + 'px', 'important');
+            inputElement.style.setProperty('min-width', '0', 'important');
+            inputElement.style.setProperty('margin', '0', 'important');
+            inputElement.style.setProperty('padding', '0', 'important');
+            inputElement.style.setProperty('z-index', '2147483645', 'important');
+            inputElement.style.setProperty('pointer-events', 'auto', 'important');
+            inputElement.style.setProperty('background', 'transparent', 'important');
+            inputElement.style.setProperty('height', height + 'px', 'important');
+        }}
+        function mount() {{
+            const slot = parentWindow.document.getElementById(slotId);
+            const marker = parentWindow.document.getElementById(markerId);
+            const input = Array.from(parentWindow.document.querySelectorAll(
+                'input[aria-label="' + inputLabel + '"]'
+            )).filter((item) => item.isConnected && item.getClientRects().length).at(-1);
+            if (!slot || !marker || !input) return false;
+            const prompt = slot.closest('.review-prompt');
+            // Position the actual text-input block, not the larger Streamlit
+            // element container that also carries vertical spacing. Using
+            // the outer container made the answer appear above the sentence.
+            const inputElement = input.closest('[data-testid="stTextInput"]') || input.closest('[data-baseweb="base-input"]') || input.closest('[data-testid="stElementContainer"]') || input;
+            const markerElement = marker.closest('[data-testid="stElementContainer"]');
+            if (markerElement) markerElement.style.display = 'none';
+            inputElement.classList.add('inline-answer-element');
+            input.classList.add('inline-answer-input');
+            function clearAnswerChrome(node) {{
+                if (!node) return;
+                node.style.setProperty('border', '0', 'important');
+                node.style.setProperty('border-width', '0', 'important');
+                node.style.setProperty('border-color', 'transparent', 'important');
+                node.style.setProperty('border-radius', '0', 'important');
+                node.style.setProperty('outline', '0', 'important');
+                node.style.setProperty('background', 'transparent', 'important');
+                node.style.setProperty('background-color', 'transparent', 'important');
+                node.style.setProperty('background-image', 'none', 'important');
+                node.style.setProperty('box-shadow', 'none', 'important');
+                node.style.setProperty('appearance', 'none', 'important');
+                node.style.setProperty('-webkit-appearance', 'none', 'important');
+                node.style.setProperty('border-bottom', '0', 'important');
+                node.style.setProperty('color', 'inherit', 'important');
+                node.style.setProperty('-webkit-text-fill-color', 'inherit', 'important');
+                node.style.setProperty('text-decoration', 'none', 'important');
+            }}
+            [input, inputElement, input.closest('[data-baseweb="input"]'), input.closest('[data-baseweb="base-input"]'), input.closest('[data-testid="stTextInput"]')].forEach(clearAnswerChrome);
+            inputElement.querySelectorAll('*').forEach(clearAnswerChrome);
+            // Do not move or replace the widget node. Streamlit's frontend
+            // reconciler expects this element to remain under its own block.
+            inputElement.style.setProperty('display', 'inline-flex', 'important');
+            inputElement.style.setProperty('align-items', 'baseline', 'important');
+            inputElement.style.setProperty('vertical-align', 'baseline', 'important');
+            inputElement.style.setProperty('visibility', 'visible', 'important');
+            if (!input.dataset.inlineResizeBound) {{
+                input.dataset.inlineResizeBound = '1';
+                input.addEventListener('input', function() {{
+                    updateFeedback(input, slot, prompt);
+                    syncGeometry(input, inputElement, slot, prompt);
+                    position(input, inputElement, slot);
+                }});
+            }}
+            updateFeedback(input, slot, prompt);
+            syncGeometry(input, inputElement, slot, prompt);
+            position(input, inputElement, slot);
+            const registry = parentWindow.__mochiInlineAnswerRegistry || (parentWindow.__mochiInlineAnswerRegistry = {{}});
+            const oldBinding = registry[slotId];
+            if (oldBinding) {{
+                parentWindow.removeEventListener('resize', oldBinding);
+                parentWindow.removeEventListener('scroll', oldBinding, true);
+            }}
+            const binding = function() {{
+                if (!input.isConnected || !slot.isConnected) return;
+                syncGeometry(input, inputElement, slot, prompt);
+                position(input, inputElement, slot);
+            }};
+            registry[slotId] = binding;
+            parentWindow.addEventListener('resize', binding, {{passive:true}});
+            parentWindow.addEventListener('scroll', binding, {{passive:true, capture:true}});
             return true;
         }}
         let attempts = 0;
@@ -3141,6 +3366,7 @@ def grow_review_answer_field(input_label, feedback_markup=""):
     }})();
     </script>
     """, height=1)
+
 
 def enable_review_hotkeys(card_id, nonce):
     """Kept for compatibility with older saved sessions."""
@@ -3476,9 +3702,7 @@ def start_review_session():
     st.session_state["review_graded_ids"] = []
     st.session_state["review_total"] = len(queue_ids)
     st.session_state["review_completed"] = 0
-    # Give a newly opened Review visit fresh widget keys so an old submitted
-    # answer cannot reappear when the learner starts a new session.
-    st.session_state["review_nonce"] = int(st.session_state.get("review_nonce", 0) or 0) + 1
+    st.session_state["review_nonce"] = 0
     for key in (
         "result_card_id", "result_user_answer", "result_correct_answer",
         "result_grade", "checked", "retry_card_id", "wrong_feedback",
@@ -3587,28 +3811,35 @@ def render_card(card):
     }
     nonce = st.session_state.get("review_nonce", 0)
     answer_key = f"answer_{card['id']}_{nonce}"
-    input_label = "Your answer"
+    slot_id = f"inline_answer_slot_{card['id']}_{nonce}"
+    marker_id = f"inline_answer_marker_{card['id']}_{nonce}"
+    input_label = f"Answer for card {card['id']}"
     form_key = f"review_answer_form_{card['id']}_{nonce}"
     submit_key = f"submit_answer_{card['id']}_{nonce}"
     notice = st.session_state.get("near_miss_feedback")
     if not notice or int(notice.get("card_id", -1)) != int(card["id"]):
         notice = None
+    card_hint = card["hint"] if "hint" in card.keys() else ""
+    feedback = {"sizing_answer": str(card["answer"])}
+    blank_content = ""
     retry_note = ""
-    feedback_markup = ""
     if notice:
+        correct_answer = str(notice.get("correct_answer", card["answer"]))
+        typed_markup = answer_diff_markup(notice.get("user_answer", ""), correct_answer, card_hint)
+        # The previous attempt is shown above the sentence. Keep the new
+        # answer field visible and empty instead of layering a colored copy
+        # over a transparent input.
+        feedback = {"sizing_answer": str(card["answer"])}
         retry_text = str(notice["text"]).replace(
-            "This attempt will not count as incorrect.",
-            "",
-        )
-        feedback_markup = answer_diff_markup(
-            notice.get("user_answer", ""), card["answer"], card.get("hint", "")
+            "Your answer is kept; revise the grammar and try again.",
+            "Your previous attempt is shown below; enter a corrected form.",
         )
         retry_note = (
             f'<div class="review-retry-hint">{escape(retry_text)}<br>'
-            f'<b>Correct the grammar in the answer field below. This retry is free.</b></div>'
+            f'<b>Previous attempt:</b> {typed_markup}</div>'
         )
-    blank_em = inline_blank_width_em(card["answer"])
-    blank = f'<span class="review-cloze-placeholder" style="min-width:{blank_em}em" aria-label="answer blank">…</span>'
+    blank_em = 1.0
+    blank = f'<span class="inline-answer-slot" id="{slot_id}" data-blank-em="{blank_em}" style="width:{blank_em}em;min-width:{blank_em}em">{blank_content}</span>'
     prompt_html = escape(str(card["prompt"])).replace("___", blank, 1).replace("\n", "<br>")
     card_keys = set(card.keys()) if hasattr(card, "keys") else set(card)
     explicit_highlight = card["english_highlight"] if "english_highlight" in card_keys else ""
@@ -3620,30 +3851,11 @@ def render_card(card):
     flexible_value = card["flexible_grammar_span"] if "flexible_grammar_span" in card_keys else ""
     noun_rule_value = card["noun_ending_rule"] if "noun_ending_rule" in card_keys else ""
     translation_html = (highlight_explicit_english(card["translation"], explicit_highlight) if explicit_highlight else highlight_grammar_translation(card["translation"], card["pattern"])).replace("\n", "<br>")
-    answer_form = explain_required_answer_form(card)
     render_card_editor(card, explicit_highlight)
     st.markdown(
-        f'''{retry_note}<div class="review-question-paper"><div class="review-prompt">{prompt_html}</div><div class="review-translation">{translation_html}</div><div class='answer-form-note'>Required answer form: {escape(answer_form)}</div></div>''',
+        f'''{retry_note}<div class="review-question-paper"><div class="review-prompt">{prompt_html}</div><div class="review-translation">{translation_html}</div></div>''',
         unsafe_allow_html=True,
     )
-    with st.form(key=form_key, clear_on_submit=False):
-        st.caption("Enter the missing Korean text below. Press Enter or use the button to submit.")
-        st.text_input(
-            input_label,
-            key=answer_key,
-            placeholder="Your answer",
-        )
-        # A form batches the widget value. The callback therefore runs only
-        # when Enter submits the form, never when a hint expander steals focus.
-        st.form_submit_button(
-            "Check answer",
-            key=submit_key,
-            on_click=check_answer,
-            args=(card["id"], answer_key),
-            use_container_width=True,
-        )
-    grow_review_answer_field(input_label, feedback_markup)
-    focus_answer_field()
     if notice:
         with st.expander("Show the correct grammar"):
             st.markdown(
@@ -3656,6 +3868,24 @@ def render_card(card):
             st.write(meaningful_base_form_hint(card))
     with st.expander("Show a grammar hint"):
         st.write(card["explanation"])
+    with st.form(key=form_key, clear_on_submit=False):
+        st.markdown(f'<span id="{marker_id}" class="answer-widget-marker"></span>', unsafe_allow_html=True)
+        st.text_input(
+            input_label,
+            key=answer_key,
+            placeholder="...",
+            label_visibility="collapsed",
+        )
+        # A form batches the widget value. The callback therefore runs only
+        # when Enter submits the form, never when a hint expander steals focus.
+        st.form_submit_button(
+            "Submit",
+            key=submit_key,
+            on_click=check_answer,
+            args=(card["id"], answer_key),
+        )
+    mount_inline_answer(slot_id, marker_id, input_label, feedback)
+    focus_answer_field()
 
 
 def lesson_preview(lesson_id, daily=False):
@@ -3949,12 +4179,7 @@ def render_review_contents():
             user_answer = str(st.session_state.get("result_user_answer", ""))
             correct_answer = str(st.session_state.get("result_correct_answer", result_card["answer"]))
             card_hint = result_card["hint"] if "hint" in result_card.keys() else ""
-            result_grade = st.session_state.get("result_grade")
-            answer_markup = (
-                f'<span class="answer-part-correct">{escape(user_answer)}</span>'
-                if result_grade == "correct"
-                else answer_diff_markup(user_answer, correct_answer, card_hint)
-            )
+            answer_markup = answer_diff_markup(user_answer, correct_answer, card_hint)
             answer_width = inline_blank_width_em(correct_answer)
             answered_prompt = escape(str(result_card["prompt"])).replace(
                 "___",
@@ -3968,6 +4193,7 @@ def render_review_contents():
                 f'''<div class="review-question-paper"><div class="review-prompt">{answered_prompt.replace(chr(10), "<br>")}</div><div class="review-translation">{result_translation.replace(chr(10), "<br>")}</div></div>''',
                 unsafe_allow_html=True,
             )
+            result_grade = st.session_state.get("result_grade")
             if result_grade != "correct":
                 st.markdown(
                     f'<div class="correct-answer-line">Correct answer: '
