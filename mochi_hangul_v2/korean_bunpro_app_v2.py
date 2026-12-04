@@ -2894,12 +2894,13 @@ def check_answer(card_id, answer_key):
                 activity_conn.commit()
             finally:
                 activity_conn.close()
-            # Give the correction a new widget key. The submitted wording is
-            # retained in near_miss_feedback and rendered beside the fresh,
-            # empty input instead of being appended to it.
-            st.session_state["review_nonce"] = int(st.session_state.get("review_nonce", 0)) + 1
+            # Keep the same widget key so the submitted wording remains in
+            # the inline blank and can be corrected in place.
             return
     st.session_state.pop("near_miss_feedback", None)
+    # Rotate the widget key after the card is graded, so a later visit to the
+    # same card cannot inherit an old answer.
+    st.session_state["review_nonce"] = int(st.session_state.get("review_nonce", 0)) + 1
     result = "correct" if flexible_match or any(entered.casefold() == value.casefold() for value in accepted_answers) else "incorrect"
     st.session_state["result_card_id"] = card_id
     st.session_state["result_user_answer"] = user_answer
@@ -3819,24 +3820,20 @@ def render_card(card):
     notice = st.session_state.get("near_miss_feedback")
     if not notice or int(notice.get("card_id", -1)) != int(card["id"]):
         notice = None
-    card_hint = card["hint"] if "hint" in card.keys() else ""
     feedback = {"sizing_answer": str(card["answer"])}
     blank_content = ""
     retry_note = ""
     if notice:
-        correct_answer = str(notice.get("correct_answer", card["answer"]))
-        typed_markup = answer_diff_markup(notice.get("user_answer", ""), correct_answer, card_hint)
-        # The previous attempt is shown above the sentence. Keep the new
-        # answer field visible and empty instead of layering a colored copy
-        # over a transparent input.
+        # Keep the submitted near-miss in this same inline input so the
+        # learner can correct it in place without losing the sentence context.
         feedback = {"sizing_answer": str(card["answer"])}
         retry_text = str(notice["text"]).replace(
             "Your answer is kept; revise the grammar and try again.",
-            "Your previous attempt is shown below; enter a corrected form.",
+            "This correction does not count as an error.",
         )
         retry_note = (
             f'<div class="review-retry-hint">{escape(retry_text)}<br>'
-            f'<b>Previous attempt:</b> {typed_markup}</div>'
+            '<b>Your answer remains in the blank; edit it there and submit again.</b></div>'
         )
     blank_em = 1.0
     blank = f'<span class="inline-answer-slot" id="{slot_id}" data-blank-em="{blank_em}" style="width:{blank_em}em;min-width:{blank_em}em">{blank_content}</span>'
@@ -4180,10 +4177,9 @@ def render_review_contents():
             correct_answer = str(st.session_state.get("result_correct_answer", result_card["answer"]))
             card_hint = result_card["hint"] if "hint" in result_card.keys() else ""
             answer_markup = answer_diff_markup(user_answer, correct_answer, card_hint)
-            answer_width = inline_blank_width_em(correct_answer)
             answered_prompt = escape(str(result_card["prompt"])).replace(
                 "___",
-                f'''<span class="answer-result-value" style="min-width:{answer_width}em">{answer_markup}</span>''',
+                f'''<span class="answer-result-value">{answer_markup}</span>''',
                 1,
             )
             explicit_highlight = str(result_card.get("english_highlight", "") or "").strip()

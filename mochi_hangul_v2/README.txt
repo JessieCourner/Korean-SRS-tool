@@ -30,5 +30,5 @@ Editor visibility
 Both editors show a prominent Apply changes button above and below their fields. After saving, the app confirms that the current card was updated.
 
 Review answer field
-The answer is entered directly in the Korean sentence. At first, the blank shows only an unframed ellipsis. As the learner types, the inline space expands to fit and reflows the rest of the sentence. The typed text remains visible.
-After a free correction retry, the next input starts empty and the previous attempt is shown separately. Empty submissions do not count as review activity.
+The answer is entered directly in the Korean sentence. At first, the blank is only wide enough for an ellipsis; it no longer reserves space for the full expected answer. As the learner types, the inline space expands to fit and reflows the rest of the sentence.
+After a free grammar-correction retry, the learner's answer stays in that same inline field and can be edited in place. Incorrect submitted answers remain inside the sentence on the result screen. Empty submissions do not count as review activity.
