@@ -2672,16 +2672,6 @@ def grammar_speech_level_note(card):
     """Return only a speech-level label, never the answer-form field itself."""
     raw = inferred_answer_form(card)
     lowered = raw.lower()
-
-    # Prefer an explicit label when present. Do not display raw answer_form:
-    # older/imported cards may store the exact answer in that column.
-    if any(term in lowered for term in ("formal polite", "formal question", "합니다체", "하십시오체", "합쇼체", "격식체")):
-        return "formal polite (하십시오체/합니다체; -습니다/-ㅂ니다)"
-    if any(term in lowered for term in ("informal polite", "polite conversational", "해요체")):
-        return "polite conversational (해요체; -아요/-어요)"
-    if any(term in lowered for term in ("plain conversational", "plain/casual", "casual", "해체", "반말")):
-        return "casual/plain (해체)"
-
     answer = str(card.get("answer") or "").strip()
     prompt = str(card.get("prompt") or "")
     full_sentence = prompt.replace("___", answer, 1) if answer else prompt
@@ -2698,10 +2688,26 @@ def grammar_speech_level_note(card):
             return "casual/plain (해체)"
         return ""
 
-    for candidate in (answer, full_sentence, raw):
+    # Derive the note from the expected answer first. The stored answer_form
+    # metadata can be stale or contradictory (for example, marked formal while
+    # the expected answer ends in -세요, which is polite conversational speech).
+    for candidate in (answer, full_sentence):
         level = classify_ending(candidate)
         if level:
             return level
+
+    # Use an explicit register label only when the expected Korean form itself
+    # does not contain a recognizable ending.
+    if any(term in lowered for term in ("formal polite", "formal question", "합니다체", "하십시오체", "합쇼체", "격식체")):
+        return "formal polite (하십시오체/합니다체; -습니다/-ㅂ니다)"
+    if any(term in lowered for term in ("informal polite", "polite conversational", "해요체")):
+        return "polite conversational (해요체; -아요/-어요)"
+    if any(term in lowered for term in ("plain conversational", "plain/casual", "casual", "해체", "반말")):
+        return "casual/plain (해체)"
+
+    level = classify_ending(raw)
+    if level:
+        return level
     if "존댓말" in raw:
         return "polite speech (존댓말); follow the level used in the sentence"
     return "follow the politeness level used in the sentence"
