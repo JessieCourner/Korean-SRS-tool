@@ -2609,12 +2609,12 @@ def highlight_explicit_english(translation, phrase):
 
 
 def card_accepted_answers(card):
-    """Return the canonical answer; flexibility is defined by marked spans."""
+    """Return the canonical answer; grammar review does not accept free spans."""
     value = card.get("answer", "") if hasattr(card, "get") else card["answer"]
     return [normalize(value)] if normalize(value) else []
 
 
-def matches_flexible_grammar_span(entered, expected, span):
+def matches_flexible_grammar_span(entered, expected, span, allow_empty=False):
     """Allow the marked answer substring to inflect while checking its context exactly.
 
     For Korean noun allomorphy, mark the noun together with its particle (e.g.
@@ -2628,7 +2628,12 @@ def matches_flexible_grammar_span(entered, expected, span):
     if start < 0 or expected.find(span, start + len(span)) >= 0:
         return False
     prefix, suffix = expected[:start], expected[start + len(span):]
-    if len(entered) <= len(prefix) + len(suffix):
+    # Retry detection may allow the learner to omit this substring. The caller
+    # still checks that the vocabulary target is present, and a retry match
+    # never marks the answer correct by itself.
+    if len(entered) < len(prefix) + len(suffix):
+        return False
+    if not allow_empty and len(entered) == len(prefix) + len(suffix):
         return False
     return entered.startswith(prefix) and entered.endswith(suffix)
 
@@ -2825,7 +2830,7 @@ def answer_is_correct(user, answer):
 
 
 def check_answer(card_id, answer_key):
-    """Grade one submitted answer exactly once and advance to the next card.
+    """Grade one submitted answer, allowing only a word-only free retry.
 
     Bunpro's review level is stored on the card, not inferred from how many
     times the learner typed into the same widget.  A correct submission moves
@@ -2861,32 +2866,24 @@ def check_answer(card_id, answer_key):
         accepted_answers.extend(noun_particle_answers(card["answer"], variants))
     expected = normalize(card["answer"])
     entered = normalize(user_answer)
-    flexible_match = matches_flexible_grammar_span(
-        entered, card["answer"], card.get("flexible_grammar_span", "")
-    ) if hasattr(card, "get") else False
-    if not flexible_match and not any(entered.casefold() == value.casefold() for value in accepted_answers):
+    accepted_match = any(entered.casefold() == value.casefold() for value in accepted_answers)
+    if not accepted_match:
         context = st.session_state.setdefault("_review_card_context", {}).get(card_id, {})
-        # Grammar cards get a free retry only for the two intentional
-        # near-miss cases: speech level or a related grammar construction.
-        # A shared lexical beginning alone is not enough to avoid an SRS error.
-        notice = (
-            detect_speech_level_nearmiss(entered, expected, context.get("answer_form", ""))
-            or detect_grammar_nearmiss(entered, expected, context.get("pattern", ""))
-            or detect_grammar_word_retry(entered, expected, context.get("hint", ""), context.get("pattern", ""))
+        # A free retry is allowed only when the grammar and every surrounding
+        # character are already correct and the learner changed one lexical
+        # word. A wrong ending, particle, speech level, or grammar construction
+        # falls through to normal incorrect grading below.
+        word_retry = detect_grammar_word_retry(
+            entered, expected, context.get("hint", ""), context.get("pattern", "")
         )
-        if not notice and card.get("related_grammar"):
-            similar = [x for x in str(card["related_grammar"]).split("\n") if x.strip()]
-            if similar:
-                notice = "Choose another grammar form for this sentence. Related lesson grammar: " + ", ".join(similar)
-        if notice:
+        if word_retry:
+            st.session_state.pop("result_feedback", None)
             st.session_state["near_miss_feedback"] = {
                 "card_id": card_id,
-                "text": notice,
+                "text": word_retry,
                 "user_answer": user_answer,
                 "correct_answer": card["answer"],
             }
-            # A grammar correction is still a real study attempt for the
-            # calendar streak, even though it does not change SRS progress.
             activity_conn = db()
             try:
                 activity_now = datetime.now(APP_TIMEZONE).isoformat(timespec="seconds")
@@ -2894,14 +2891,29 @@ def check_answer(card_id, answer_key):
                 activity_conn.commit()
             finally:
                 activity_conn.close()
-            # Keep the same widget key so the submitted wording remains in
-            # the inline blank and can be corrected in place.
             return
+
+        # These hints explain an incorrect grammar answer on the result screen;
+        # they never create a free grammar-correction attempt.
+        feedback = (
+            detect_speech_level_nearmiss(entered, expected, context.get("answer_form", ""))
+            or detect_grammar_nearmiss(entered, expected, context.get("pattern", ""))
+        )
+        if not feedback and card.get("related_grammar"):
+            similar = [x for x in str(card["related_grammar"]).split("\n") if x.strip()]
+            if similar:
+                feedback = "This answer is incorrect. Related grammar patterns for comparison: " + ", ".join(similar)
+        if feedback:
+            st.session_state["result_feedback"] = feedback
+        else:
+            st.session_state.pop("result_feedback", None)
+    else:
+        st.session_state.pop("result_feedback", None)
     st.session_state.pop("near_miss_feedback", None)
     # Rotate the widget key after the card is graded, so a later visit to the
     # same card cannot inherit an old answer.
     st.session_state["review_nonce"] = int(st.session_state.get("review_nonce", 0)) + 1
-    result = "correct" if flexible_match or any(entered.casefold() == value.casefold() for value in accepted_answers) else "incorrect"
+    result = "correct" if accepted_match else "incorrect"
     st.session_state["result_card_id"] = card_id
     st.session_state["result_user_answer"] = user_answer
     st.session_state["result_correct_answer"] = card["answer"]
@@ -2972,7 +2984,7 @@ def detect_speech_level_nearmiss(entered, expected, required):
         if not submitted_level and submitted_stem == entered:
             submitted_level = "plain/casual"
         if submitted_level and submitted_level != expected_level:
-            return f"The meaning is right, but your answer uses the {submitted_level} ending. This card requires {required or expected_level}. Please enter it again in that speech level."
+                return f"This answer uses the {submitted_level} ending. The correct answer requires {required or expected_level}."
     return ""
 
 
@@ -3001,31 +3013,42 @@ def detect_grammar_nearmiss(entered, expected, pattern):
             continue
         for alternative, regex in alternatives:
             if re.search(regex, entered) and not re.search(regex, expected):
-                return f"This is a related grammar form ({alternative}) with a similar meaning, but this card asks for {required}. Please enter the requested form again."
+                return f"This is a related grammar form ({alternative}), but this card requires {required}. The submitted grammar is incorrect."
     return ""
 
 
-def detect_grammar_word_retry(entered, expected, hint, pattern):
-    """Allow a no-penalty grammar correction when the target word is right."""
+def detect_grammar_word_retry(entered, expected, hint, pattern=""):
+    """Allow a free retry only when one target word changed and grammar did not.
+
+    The base-form hint locates the lexical item in the expected answer. The
+    learner's text must match the exact prefix and suffix around that item, so
+    changes to particles, endings, speech level, or the target construction
+    cannot be mistaken for a word-only error.
+    """
     features = globals().get("_v2_features")
-    if not features or not entered or not expected:
+    matcher = getattr(features, "vocab_lexical_match_info", None) if features else None
+    if not callable(matcher) or not entered or not expected or not hint:
         return ""
-    matched = False
-    lexical_matcher = getattr(features, "vocab_lexical_word_matches", None)
-    if hint and callable(lexical_matcher):
-        try:
-            matched = lexical_matcher(entered, hint, hint, expected, "")
-        except (TypeError, ValueError, re.error):
-            matched = False
-    # Some grammar answers encode the target as the first Korean eojeol
-    # (e.g. 올 in 올 줄 알았는데), while the pattern itself is stored as hint.
-    if not matched:
-        target_matcher = getattr(features, "grammar_target_word_matches", None)
-        if callable(target_matcher):
-            matched = target_matcher(entered, expected)
-    if matched:
-        return "The target word is correct, but the grammar needs correction. Your answer is kept; revise the grammar and try again. This attempt will not count as incorrect."
-    return ""
+    try:
+        info = matcher(expected, hint, hint, expected, "")
+    except (TypeError, ValueError, re.error):
+        return ""
+    if not info:
+        return ""
+    start = int(info.get("expected_start", -1))
+    end = int(info.get("expected_lexical_end", -1))
+    if start < 0 or end <= start or end > len(expected):
+        return ""
+    prefix, expected_word, suffix = expected[:start], expected[start:end], expected[end:]
+    if not entered.startswith(prefix) or (suffix and not entered.endswith(suffix)):
+        return ""
+    replacement_end = len(entered) - len(suffix) if suffix else len(entered)
+    replacement = entered[len(prefix):replacement_end]
+    if not replacement or normalize(replacement).casefold() == normalize(expected_word).casefold():
+        return ""
+    if not re.fullmatch(r"[가-힣]+", replacement):
+        return ""
+    return "The grammar is correct, but the word is different. Correct the word in the blank and submit again; this attempt does not count as an error."
 
 
 def focus_answer_field():
@@ -3663,7 +3686,7 @@ def open_review():
     for key in (
         "review_total", "review_completed", "review_queue_ids",
         "review_graded_ids", "checked", "result_card_id",
-        "result_user_answer", "result_correct_answer", "result_grade",
+        "result_user_answer", "result_correct_answer", "result_grade", "result_feedback",
     ):
         st.session_state.pop(key, None)
     st.session_state["_review_page_active"] = False
@@ -3707,7 +3730,7 @@ def start_review_session():
     for key in (
         "result_card_id", "result_user_answer", "result_correct_answer",
         "result_grade", "checked", "retry_card_id", "wrong_feedback",
-        "near_miss_feedback", "grammar_retry_used",
+        "near_miss_feedback", "result_feedback", "grammar_retry_used",
     ):
         st.session_state.pop(key, None)
 
@@ -3758,37 +3781,37 @@ def render_card_editor(card, explicit_highlight=""):
             edit_translation = st.text_area("English sentence / translation", value=str(card["translation"]), key=f"edit_translation_{card_id}")
             edit_answer = st.text_input("Expected answer", value=str(card["answer"]), key=f"edit_answer_{card_id}")
             edit_highlight = st.text_input("English word(s) to highlight", value=str(explicit_highlight or ""), key=f"edit_highlight_{card_id}", help="Enter one or more English words. Each word will be highlighted wherever it appears, even when the words are not next to each other.")
-            flexible_span = st.text_input("Mark the answer part that is grammar and should not be checked strictly", value=str(card_get("flexible_grammar_span", "") or ""), key=f"edit_flexible_span_{card_id}", help="Select/copy the exact grammar substring from Expected answer (for example, a conjugated ending). If the word and the rest of the answer are right but this part is wrong, you can retry it without lowering SRS progress or the streak. If a noun and its particle change together, include both here or configure the particle family below.")
-            noun_rule = st.text_input("Noun particle pair (optional)", value=str(card_get("noun_ending_rule", "") or ""), key=f"edit_noun_rule_{card_id}", help="Use a pair such as 이, 가; 은, 는; 을, 를; 과, 와; 아, 야. The app checks the noun stem and accepts only the particle that matches 받침.")
             edit_hint = st.text_input("Base-form hint", value=str(card_get("hint", "") or ""), key=f"edit_hint_{card_id}")
             lesson_rows = rows("SELECT lesson_number, pattern FROM lessons WHERE pattern IS NOT NULL AND pattern<>'' ORDER BY lesson_number")
             grammar_options = {f"Lesson {int(r['lesson_number'])}: {str(r['pattern']).strip()}": str(r['pattern']).strip() for r in lesson_rows}
             saved_patterns = set(x for x in str(card_get("related_grammar", "") or "").split("\n") if x)
             saved_related = [label for label, pattern in grammar_options.items() if pattern in saved_patterns]
-            similar_grammar = st.multiselect("Similar grammar for a correction hint", list(grammar_options), default=saved_related, key=f"edit_related_grammar_{card_id}", help="Choose related lesson patterns. If an answer uses one of these forms, the app will ask you to choose a different grammar form.")
+            similar_grammar = st.multiselect("Similar grammar for an incorrect-answer hint", list(grammar_options), default=saved_related, key=f"edit_related_grammar_{card_id}", help="Choose related lesson patterns. If an answer uses one of these forms, the result will explain that this card requires a different grammar form.")
             show_base = st.checkbox("Show the word in its base form", value=bool(card_get("show_base_form", 1)), key=f"edit_show_base_{card_id}")
             apply_bottom = st.form_submit_button("✅ Применить изменения / Apply changes", key=f"save_card_edit_bottom_{card_id}", type="primary", use_container_width=True)
 
     if apply_top or apply_bottom:
         if edit_prompt.count("___") != 1 or not edit_answer.strip():
             st.error("The Korean prompt must contain exactly one ___ and the answer cannot be empty.")
-        elif flexible_span.strip() and edit_answer.count(flexible_span.strip()) != 1:
-            st.error("The marked grammar part must appear exactly once in the expected answer.")
         else:
             related_patterns = [grammar_options[label] for label in similar_grammar]
             c = db()
-            c.execute("UPDATE cards SET prompt=?, translation=?, answer=?, english_highlight=?, flexible_grammar_span=?, noun_ending_rule=?, hint=?, related_grammar=?, show_base_form=? WHERE id=?", (edit_prompt.strip(), edit_translation.strip(), edit_answer.strip(), edit_highlight.strip(), flexible_span.strip(), noun_rule.strip(), edit_hint.strip(), "\n".join(related_patterns), int(show_base), card_id))
+            c.execute("UPDATE cards SET prompt=?, translation=?, answer=?, english_highlight=?, hint=?, related_grammar=?, show_base_form=? WHERE id=?", (edit_prompt.strip(), edit_translation.strip(), edit_answer.strip(), edit_highlight.strip(), edit_hint.strip(), "\n".join(related_patterns), int(show_base), card_id))
             c.commit()
             c.close()
             for field, value in (("prompt", edit_prompt.strip()), ("translation", edit_translation.strip()),
                                  ("answer", edit_answer.strip()), ("english_highlight", edit_highlight.strip()),
-                                 ("flexible_grammar_span", flexible_span.strip()), ("noun_ending_rule", noun_rule.strip()),
                                  ("hint", edit_hint.strip()), ("related_grammar", "\n".join(related_patterns)),
                                  ("show_base_form", int(show_base))):
                 try:
                     card[field] = value
                 except Exception:
                     pass
+            current_context = st.session_state.setdefault("_review_card_context", {}).get(card_id)
+            if current_context is not None:
+                current_context["hint"] = edit_hint.strip()
+                current_context["pattern"] = card_get("pattern", current_context.get("pattern", ""))
+                current_context["answer_form"] = inferred_answer_form(card) or ""
             if st.session_state.get("result_card_id") == card_id:
                 st.session_state["result_correct_answer"] = edit_answer.strip()
             st.session_state.pop("_review_answer_cache", None)
@@ -3980,7 +4003,7 @@ def return_to_dashboard_after_review():
     for key in (
         "review_total", "review_completed", "review_queue_ids",
         "review_graded_ids", "checked", "result_card_id",
-        "result_user_answer", "result_correct_answer", "result_grade",
+        "result_user_answer", "result_correct_answer", "result_grade", "result_feedback",
         "retry_card_id", "wrong_feedback",
     ):
         st.session_state.pop(key, None)
@@ -4190,6 +4213,9 @@ def render_review_contents():
                 unsafe_allow_html=True,
             )
             result_grade = st.session_state.get("result_grade")
+            result_feedback = st.session_state.get("result_feedback")
+            if result_grade != "correct" and result_feedback:
+                st.info(result_feedback)
             if result_grade != "correct":
                 st.markdown(
                     f'<div class="correct-answer-line">Correct answer: '
@@ -4197,7 +4223,7 @@ def render_review_contents():
                     unsafe_allow_html=True,
                 )
             if st.button("Continue →", key="continue_after_grade", type="primary", use_container_width=True):
-                for key in ("result_card_id", "result_user_answer", "result_correct_answer", "result_grade"):
+                for key in ("result_card_id", "result_user_answer", "result_correct_answer", "result_grade", "result_feedback"):
                     st.session_state.pop(key, None)
                 # Do not render the old result and the next card in one
                 # Streamlit run. A fragment rerun refreshes the dialog in

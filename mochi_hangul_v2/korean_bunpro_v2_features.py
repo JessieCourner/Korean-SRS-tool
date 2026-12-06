@@ -1588,7 +1588,7 @@ def install_v2(namespace):
                 # not an automatic correct answer. This lets the learner fix
                 # that form before the card is graded.
                 flexible_retry = namespace["matches_flexible_grammar_span"](
-                    user_answer, card["answer"], card.get("flexible_grammar_span", "")
+                    user_answer, card["answer"], card.get("flexible_grammar_span", ""), allow_empty=True
                 )
                 flexible_span = str(card.get("flexible_grammar_span", "") or "").strip()
                 lexical_retry = vocab_lexical_input_word_matches(
