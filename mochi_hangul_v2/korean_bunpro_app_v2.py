@@ -2668,6 +2668,45 @@ def inferred_answer_form(card):
     return normalize(card["answer_form"] if "answer_form" in card.keys() else "")
 
 
+def grammar_speech_level_note(card):
+    """Return only a speech-level label, never the answer-form field itself."""
+    raw = inferred_answer_form(card)
+    lowered = raw.lower()
+
+    # Prefer an explicit label when present. Do not display raw answer_form:
+    # older/imported cards may store the exact answer in that column.
+    if any(term in lowered for term in ("formal polite", "formal question", "합니다체", "하십시오체", "합쇼체", "격식체")):
+        return "formal polite (하십시오체/합니다체; -습니다/-ㅂ니다)"
+    if any(term in lowered for term in ("informal polite", "polite conversational", "해요체")):
+        return "polite conversational (해요체; -아요/-어요)"
+    if any(term in lowered for term in ("plain conversational", "plain/casual", "casual", "해체", "반말")):
+        return "casual/plain (해체)"
+
+    answer = str(card.get("answer") or "").strip()
+    prompt = str(card.get("prompt") or "")
+    full_sentence = prompt.replace("___", answer, 1) if answer else prompt
+
+    def classify_ending(value):
+        value = re.sub(r"[\s.!?。？！~…]+$", "", normalize(value))
+        if not value:
+            return ""
+        if re.search(r"(?:ㅂ니다|습니다|읍니다|ㅂ니까|습니까|으십시오|십시오)$", value):
+            return "formal polite (하십시오체/합니다체; -습니다/-ㅂ니다)"
+        if re.search(r"(?:아요|어요|여요|예요|이에요|세요|셔요|네요|군요|죠|래요|까요|나요|거예요|거에요|요)$", value):
+            return "polite conversational (해요체; -아요/-어요)"
+        if re.search(r"(?:는다|ㄴ다|다|자|어|아|여|냐|니|라)$", value):
+            return "casual/plain (해체)"
+        return ""
+
+    for candidate in (answer, full_sentence, raw):
+        level = classify_ending(candidate)
+        if level:
+            return level
+    if "존댓말" in raw:
+        return "polite speech (존댓말); follow the level used in the sentence"
+    return "follow the politeness level used in the sentence"
+
+
 def explain_required_answer_form(card):
     """Turn seed register labels into a direct instruction to the learner."""
     raw = inferred_answer_form(card)
@@ -3873,9 +3912,13 @@ def render_card(card):
     flexible_value = card["flexible_grammar_span"] if "flexible_grammar_span" in card_keys else ""
     noun_rule_value = card["noun_ending_rule"] if "noun_ending_rule" in card_keys else ""
     translation_html = (highlight_explicit_english(card["translation"], explicit_highlight) if explicit_highlight else highlight_grammar_translation(card["translation"], card["pattern"])).replace("\n", "<br>")
+    speech_level_note = (
+        f"<div class='answer-form-note'><b>Speech level:</b> "
+        f"{escape(grammar_speech_level_note(card))}</div>"
+    )
     render_card_editor(card, explicit_highlight)
     st.markdown(
-        f'''{retry_note}<div class="review-question-paper"><div class="review-prompt">{prompt_html}</div><div class="review-translation">{translation_html}</div></div>''',
+        f'''{retry_note}<div class="review-question-paper"><div class="review-prompt">{prompt_html}</div><div class="review-translation">{translation_html}</div>{speech_level_note}</div>''',
         unsafe_allow_html=True,
     )
     if notice:
@@ -4210,8 +4253,12 @@ def render_review_contents():
             explicit_highlight = str(result_card.get("english_highlight", "") or "").strip()
             result_translation = (highlight_explicit_english(result_card["translation"], explicit_highlight)
                                   if explicit_highlight else highlight_grammar_translation(result_card["translation"], result_card["pattern"]))
+            speech_level_note = (
+                f"<div class='answer-form-note'><b>Speech level:</b> "
+                f"{escape(grammar_speech_level_note(result_card))}</div>"
+            )
             st.markdown(
-                f'''<div class="review-question-paper"><div class="review-prompt">{answered_prompt.replace(chr(10), "<br>")}</div><div class="review-translation">{result_translation.replace(chr(10), "<br>")}</div></div>''',
+                f'''<div class="review-question-paper"><div class="review-prompt">{answered_prompt.replace(chr(10), "<br>")}</div><div class="review-translation">{result_translation.replace(chr(10), "<br>")}</div>{speech_level_note}</div>''',
                 unsafe_allow_html=True,
             )
             result_grade = st.session_state.get("result_grade")

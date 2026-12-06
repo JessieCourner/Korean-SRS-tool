@@ -26,6 +26,8 @@ Click Edit on a card, including on the answer-result screen, to adjust its Korea
 
 Grammar Review grading is strict: a wrong grammar form, ending, or speech level is graded incorrect immediately and changes SRS progress. Similar-grammar and speech-level messages may explain the result, but never offer a free grammar retry. A free retry is offered only when the base-form hint identifies a target word and the answer differs only in that word; the surrounding text, including the grammar form and endings, must match exactly. The word answer remains in the inline blank for editing. Keep the card's base-form hint accurate so the app can identify the word.
 
+Each Grammar Review card now shows a short speech-level note (formal polite, polite conversational, or casual/plain) when it can be identified from the card. The note gives only the register and does not reveal the expected answer.
+
 Existing cards default to showing the base-form hint. The app adds the show_base_form column during its normal schema migration and retains existing card and review data.
 
 Editor visibility
