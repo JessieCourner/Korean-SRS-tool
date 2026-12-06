@@ -3815,7 +3815,9 @@ def render_card_editor(card, explicit_highlight=""):
             if st.session_state.get("result_card_id") == card_id:
                 st.session_state["result_correct_answer"] = edit_answer.strip()
             st.session_state.pop("_review_answer_cache", None)
-            st.session_state[state_key] = False
+            # Applying edits should refresh the result screen without closing
+            # the editor. Learners may need several passes after grading.
+            st.session_state[state_key] = True
             st.session_state[f"card_edit_saved_{card_id}"] = True
             # The editor lives inside the review dialog (a Streamlit
             # fragment). An app-wide rerun can dismiss that dialog while the
