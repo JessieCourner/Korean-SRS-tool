@@ -13,8 +13,8 @@
           "translation": "I think it will all be over",
           "answer": "끝나리라고",
           "hint": "Base form: 끝나다",
-          "explanation": "Use the formal/literary prediction pattern; the ending agrees with the verb or adjective stem.",
-          "answer_form": "No speech-level ending required — enter the target word or grammar form",
+          "explanation": "~(으)리라고 marks a formal/literary prediction inside a quoted or reported thought. Here it is followed by 생각하다; the main-clause ending, not this embedded form, determines sentence politeness.",
+          "answer_form": "Formal/literary embedded prediction; the following main clause determines the sentence-final speech level.",
           "source_sentence": "다 끝나리라고 생각해요",
           "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/lesson-201/"
         },
@@ -23,8 +23,8 @@
           "translation": "I think he will come",
           "answer": "오리라고",
           "hint": "Base form: 오다",
-          "explanation": "Use the formal/literary prediction pattern; the ending agrees with the verb or adjective stem.",
-          "answer_form": "No speech-level ending required — enter the target word or grammar form",
+          "explanation": "~(으)리라고 marks a formal/literary prediction inside a quoted or reported thought. Here it is followed by 생각하다; the main-clause ending, not this embedded form, determines sentence politeness.",
+          "answer_form": "Formal/literary embedded prediction; the following main clause determines the sentence-final speech level.",
           "source_sentence": "그가 오리라고 생각해요",
           "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/lesson-201/"
         },
@@ -33,8 +33,8 @@
           "translation": "I think that person will understand",
           "answer": "이해하리라고",
           "hint": "Base form: 이해하다",
-          "explanation": "Use the formal/literary prediction pattern; the ending agrees with the verb or adjective stem.",
-          "answer_form": "No speech-level ending required — enter the target word or grammar form",
+          "explanation": "~(으)리라고 marks a formal/literary prediction inside a quoted or reported thought. Here it is followed by 생각하다; the main-clause ending, not this embedded form, determines sentence politeness.",
+          "answer_form": "Formal/literary embedded prediction; the following main clause determines the sentence-final speech level.",
           "source_sentence": "그 사람이 이해하리라고 생각해요",
           "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/lesson-201/"
         },
@@ -43,8 +43,8 @@
           "translation": "I think this movie will be fun",
           "answer": "재미있으리라고",
           "hint": "Base form: 재미있다",
-          "explanation": "Use the formal/literary prediction pattern; the ending agrees with the verb or adjective stem.",
-          "answer_form": "No speech-level ending required — enter the target word or grammar form",
+          "explanation": "~(으)리라고 marks a formal/literary prediction inside a quoted or reported thought. Here it is followed by 생각하다; the main-clause ending, not this embedded form, determines sentence politeness.",
+          "answer_form": "Formal/literary embedded prediction; the following main clause determines the sentence-final speech level.",
           "source_sentence": "이 영화가 재미있으리라고 생각해요",
           "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/lesson-201/"
         },
@@ -53,8 +53,8 @@
           "translation": "I thought that athlete would win",
           "answer": "이기리라고",
           "hint": "Base form: 이기다",
-          "explanation": "Use the formal/literary prediction pattern; the ending agrees with the verb or adjective stem.",
-          "answer_form": "No speech-level ending required — enter the target word or grammar form",
+          "explanation": "~(으)리라고 marks a formal/literary prediction inside a quoted or reported thought. Here it is followed by 생각하다; the main-clause ending, not this embedded form, determines sentence politeness.",
+          "answer_form": "Formal/literary embedded prediction; the following main clause determines the sentence-final speech level.",
           "source_sentence": "그 선수가 이기리라고 생각했어요",
           "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/lesson-201/"
         }
@@ -62,9 +62,9 @@
       "source_status": "published",
       "source_title": "~(으)리라고: Formal Prediction",
       "source_pattern": "~(으)리라고",
-      "meaning": "~(으)리, commonly in ~(으)리라고, expresses a formal or literary prediction, intention or belief about what will happen.",
-      "when_to_use": "Use it in formal writing, speeches and reported expectations, especially with 생각하다 or 믿다.",
-      "how_to_build": "Attach ~리 after a vowel or ㄹ stem and ~으리 after another consonant; combine it with 라고 in the quoted prediction form.",
+      "meaning": "~(으)리라고 is a formal or literary quoted prediction/belief, commonly followed by 생각하다 or another reporting expression. It is not a general-purpose replacement for the everyday prediction ~ㄹ/을 것 같다.",
+      "when_to_use": "Recognize or use it in formal, written, literary, or elevated statements of prediction and belief. The following main clause supplies the sentence-final speech level.",
+      "how_to_build": "Attach ~리라고 after a vowel-final stem or ㄹ stem (with ㄹ deletion where required); attach ~으리라고 after other consonant-final stems. In this lesson the quoted clause is followed by 생각하다, so do not label the embedded form itself as 해요체 or 해라체.",
       "examples": [
         [
           "마을 어르신들은 올해도 기원제가 열리리라고 생각하시겠지요",
@@ -86,7 +86,7 @@
       "examples_source": "HTSK Lesson 201 page",
       "source_note": "The guide is a concise paraphrase of the official HTSK lesson; the examples are separate sentences taken from that lesson page, not from the SRS cards.",
       "level": "HTSK Unit 9",
-      "topic": "~(으)리라고: Formal Prediction"
+      "topic": "Formal/literary prediction with ~(으)리라고"
     },
     {
       "unit": 9,
@@ -101,8 +101,8 @@
           "translation": "I waited, figuring they would hand it out",
           "answer": "주려니",
           "hint": "Base form: 주다",
-          "explanation": "~(으)려니 expresses an assumption or expectation that the speaker accepts, often with a resigned or matter-of-fact tone.\n\nUse it when assuming a situation will be a certain way, sometimes as a basis for waiting or accepting what follows.\n\nAttach ~려니 after a vowel or ㄹ stem and ~으려니 after another consonant, then use 생각하다 or the surrounding construction shown by HTSK.",
-          "answer_form": "Informal/plain conversational form (해체/한다체)",
+          "explanation": "~(으)려니 marks an accepted assumption (“figuring that…”). Read it together with the following frame (하고, 해서, 싶다, 생각하다, etc.); the ending of the full sentence determines speech level.",
+          "answer_form": "Embedded assumption; the following clause determines the sentence-final speech level.",
           "source_sentence": "나눠 주려니 해서 기다렸어요",
           "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/lesson-202/"
         },
@@ -111,8 +111,8 @@
           "translation": "I figured there probably wouldn’t be many people, so I took the ferry, but when I arrived, there were a lot of people",
           "answer": "없으려니",
           "hint": "Base form: 없다",
-          "explanation": "~(으)려니 expresses an assumption or expectation that the speaker accepts, often with a resigned or matter-of-fact tone.\n\nUse it when assuming a situation will be a certain way, sometimes as a basis for waiting or accepting what follows.\n\nAttach ~려니 after a vowel or ㄹ stem and ~으려니 after another consonant, then use 생각하다 or the surrounding construction shown by HTSK.",
-          "answer_form": "Informal/plain conversational form (해체/한다체)",
+          "explanation": "~(으)려니 marks an accepted assumption (“figuring that…”). Read it together with the following frame (하고, 해서, 싶다, 생각하다, etc.); the ending of the full sentence determines speech level.",
+          "answer_form": "Embedded assumption; the following clause determines the sentence-final speech level.",
           "source_sentence": "사람도 별로 없으려니 하고 나룻배를 탔는데 도착해 보니 사람이 많았어요",
           "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/lesson-202/"
         },
@@ -121,8 +121,8 @@
           "translation": "We abandoned the base, assuming the enemy had already retreated",
           "answer": "물러났으려니",
           "hint": "Base form: 물러나다",
-          "explanation": "~(으)려니 expresses an assumption or expectation that the speaker accepts, often with a resigned or matter-of-fact tone.\n\nUse it when assuming a situation will be a certain way, sometimes as a basis for waiting or accepting what follows.\n\nAttach ~려니 after a vowel or ㄹ stem and ~으려니 after another consonant, then use 생각하다 or the surrounding construction shown by HTSK.",
-          "answer_form": "Informal/plain conversational form (해체/한다체)",
+          "explanation": "~(으)려니 marks an accepted assumption (“figuring that…”). Read it together with the following frame (하고, 해서, 싶다, 생각하다, etc.); the ending of the full sentence determines speech level.",
+          "answer_form": "Embedded assumption; the following clause determines the sentence-final speech level.",
           "source_sentence": "적이 이미 물러났으려니 하고 기지를 비웠어요",
           "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/lesson-202/"
         },
@@ -131,8 +131,8 @@
           "translation": "Since the argument wasn’t persuasive, I figured people would respond coldly",
           "answer": "냉담해지려니",
           "hint": "Base form: 냉담해지다",
-          "explanation": "~(으)려니 expresses an assumption or expectation that the speaker accepts, often with a resigned or matter-of-fact tone.\n\nUse it when assuming a situation will be a certain way, sometimes as a basis for waiting or accepting what follows.\n\nAttach ~려니 after a vowel or ㄹ stem and ~으려니 after another consonant, then use 생각하다 or the surrounding construction shown by HTSK.",
-          "answer_form": "Informal/plain conversational form (해체/한다체)",
+          "explanation": "~(으)려니 marks an accepted assumption (“figuring that…”). Read it together with the following frame (하고, 해서, 싶다, 생각하다, etc.); the ending of the full sentence determines speech level.",
+          "answer_form": "Embedded assumption; the following clause determines the sentence-final speech level.",
           "source_sentence": "설득력이 부족하니 반응이 냉담해지려니 싶었어요",
           "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/lesson-202/"
         },
@@ -141,8 +141,8 @@
           "translation": "Since it was wartime, I assumed there would be a lot of military activity",
           "answer": "많으려니",
           "hint": "Base form: 많다",
-          "explanation": "~(으)려니 expresses an assumption or expectation that the speaker accepts, often with a resigned or matter-of-fact tone.\n\nUse it when assuming a situation will be a certain way, sometimes as a basis for waiting or accepting what follows.\n\nAttach ~려니 after a vowel or ㄹ stem and ~으려니 after another consonant, then use 생각하다 or the surrounding construction shown by HTSK.",
-          "answer_form": "Informal/plain conversational form (해체/한다체)",
+          "explanation": "~(으)려니 marks an accepted assumption (“figuring that…”). Read it together with the following frame (하고, 해서, 싶다, 생각하다, etc.); the ending of the full sentence determines speech level.",
+          "answer_form": "Embedded assumption; the following clause determines the sentence-final speech level.",
           "source_sentence": "전시 상황이라서 군사 활동이 많으려니 생각했어요",
           "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/lesson-202/"
         }
@@ -150,9 +150,9 @@
       "source_status": "published",
       "source_title": "~(으)려니: Settled Assumption",
       "source_pattern": "~(으)려니",
-      "meaning": "~(으)려니 expresses an assumption or expectation that the speaker accepts, often with a resigned or matter-of-fact tone.",
-      "when_to_use": "Use it when assuming a situation will be a certain way, sometimes as a basis for waiting or accepting what follows.",
-      "how_to_build": "Attach ~려니 after a vowel or ㄹ stem and ~으려니 after another consonant, then use 생각하다 or the surrounding construction shown by HTSK.",
+      "meaning": "~(으)려니 presents an assumption or expectation the speaker accepts, often as a premise for what they did or thought next. It is commonly followed by 하다, 생각하다, or another clause; its interpretation depends on this discourse frame.",
+      "when_to_use": "Use it when the speaker proceeds on an accepted assumption (“figuring that…”), sometimes with a matter-of-fact or resigned tone. Contrast it with a straightforward prediction using ~ㄹ/을 것 같다.",
+      "how_to_build": "Attach ~려니 after a vowel-final stem or ㄹ stem; attach ~으려니 after other consonant-final stems. In examples followed by 하고/해서/생각하다, this is an embedded assumption, not the sentence-final speech level.",
       "examples": [
         [
           "이 유물이 진품이려니 하고 한동안 전시했는데 나중에 가짜라는 사실이 밝혀졌어요",
@@ -174,7 +174,7 @@
       "examples_source": "HTSK Lesson 202 page",
       "source_note": "The guide is a concise paraphrase of the official HTSK lesson; the examples are separate sentences taken from that lesson page, not from the SRS cards.",
       "level": "HTSK Unit 9",
-      "topic": "~(으)려니: Settled Assumption"
+      "topic": "Accepted assumptions with ~(으)려니"
     },
     {
       "unit": 9,
