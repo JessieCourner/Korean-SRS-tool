@@ -1128,6 +1128,7 @@ def init_db():
         free_grammar_variants TEXT DEFAULT '[]',
         noun_ending_rule TEXT DEFAULT '',
         flexible_grammar_span TEXT DEFAULT '',
+        free_word_span TEXT DEFAULT '',
         related_grammar TEXT DEFAULT '',
         show_base_form INTEGER NOT NULL DEFAULT 1
     );
@@ -1198,7 +1199,7 @@ def init_db():
             c.execute("ALTER TABLE cards ADD COLUMN answer_form TEXT DEFAULT ''")
         if "seed_index" not in card_columns:
             c.execute("ALTER TABLE cards ADD COLUMN seed_index INTEGER")
-        for column, definition in {"blank_text":"TEXT DEFAULT ''", "english_highlight":"TEXT DEFAULT ''", "free_grammar_variants":"TEXT DEFAULT '[]'", "noun_ending_rule":"TEXT DEFAULT ''", "flexible_grammar_span":"TEXT DEFAULT ''", "related_grammar":"TEXT DEFAULT ''", "show_base_form":"INTEGER NOT NULL DEFAULT 1"}.items():
+        for column, definition in {"blank_text":"TEXT DEFAULT ''", "english_highlight":"TEXT DEFAULT ''", "free_grammar_variants":"TEXT DEFAULT '[]'", "noun_ending_rule":"TEXT DEFAULT ''", "flexible_grammar_span":"TEXT DEFAULT ''", "free_word_span":"TEXT DEFAULT ''", "related_grammar":"TEXT DEFAULT ''", "show_base_form":"INTEGER NOT NULL DEFAULT 1"}.items():
             if column not in card_columns:
                 c.execute(f"ALTER TABLE cards ADD COLUMN {column} {definition}")
         review_columns = postgres_columns("reviews")
@@ -1212,7 +1213,7 @@ def init_db():
             c.execute("ALTER TABLE cards ADD COLUMN answer_form TEXT DEFAULT ''")
         if "seed_index" not in card_columns:
             c.execute("ALTER TABLE cards ADD COLUMN seed_index INTEGER")
-        for column, definition in {"blank_text":"TEXT DEFAULT ''", "english_highlight":"TEXT DEFAULT ''", "free_grammar_variants":"TEXT DEFAULT '[]'", "noun_ending_rule":"TEXT DEFAULT ''", "flexible_grammar_span":"TEXT DEFAULT ''", "related_grammar":"TEXT DEFAULT ''", "show_base_form":"INTEGER NOT NULL DEFAULT 1"}.items():
+        for column, definition in {"blank_text":"TEXT DEFAULT ''", "english_highlight":"TEXT DEFAULT ''", "free_grammar_variants":"TEXT DEFAULT '[]'", "noun_ending_rule":"TEXT DEFAULT ''", "flexible_grammar_span":"TEXT DEFAULT ''", "free_word_span":"TEXT DEFAULT ''", "related_grammar":"TEXT DEFAULT ''", "show_base_form":"INTEGER NOT NULL DEFAULT 1"}.items():
             if column not in card_columns:
                 c.execute(f"ALTER TABLE cards ADD COLUMN {column} {definition}")
         for column, definition in review_migrations.items():
@@ -2668,51 +2669,6 @@ def inferred_answer_form(card):
     return normalize(card["answer_form"] if "answer_form" in card.keys() else "")
 
 
-def grammar_speech_level_note(card):
-    """Return only a speech-level label, never the answer-form field itself."""
-    raw = inferred_answer_form(card)
-    lowered = raw.lower()
-    answer = str(card.get("answer") or "").strip()
-    prompt = str(card.get("prompt") or "")
-    full_sentence = prompt.replace("___", answer, 1) if answer else prompt
-
-    def classify_ending(value):
-        value = re.sub(r"[\s.!?。？！~…]+$", "", normalize(value))
-        if not value:
-            return ""
-        if re.search(r"(?:ㅂ니다|습니다|읍니다|ㅂ니까|습니까|으십시오|십시오)$", value):
-            return "formal polite (하십시오체/합니다체; -습니다/-ㅂ니다)"
-        if re.search(r"(?:아요|어요|여요|예요|이에요|세요|셔요|네요|군요|죠|래요|까요|나요|거예요|거에요|요)$", value):
-            return "polite conversational (해요체; -아요/-어요)"
-        if re.search(r"(?:는다|ㄴ다|다|자|어|아|여|냐|니|라)$", value):
-            return "casual/plain (해체)"
-        return ""
-
-    # Derive the note from the expected answer first. The stored answer_form
-    # metadata can be stale or contradictory (for example, marked formal while
-    # the expected answer ends in -세요, which is polite conversational speech).
-    for candidate in (answer, full_sentence):
-        level = classify_ending(candidate)
-        if level:
-            return level
-
-    # Use an explicit register label only when the expected Korean form itself
-    # does not contain a recognizable ending.
-    if any(term in lowered for term in ("formal polite", "formal question", "합니다체", "하십시오체", "합쇼체", "격식체")):
-        return "formal polite (하십시오체/합니다체; -습니다/-ㅂ니다)"
-    if any(term in lowered for term in ("informal polite", "polite conversational", "해요체")):
-        return "polite conversational (해요체; -아요/-어요)"
-    if any(term in lowered for term in ("plain conversational", "plain/casual", "casual", "해체", "반말")):
-        return "casual/plain (해체)"
-
-    level = classify_ending(raw)
-    if level:
-        return level
-    if "존댓말" in raw:
-        return "polite speech (존댓말); follow the level used in the sentence"
-    return "follow the politeness level used in the sentence"
-
-
 def explain_required_answer_form(card):
     """Turn seed register labels into a direct instruction to the learner."""
     raw = inferred_answer_form(card)
@@ -2874,6 +2830,29 @@ def answer_is_correct(user, answer):
     return normalize(user) == normalize(answer)
 
 
+def infer_free_word_span(answer, hint="", configured=""):
+    """Return a conservative, exact word span for grammar-review retries.
+
+    A grammar form can be attached directly to a Korean stem, so a fuzzy
+    morphology matcher cannot safely decide which syllables are the word and
+    which are grammar. Use a saved span when it still occurs exactly once;
+    otherwise prefill only a literal single-word base-form hint. If neither is
+    unambiguous, leave the span empty and grade the answer strictly.
+    """
+    answer = normalize(answer)
+    configured = normalize(configured)
+    if configured and re.fullmatch(r"[가-힣]+", configured) and answer.count(configured) == 1:
+        return configured
+    hint = normalize(hint)
+    # Do not silently make an entire one-word answer editable: Korean endings
+    # may be attached to that word, so the app could not prove the grammar was
+    # unchanged. A whole-answer span is allowed only after the learner marks it
+    # explicitly in the editor above.
+    if hint and hint != answer and re.fullmatch(r"[가-힣]+", hint) and answer.count(hint) == 1:
+        return hint
+    return ""
+
+
 def check_answer(card_id, answer_key):
     """Grade one submitted answer, allowing only a word-only free retry.
 
@@ -2896,7 +2875,7 @@ def check_answer(card_id, answer_key):
     answer_cache = st.session_state.setdefault("_review_answer_cache", {})
     cached = answer_cache.get(card_id)
     card = cached if isinstance(cached, dict) else one(
-        "SELECT answer, free_grammar_variants, noun_ending_rule, flexible_grammar_span FROM cards WHERE id=?", (card_id,)
+        "SELECT answer, free_grammar_variants, noun_ending_rule, flexible_grammar_span, free_word_span FROM cards WHERE id=?", (card_id,)
     )
     user_answer = st.session_state.get(answer_key, "")
     if not card or not normalize(user_answer):
@@ -2918,9 +2897,10 @@ def check_answer(card_id, answer_key):
         # character are already correct and the learner changed one lexical
         # word. A wrong ending, particle, speech level, or grammar construction
         # falls through to normal incorrect grading below.
-        word_retry = detect_grammar_word_retry(
-            entered, expected, context.get("hint", ""), context.get("pattern", "")
+        word_span = context.get("free_word_span") or infer_free_word_span(
+            expected, context.get("hint", ""), card.get("free_word_span", "")
         )
+        word_retry = detect_grammar_word_retry(entered, expected, word_span)
         if word_retry:
             st.session_state.pop("result_feedback", None)
             st.session_state["near_miss_feedback"] = {
@@ -3062,38 +3042,35 @@ def detect_grammar_nearmiss(entered, expected, pattern):
     return ""
 
 
-def detect_grammar_word_retry(entered, expected, hint, pattern=""):
-    """Allow a free retry only when one target word changed and grammar did not.
+def detect_grammar_word_retry(entered, expected, word_span):
+    """Allow a free retry only inside the card's explicitly marked word.
 
-    The base-form hint locates the lexical item in the expected answer. The
-    learner's text must match the exact prefix and suffix around that item, so
-    changes to particles, endings, speech level, or the target construction
-    cannot be mistaken for a word-only error.
+    Korean grammar endings attach to words. A morphology guess can therefore
+    swallow a wrong ending into the apparent "different word". Restrict the
+    free edit to one exact marked span and require every character around it,
+    including particles, endings, and speech level, to match the key exactly.
     """
-    features = globals().get("_v2_features")
-    matcher = getattr(features, "vocab_lexical_match_info", None) if features else None
-    if not callable(matcher) or not entered or not expected or not hint:
+    entered = normalize(entered)
+    expected = normalize(expected)
+    word_span = normalize(word_span)
+    if not entered or not expected or not word_span:
         return ""
-    try:
-        info = matcher(expected, hint, hint, expected, "")
-    except (TypeError, ValueError, re.error):
+    if not re.fullmatch(r"[가-힣]+", word_span) or expected.count(word_span) != 1:
         return ""
-    if not info:
-        return ""
-    start = int(info.get("expected_start", -1))
-    end = int(info.get("expected_lexical_end", -1))
-    if start < 0 or end <= start or end > len(expected):
-        return ""
-    prefix, expected_word, suffix = expected[:start], expected[start:end], expected[end:]
+    start = expected.index(word_span)
+    end = start + len(word_span)
+    prefix, suffix = expected[:start], expected[end:]
     if not entered.startswith(prefix) or (suffix and not entered.endswith(suffix)):
         return ""
     replacement_end = len(entered) - len(suffix) if suffix else len(entered)
+    if replacement_end < len(prefix):
+        return ""
     replacement = entered[len(prefix):replacement_end]
-    if not replacement or normalize(replacement).casefold() == normalize(expected_word).casefold():
+    if not replacement or replacement == word_span:
         return ""
     if not re.fullmatch(r"[가-힣]+", replacement):
         return ""
-    return "The grammar is correct, but the word is different. Correct the word in the blank and submit again; this attempt does not count as an error."
+    return "Only the marked word is different. Correct it and submit again; this attempt does not count as an error."
 
 
 def focus_answer_field():
@@ -3827,6 +3804,15 @@ def render_card_editor(card, explicit_highlight=""):
             edit_answer = st.text_input("Expected answer", value=str(card["answer"]), key=f"edit_answer_{card_id}")
             edit_highlight = st.text_input("English word(s) to highlight", value=str(explicit_highlight or ""), key=f"edit_highlight_{card_id}", help="Enter one or more English words. Each word will be highlighted wherever it appears, even when the words are not next to each other.")
             edit_hint = st.text_input("Base-form hint", value=str(card_get("hint", "") or ""), key=f"edit_hint_{card_id}")
+            edit_free_word_span = st.text_input(
+                "Exact word allowed to be corrected for free",
+                value=infer_free_word_span(
+                    str(card["answer"]), str(card_get("hint", "") or ""),
+                    str(card_get("free_word_span", "") or ""),
+                ),
+                key=f"edit_free_word_span_{card_id}",
+                help="Mark only the lexical word, not its grammar ending or particle. A free retry is offered only if every character outside this exact word matches. Leave empty when the word cannot be separated safely from the grammar.",
+            )
             lesson_rows = rows("SELECT lesson_number, pattern FROM lessons WHERE pattern IS NOT NULL AND pattern<>'' ORDER BY lesson_number")
             grammar_options = {f"Lesson {int(r['lesson_number'])}: {str(r['pattern']).strip()}": str(r['pattern']).strip() for r in lesson_rows}
             saved_patterns = set(x for x in str(card_get("related_grammar", "") or "").split("\n") if x)
@@ -3836,17 +3822,24 @@ def render_card_editor(card, explicit_highlight=""):
             apply_bottom = st.form_submit_button("✅ Применить изменения / Apply changes", key=f"save_card_edit_bottom_{card_id}", type="primary", use_container_width=True)
 
     if apply_top or apply_bottom:
+        normalized_free_word_span = normalize(edit_free_word_span)
         if edit_prompt.count("___") != 1 or not edit_answer.strip():
             st.error("The Korean prompt must contain exactly one ___ and the answer cannot be empty.")
+        elif normalized_free_word_span and (
+            not re.fullmatch(r"[가-힣]+", normalized_free_word_span)
+            or normalize(edit_answer).count(normalized_free_word_span) != 1
+        ):
+            st.error("The free-correction field must be one Korean word that appears exactly once in Expected answer.")
         else:
             related_patterns = [grammar_options[label] for label in similar_grammar]
             c = db()
-            c.execute("UPDATE cards SET prompt=?, translation=?, answer=?, english_highlight=?, hint=?, related_grammar=?, show_base_form=? WHERE id=?", (edit_prompt.strip(), edit_translation.strip(), edit_answer.strip(), edit_highlight.strip(), edit_hint.strip(), "\n".join(related_patterns), int(show_base), card_id))
+            c.execute("UPDATE cards SET prompt=?, translation=?, answer=?, english_highlight=?, hint=?, free_word_span=?, related_grammar=?, show_base_form=? WHERE id=?", (edit_prompt.strip(), edit_translation.strip(), edit_answer.strip(), edit_highlight.strip(), edit_hint.strip(), normalized_free_word_span, "\n".join(related_patterns), int(show_base), card_id))
             c.commit()
             c.close()
             for field, value in (("prompt", edit_prompt.strip()), ("translation", edit_translation.strip()),
                                  ("answer", edit_answer.strip()), ("english_highlight", edit_highlight.strip()),
-                                 ("hint", edit_hint.strip()), ("related_grammar", "\n".join(related_patterns)),
+                                 ("hint", edit_hint.strip()), ("free_word_span", normalized_free_word_span),
+                                 ("related_grammar", "\n".join(related_patterns)),
                                  ("show_base_form", int(show_base))):
                 try:
                     card[field] = value
@@ -3855,14 +3848,15 @@ def render_card_editor(card, explicit_highlight=""):
             current_context = st.session_state.setdefault("_review_card_context", {}).get(card_id)
             if current_context is not None:
                 current_context["hint"] = edit_hint.strip()
+                current_context["free_word_span"] = infer_free_word_span(
+                    edit_answer.strip(), edit_hint.strip(), normalized_free_word_span
+                )
                 current_context["pattern"] = card_get("pattern", current_context.get("pattern", ""))
                 current_context["answer_form"] = inferred_answer_form(card) or ""
             if st.session_state.get("result_card_id") == card_id:
                 st.session_state["result_correct_answer"] = edit_answer.strip()
             st.session_state.pop("_review_answer_cache", None)
-            # Applying edits should refresh the result screen without closing
-            # the editor. Learners may need several passes after grading.
-            st.session_state[state_key] = True
+            st.session_state[state_key] = False
             st.session_state[f"card_edit_saved_{card_id}"] = True
             # The editor lives inside the review dialog (a Streamlit
             # fragment). An app-wide rerun can dismiss that dialog while the
@@ -3879,6 +3873,10 @@ def render_card(card):
         "pattern": card.get("pattern", ""),
         "answer_form": inferred_answer_form(card) or "",
         "hint": card.get("hint", ""),
+        "free_word_span": infer_free_word_span(
+            str(card.get("answer", "") or ""), str(card.get("hint", "") or ""),
+            str(card.get("free_word_span", "") or ""),
+        ),
     }
     nonce = st.session_state.get("review_nonce", 0)
     answer_key = f"answer_{card['id']}_{nonce}"
@@ -3918,13 +3916,9 @@ def render_card(card):
     flexible_value = card["flexible_grammar_span"] if "flexible_grammar_span" in card_keys else ""
     noun_rule_value = card["noun_ending_rule"] if "noun_ending_rule" in card_keys else ""
     translation_html = (highlight_explicit_english(card["translation"], explicit_highlight) if explicit_highlight else highlight_grammar_translation(card["translation"], card["pattern"])).replace("\n", "<br>")
-    speech_level_note = (
-        f"<div class='answer-form-note'><b>Speech level:</b> "
-        f"{escape(grammar_speech_level_note(card))}</div>"
-    )
     render_card_editor(card, explicit_highlight)
     st.markdown(
-        f'''{retry_note}<div class="review-question-paper"><div class="review-prompt">{prompt_html}</div><div class="review-translation">{translation_html}</div>{speech_level_note}</div>''',
+        f'''{retry_note}<div class="review-question-paper"><div class="review-prompt">{prompt_html}</div><div class="review-translation">{translation_html}</div></div>''',
         unsafe_allow_html=True,
     )
     if notice:
@@ -4259,12 +4253,8 @@ def render_review_contents():
             explicit_highlight = str(result_card.get("english_highlight", "") or "").strip()
             result_translation = (highlight_explicit_english(result_card["translation"], explicit_highlight)
                                   if explicit_highlight else highlight_grammar_translation(result_card["translation"], result_card["pattern"]))
-            speech_level_note = (
-                f"<div class='answer-form-note'><b>Speech level:</b> "
-                f"{escape(grammar_speech_level_note(result_card))}</div>"
-            )
             st.markdown(
-                f'''<div class="review-question-paper"><div class="review-prompt">{answered_prompt.replace(chr(10), "<br>")}</div><div class="review-translation">{result_translation.replace(chr(10), "<br>")}</div>{speech_level_note}</div>''',
+                f'''<div class="review-question-paper"><div class="review-prompt">{answered_prompt.replace(chr(10), "<br>")}</div><div class="review-translation">{result_translation.replace(chr(10), "<br>")}</div></div>''',
                 unsafe_allow_html=True,
             )
             result_grade = st.session_state.get("result_grade")

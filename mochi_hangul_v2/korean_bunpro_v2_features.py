@@ -1821,9 +1821,7 @@ def install_v2(namespace):
                 result = st.session_state.get("vocab_result")
                 if result and str(result.get("card_id")) == card_key:
                     result["correct_answer"] = edit_blank.strip()
-                # Keep the editor open after Apply so it remains usable on the
-                # already-graded result screen.
-                st.session_state[state_key] = True
+                st.session_state[state_key] = False
                 st.session_state["v2_vocab_card_saved_flash"] = card_key
                 # Keep the vocabulary review dialog mounted while refreshing
                 # the just-edited result card. A full app rerun can close the
