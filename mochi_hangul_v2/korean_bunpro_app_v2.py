@@ -2496,6 +2496,11 @@ def normalize(text):
     return re.sub(r"\s+", " ", (text or "").strip())
 
 
+def normalize_answer_for_grading(text):
+    """Ignore spacing differences while preserving all Korean characters."""
+    return re.sub(r"\s+", "", normalize(text)).casefold()
+
+
 def inline_blank_width_em(answer):
     """Return a stable inline blank width based on the expected Korean answer.
 
@@ -2526,7 +2531,7 @@ def answer_diff_markup(user_answer, correct_answer, lexical_hint=""):
     expected = str(correct_answer or "")
     if not raw:
         return ""
-    if normalize(raw).casefold() == normalize(expected).casefold():
+    if normalize_answer_for_grading(raw) == normalize_answer_for_grading(expected):
         return f'<span class="answer-part-correct">{escape(raw)}</span>'
 
     raw_compact = re.sub(r"\s+", "", raw)
@@ -3003,7 +3008,7 @@ def lesson_guide(lesson):
     }
 
 def answer_is_correct(user, answer):
-    return normalize(user) == normalize(answer)
+    return normalize_answer_for_grading(user) == normalize_answer_for_grading(answer)
 
 
 def infer_free_word_span(answer, hint="", configured=""):
@@ -3066,7 +3071,8 @@ def check_answer(card_id, answer_key):
         accepted_answers.extend(noun_particle_answers(card["answer"], variants))
     expected = normalize(card["answer"])
     entered = normalize(user_answer)
-    accepted_match = any(entered.casefold() == value.casefold() for value in accepted_answers)
+    entered_compact = normalize_answer_for_grading(entered)
+    accepted_match = any(entered_compact == normalize_answer_for_grading(value) for value in accepted_answers)
     if not accepted_match:
         context = st.session_state.setdefault("_review_card_context", {}).get(card_id, {})
         # A free retry is allowed only when the grammar and every surrounding
@@ -3496,7 +3502,7 @@ def mount_inline_answer(slot_id, marker_id, input_label, feedback=None):
             const raw = String(rawValue || '');
             const expected = String(feedbackData.correct_answer || '');
             if (!raw) return '';
-            const normalize = value => String(value || '').trim().replace(/\\s+/g, ' ').toLocaleLowerCase();
+            const normalize = value => String(value || '').replace(/\\s+/g, '').toLocaleLowerCase();
             if (normalize(raw) === normalize(expected))
                 return '<span class="answer-part-correct">' + escapeHtml(raw) + '</span>';
             if (feedbackData.grammar_retry) {{
