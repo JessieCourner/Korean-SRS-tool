@@ -12,3 +12,5 @@ Archive: `Mochi_Hangul_Grammar_Verified_Fixed_2026-12-07.zip`
 This verification checks packaging, internal consistency and Python syntax. It does not claim that a live Streamlit deployment or remote database was exercised.
 
 - Review-card layout update: meaning cues, translations and required-form/speech-level notes are centered directly below the Korean sentence.
+
+- The full English translation remains visible under the prompt throughout grammar review; the grammar-hint button only toggles the explanation.

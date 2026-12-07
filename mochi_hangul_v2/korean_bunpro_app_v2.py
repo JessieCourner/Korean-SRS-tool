@@ -4282,31 +4282,19 @@ def render_card(card):
         f'''{retry_note}<div class="review-question-paper"><div class="review-prompt">{prompt_html}</div></div>''',
         unsafe_allow_html=True,
     )
-    hint_stage_key = f"grammar_hint_stage_{card['id']}_{nonce}"
-    hint_stage = int(st.session_state.get(hint_stage_key, 0)) % 4
-    cue_spans = re.findall(r'<span class="grammar-target">(.*?)</span>', translation_html)
-    if hint_stage == 0 and cue_spans:
-        cue_html = " · ".join(cue_spans)
-        st.markdown(f'<div class="grammar-review-cue"><b>Meaning cue</b><br>{cue_html}</div>', unsafe_allow_html=True)
-        hint_button_label, next_hint_stage = "Show full translation", 1
-    elif hint_stage == 0:
-        st.markdown('<div class="grammar-review-note">No short meaning cue is set for this card; the full translation is shown as your first hint.</div>', unsafe_allow_html=True)
-        st.markdown(f'<div class="grammar-review-cue">{translation_html}</div>', unsafe_allow_html=True)
-        hint_button_label, next_hint_stage = "Show grammar hint", 2
-    elif hint_stage == 1:
-        st.markdown(f'<div class="grammar-review-cue">{translation_html}</div>', unsafe_allow_html=True)
-        hint_button_label, next_hint_stage = "Show grammar hint", 2
-    elif hint_stage == 2:
+    # Keep the complete English translation visible throughout the review.
+    # The hint control now only toggles the Korean grammar explanation.
+    st.markdown(f'<div class="grammar-review-cue">{translation_html}</div>', unsafe_allow_html=True)
+    hint_key = f"grammar_explanation_visible_{card['id']}_{nonce}"
+    explanation_visible = bool(st.session_state.get(hint_key, False))
+    if explanation_visible:
         st.markdown("**Grammar hint**")
         st.write(card["explanation"] or "No grammar explanation is available for this card.")
-        hint_button_label, next_hint_stage = "Show translation + grammar hint", 3
+        hint_button_label = "Hide grammar hint"
     else:
-        st.markdown(f'<div class="grammar-review-cue">{translation_html}</div>', unsafe_allow_html=True)
-        st.markdown("**Grammar hint**")
-        st.write(card["explanation"] or "No grammar explanation is available for this card.")
-        hint_button_label, next_hint_stage = "Restart hints", 0
+        hint_button_label = "Show grammar hint"
     if st.button(hint_button_label, key=f"grammar_hint_next_{card['id']}_{nonce}"):
-        st.session_state[hint_stage_key] = next_hint_stage
+        st.session_state[hint_key] = not explanation_visible
         if hasattr(st, "dialog") and st.session_state.get("nav") == "Review":
             st.rerun(scope="fragment")
         st.rerun()
