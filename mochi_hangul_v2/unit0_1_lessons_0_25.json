@@ -43,7 +43,7 @@
           "answer": "가",
           "hint": "Base form: 가",
           "explanation": "Learn the Korean alphabet, syllable blocks, consonants, vowels and the combinations needed to read Korean words.",
-          "answer_form": "No sentence-final speech level is encoded in this answer."
+          "answer_form": "No speech-level ending required — enter the target word or grammar form"
         },
         {
           "prompt": "ㅂ + ㅏ + ㅂ = ___",
@@ -51,7 +51,7 @@
           "answer": "밥",
           "hint": "Base form: 밥",
           "explanation": "Learn the Korean alphabet, syllable blocks, consonants, vowels and the combinations needed to read Korean words.",
-          "answer_form": "No sentence-final speech level is encoded in this answer."
+          "answer_form": "No speech-level ending required — enter the target word or grammar form"
         },
         {
           "prompt": "ㅗ + ㅏ = ___",
@@ -59,7 +59,7 @@
           "answer": "ㅘ",
           "hint": "Base form: ㅘ",
           "explanation": "Learn the Korean alphabet, syllable blocks, consonants, vowels and the combinations needed to read Korean words.",
-          "answer_form": "No sentence-final speech level is encoded in this answer."
+          "answer_form": "No speech-level ending required — enter the target word or grammar form"
         },
         {
           "prompt": "ㄴ + ㅏ = ___",
@@ -67,7 +67,7 @@
           "answer": "나",
           "hint": "Base form: 나",
           "explanation": "Learn the Korean alphabet, syllable blocks, consonants, vowels and the combinations needed to read Korean words.",
-          "answer_form": "No sentence-final speech level is encoded in this answer."
+          "answer_form": "No speech-level ending required — enter the target word or grammar form"
         },
         {
           "prompt": "ㄱ + ㅗ + ㄱ = ___",
@@ -75,7 +75,7 @@
           "answer": "곡",
           "hint": "Base form: 곡",
           "explanation": "Learn the Korean alphabet, syllable blocks, consonants, vowels and the combinations needed to read Korean words.",
-          "answer_form": "No sentence-final speech level is encoded in this answer."
+          "answer_form": "No speech-level ending required — enter the target word or grammar form"
         }
       ],
       "level": "HTSK Unit 0",
@@ -123,7 +123,7 @@
           "answer": "학생이에요",
           "hint": "Base form: 학생",
           "explanation": "Learn the basic structure of Korean sentences and how to make sentences with 이다 (“to be”).",
-          "answer_form": "Polite conversational speech (해요체)."
+          "answer_form": "Informal polite form (해요체)"
         },
         {
           "prompt": "이것은 ___",
@@ -131,7 +131,7 @@
           "answer": "펜이에요",
           "hint": "Base form: 펜",
           "explanation": "Learn the basic structure of Korean sentences and how to make sentences with 이다 (“to be”).",
-          "answer_form": "Polite conversational speech (해요체)."
+          "answer_form": "Informal polite form (해요체)"
         },
         {
           "prompt": "저 사람은 ___",
@@ -139,7 +139,7 @@
           "answer": "의사예요",
           "hint": "Base form: 의사",
           "explanation": "Learn the basic structure of Korean sentences and how to make sentences with 이다 (“to be”).",
-          "answer_form": "Polite conversational speech (해요체)."
+          "answer_form": "Informal polite form (해요체)"
         },
         {
           "prompt": "저것은 ___",
@@ -147,7 +147,7 @@
           "answer": "의자예요",
           "hint": "Base form: 의자",
           "explanation": "Learn the basic structure of Korean sentences and how to make sentences with 이다 (“to be”).",
-          "answer_form": "Polite conversational speech (해요체)."
+          "answer_form": "Informal polite form (해요체)"
         },
         {
           "prompt": "민수는 ___",
@@ -155,7 +155,7 @@
           "answer": "선생님이에요",
           "hint": "Base form: 선생님",
           "explanation": "Learn the basic structure of Korean sentences and how to make sentences with 이다 (“to be”).",
-          "answer_form": "Polite conversational speech (해요체)."
+          "answer_form": "Informal polite form (해요체)"
         }
       ],
       "level": "HTSK Unit 1",
@@ -203,7 +203,7 @@
           "answer": "학교에",
           "hint": "Base form: 학교",
           "explanation": "Learn the subject particles 이/가 and use 있다 to express existence, location and possession.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "No speech-level ending required — enter the target word or grammar form",
           "source_sentence": "학교에 있어요."
         },
         {
@@ -212,7 +212,7 @@
           "answer": "책이",
           "hint": "Base form: 책",
           "explanation": "Learn the subject particles 이/가 and use 있다 to express existence, location and possession.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "No speech-level ending required — enter the target word or grammar form",
           "source_sentence": "책이 있어요."
         },
         {
@@ -221,7 +221,7 @@
           "answer": "집에 있어요",
           "hint": "Base form: 있다",
           "explanation": "Learn the subject particles 이/가 and use 있다 to express existence, location and possession.",
-          "answer_form": "Polite conversational speech (해요체).",
+          "answer_form": "Informal polite form (해요체)",
           "source_sentence": "친구가 집에 있어요"
         },
         {
@@ -230,7 +230,7 @@
           "answer": "안에",
           "hint": "Base form: 안",
           "explanation": "Learn the subject particles 이/가 and use 있다 to express existence, location and possession.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "No speech-level ending required — enter the target word or grammar form",
           "source_sentence": "가방 안에 책이 있어요."
         },
         {
@@ -239,7 +239,7 @@
           "answer": "학교에 있어요",
           "hint": "Base form: 있다",
           "explanation": "Learn the subject particles 이/가 and use 있다 to express existence, location and possession.",
-          "answer_form": "Polite conversational speech (해요체).",
+          "answer_form": "Informal polite form (해요체)",
           "source_sentence": "동생이 학교에 있어요"
         }
       ],
@@ -288,18 +288,17 @@
           "answer": "제 책이에요",
           "hint": "Base form: 제",
           "explanation": "Learn to make sentences with adjectives and verbs, express possession with 의, and distinguish 좋다 from 좋아하다.",
-          "answer_form": "Polite conversational speech (해요체).",
+          "answer_form": "Informal polite form (해요체)",
           "source_sentence": "이것은 제 책이에요."
         },
         {
-          "prompt": "저는 ___을 좋아해요",
-          "translation": "I like Korean food.",
-          "answer": "한국 음식",
+          "prompt": "___",
+          "translation": "Korean food.",
+          "answer": "한국의 음식",
           "hint": "Base form: 한국",
           "explanation": "Learn to make sentences with adjectives and verbs, express possession with 의, and distinguish 좋다 from 좋아하다.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
-          "source_sentence": "저는 한국의 음식을 좋아해요",
-          "source_kind": "contextualized practice adapted from the lesson"
+          "answer_form": "No speech-level ending required — enter the target word or grammar form",
+          "source_sentence": "한국의 음식"
         },
         {
           "prompt": "저는 ___",
@@ -307,7 +306,7 @@
           "answer": "음악을 좋아해요",
           "hint": "Base form: 좋아하다",
           "explanation": "Learn to make sentences with adjectives and verbs, express possession with 의, and distinguish 좋다 from 좋아하다.",
-          "answer_form": "Polite conversational speech (해요체).",
+          "answer_form": "Informal polite form (해요체)",
           "source_sentence": "저는 음악을 좋아해요"
         },
         {
@@ -316,7 +315,7 @@
           "answer": "제 우산이에요",
           "hint": "Base form: 제",
           "explanation": "Learn to make sentences with adjectives and verbs, express possession with 의, and distinguish 좋다 from 좋아하다.",
-          "answer_form": "Polite conversational speech (해요체).",
+          "answer_form": "Informal polite form (해요체)",
           "source_sentence": "이것은 제 우산이에요."
         },
         {
@@ -325,13 +324,12 @@
           "answer": "한국 음식을 좋아해요",
           "hint": "Base form: 좋아하다",
           "explanation": "Learn to make sentences with adjectives and verbs, express possession with 의, and distinguish 좋다 from 좋아하다.",
-          "answer_form": "Polite conversational speech (해요체).",
+          "answer_form": "Informal polite form (해요체)",
           "source_sentence": "저는 한국 음식을 좋아해요"
         }
       ],
       "level": "HTSK Unit 1",
-      "topic": "Adjectives, verbs and possession",
-      "source_note": "Some previously context-free recall prompts were rewritten as contextualized practice based on this lesson. Rewritten Korean sentences are adapted examples, not verbatim HTSK quotations."
+      "topic": "Adjectives, verbs and possession"
     },
     {
       "unit": 1,
@@ -375,7 +373,7 @@
           "answer": "재미있는",
           "hint": "Base form: 재미있다",
           "explanation": "Learn how adjectives modify nouns and how to use the particle 도 (“also/too”).",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "No speech-level ending required — enter the target word or grammar form"
         },
         {
           "prompt": "___ 학생도 왔어요.",
@@ -383,7 +381,7 @@
           "answer": "저도",
           "hint": "Base form: 저",
           "explanation": "Learn how adjectives modify nouns and how to use the particle 도 (“also/too”).",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "No speech-level ending required — enter the target word or grammar form"
         },
         {
           "prompt": "___ 음식",
@@ -391,7 +389,7 @@
           "answer": "맛있는",
           "hint": "Base form: 맛있다",
           "explanation": "Learn how adjectives modify nouns and how to use the particle 도 (“also/too”).",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "No speech-level ending required — enter the target word or grammar form"
         },
         {
           "prompt": "___ 사람을 만났어요.",
@@ -399,7 +397,7 @@
           "answer": "친절한",
           "hint": "Base form: 친절하다",
           "explanation": "Learn how adjectives modify nouns and how to use the particle 도 (“also/too”).",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "No speech-level ending required — enter the target word or grammar form"
         },
         {
           "prompt": "저도 한국어를 ___",
@@ -407,7 +405,7 @@
           "answer": "공부해요",
           "hint": "Base form: 공부하다",
           "explanation": "Learn how adjectives modify nouns and how to use the particle 도 (“also/too”).",
-          "answer_form": "Polite conversational speech (해요체)."
+          "answer_form": "Informal polite form (해요체)"
         }
       ],
       "level": "HTSK Unit 1",
@@ -455,7 +453,7 @@
           "answer": "먹었어요",
           "hint": "Base form: 먹다",
           "explanation": "Build the first foundation for conjugating Korean verbs and adjectives into present, past and future forms.",
-          "answer_form": "Polite conversational speech (해요체).",
+          "answer_form": "Informal polite form (해요체)",
           "source_sentence": "어제 밥을 먹었어요"
         },
         {
@@ -464,7 +462,7 @@
           "answer": "가요",
           "hint": "Base form: 가다",
           "explanation": "Build the first foundation for conjugating Korean verbs and adjectives into present, past and future forms.",
-          "answer_form": "Polite conversational speech (해요체).",
+          "answer_form": "No speech-level ending required — enter the target word or grammar form",
           "source_sentence": "오늘 학교에 가요"
         },
         {
@@ -473,7 +471,7 @@
           "answer": "공부할 거예요",
           "hint": "Base form: 공부하다",
           "explanation": "Build the first foundation for conjugating Korean verbs and adjectives into present, past and future forms.",
-          "answer_form": "Polite conversational speech (해요체).",
+          "answer_form": "Informal polite form (해요체)",
           "source_sentence": "내일 공부할 거예요"
         },
         {
@@ -482,7 +480,7 @@
           "answer": "봤어요",
           "hint": "Base form: 보다",
           "explanation": "Build the first foundation for conjugating Korean verbs and adjectives into present, past and future forms.",
-          "answer_form": "Polite conversational speech (해요체).",
+          "answer_form": "Informal polite form (해요체)",
           "source_sentence": "지난주에 영화를 봤어요"
         },
         {
@@ -491,7 +489,7 @@
           "answer": "만날 거예요",
           "hint": "Base form: 만나다",
           "explanation": "Build the first foundation for conjugating Korean verbs and adjectives into present, past and future forms.",
-          "answer_form": "Polite conversational speech (해요체).",
+          "answer_form": "Informal polite form (해요체)",
           "source_sentence": "주말에 친구를 만날 거예요"
         }
       ],
@@ -540,7 +538,7 @@
           "answer": "학생이에요",
           "hint": "Base form: 학생",
           "explanation": "Learn polite and casual conjugation and choose the Korean word for “I” according to the level of respect.",
-          "answer_form": "Polite conversational speech (해요체)."
+          "answer_form": "Informal polite form (해요체)"
         },
         {
           "prompt": "나 오늘 ___",
@@ -548,7 +546,7 @@
           "answer": "바쁘다",
           "hint": "Base form: 바쁘다",
           "explanation": "Learn polite and casual conjugation and choose the Korean word for “I” according to the level of respect.",
-          "answer_form": "Plain declarative speech (해라체; non-polite -다 form)."
+          "answer_form": "Informal/plain conversational form (해체/한다체)"
         },
         {
           "prompt": "___ 한국 사람입니다.",
@@ -556,7 +554,7 @@
           "answer": "저는",
           "hint": "Base form: 저",
           "explanation": "Learn polite and casual conjugation and choose the Korean word for “I” according to the level of respect.",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "No speech-level ending required — enter the target word or grammar form"
         },
         {
           "prompt": "오늘은 날씨가 ___",
@@ -564,7 +562,7 @@
           "answer": "좋다",
           "hint": "Base form: 좋다",
           "explanation": "Learn polite and casual conjugation and choose the Korean word for “I” according to the level of respect.",
-          "answer_form": "Plain declarative speech (해라체; non-polite -다 form)."
+          "answer_form": "Informal/plain conversational form (해체/한다체)"
         },
         {
           "prompt": "저는 ___",
@@ -572,7 +570,7 @@
           "answer": "회사원이에요",
           "hint": "Base form: 회사원",
           "explanation": "Learn polite and casual conjugation and choose the Korean word for “I” according to the level of respect.",
-          "answer_form": "Polite conversational speech (해요체)."
+          "answer_form": "Informal polite form (해요체)"
         }
       ],
       "level": "HTSK Unit 1",
@@ -620,7 +618,7 @@
           "answer": "추워요",
           "hint": "Base form: 춥다",
           "explanation": "Learn the irregular patterns needed to conjugate Korean verbs and adjectives correctly.",
-          "answer_form": "Polite conversational speech (해요체)."
+          "answer_form": "No speech-level ending required — enter the target word or grammar form"
         },
         {
           "prompt": "한국어를 ___",
@@ -628,7 +626,7 @@
           "answer": "들어요",
           "hint": "Base form: 듣다",
           "explanation": "Learn the irregular patterns needed to conjugate Korean verbs and adjectives correctly.",
-          "answer_form": "Polite conversational speech (해요체)."
+          "answer_form": "Informal polite form (해요체)"
         },
         {
           "prompt": "친구를 ___",
@@ -636,7 +634,7 @@
           "answer": "도와요",
           "hint": "Base form: 돕다",
           "explanation": "Learn the irregular patterns needed to conjugate Korean verbs and adjectives correctly.",
-          "answer_form": "Polite conversational speech (해요체)."
+          "answer_form": "No speech-level ending required — enter the target word or grammar form"
         },
         {
           "prompt": "모르다 → ___",
@@ -644,7 +642,7 @@
           "answer": "몰라요",
           "hint": "Base form: 모르다",
           "explanation": "Learn the irregular patterns needed to conjugate Korean verbs and adjectives correctly.",
-          "answer_form": "Polite conversational speech (해요체)."
+          "answer_form": "No speech-level ending required — enter the target word or grammar form"
         },
         {
           "prompt": "쓰다 → ___",
@@ -652,7 +650,7 @@
           "answer": "써요",
           "hint": "Base form: 쓰다",
           "explanation": "Learn the irregular patterns needed to conjugate Korean verbs and adjectives correctly.",
-          "answer_form": "Polite conversational speech (해요체)."
+          "answer_form": "No speech-level ending required — enter the target word or grammar form"
         }
       ],
       "level": "HTSK Unit 1",
@@ -700,7 +698,7 @@
           "answer": "추워요",
           "hint": "Base form: 춥다",
           "explanation": "Use a compact HTSK reference for reviewing Korean irregular conjugation patterns.",
-          "answer_form": "Polite conversational speech (해요체)."
+          "answer_form": "No speech-level ending required — enter the target word or grammar form"
         },
         {
           "prompt": "듣다 → ___",
@@ -708,7 +706,7 @@
           "answer": "들어요",
           "hint": "Base form: 듣다",
           "explanation": "Use a compact HTSK reference for reviewing Korean irregular conjugation patterns.",
-          "answer_form": "Polite conversational speech (해요체)."
+          "answer_form": "Informal polite form (해요체)"
         },
         {
           "prompt": "돕다 → ___",
@@ -716,7 +714,7 @@
           "answer": "도와요",
           "hint": "Base form: 돕다",
           "explanation": "Use a compact HTSK reference for reviewing Korean irregular conjugation patterns.",
-          "answer_form": "Polite conversational speech (해요체)."
+          "answer_form": "No speech-level ending required — enter the target word or grammar form"
         },
         {
           "prompt": "모르다 → ___",
@@ -724,7 +722,7 @@
           "answer": "몰라요",
           "hint": "Base form: 모르다",
           "explanation": "Use a compact HTSK reference for reviewing Korean irregular conjugation patterns.",
-          "answer_form": "Polite conversational speech (해요체)."
+          "answer_form": "No speech-level ending required — enter the target word or grammar form"
         },
         {
           "prompt": "하얗다 → ___",
@@ -732,7 +730,7 @@
           "answer": "하얘요",
           "hint": "Base form: 하얗다",
           "explanation": "Use a compact HTSK reference for reviewing Korean irregular conjugation patterns.",
-          "answer_form": "Polite conversational speech (해요체)."
+          "answer_form": "No speech-level ending required — enter the target word or grammar form"
         }
       ],
       "level": "HTSK Unit 1",
@@ -780,7 +778,7 @@
           "answer": "안 가요",
           "hint": "Base form: 안",
           "explanation": "Learn common adverbs and several ways to create negative Korean sentences.",
-          "answer_form": "Polite conversational speech (해요체).",
+          "answer_form": "No speech-level ending required — enter the target word or grammar form",
           "source_sentence": "오늘 학교에 안 가요."
         },
         {
@@ -789,7 +787,7 @@
           "answer": "못 해요",
           "hint": "Base form: 해요다",
           "explanation": "Learn common adverbs and several ways to create negative Korean sentences.",
-          "answer_form": "Polite conversational speech (해요체).",
+          "answer_form": "Informal polite form (해요체)",
           "source_sentence": "한국어를 못 해요."
         },
         {
@@ -798,7 +796,7 @@
           "answer": "마시지 않아요",
           "hint": "Base form: 마시다",
           "explanation": "Learn common adverbs and several ways to create negative Korean sentences.",
-          "answer_form": "Polite conversational speech (해요체).",
+          "answer_form": "Informal polite form (해요체)",
           "source_sentence": "커피를 마시지 않아요."
         },
         {
@@ -807,7 +805,7 @@
           "answer": "안 와요",
           "hint": "Base form: 안",
           "explanation": "Learn common adverbs and several ways to create negative Korean sentences.",
-          "answer_form": "Polite conversational speech (해요체).",
+          "answer_form": "No speech-level ending required — enter the target word or grammar form",
           "source_sentence": "오늘은 비가 안 와요."
         },
         {
@@ -816,7 +814,7 @@
           "answer": "못 먹어요",
           "hint": "Base form: 먹다",
           "explanation": "Learn common adverbs and several ways to create negative Korean sentences.",
-          "answer_form": "Polite conversational speech (해요체).",
+          "answer_form": "Informal polite form (해요체)",
           "source_sentence": "매운 음식을 못 먹어요."
         }
       ],
@@ -860,53 +858,48 @@
       "examples_source": "How to Study Korean lesson-based sentence practice",
       "cards": [
         {
-          "prompt": "직업이 뭐예요? 저는 ___",
+          "prompt": "___",
           "translation": "I am a student.",
           "answer": "학생이에요",
           "hint": "Base form: 학생",
           "explanation": "Use the noun predicate and future pattern that fits the time reference; the blank itself is not supplied here.",
-          "answer_form": "Polite conversational speech (해요체).",
-          "source_sentence": "직업이 뭐예요? 저는 학생이에요",
-          "source_kind": "contextualized practice adapted from the lesson"
+          "answer_form": "Informal polite form (해요체)"
         },
         {
-          "prompt": "직업이 뭐예요? 저는 ___",
+          "prompt": "___",
           "translation": "I am a doctor.",
           "answer": "의사예요",
           "hint": "Base form: 의사",
           "explanation": "Use the noun predicate and future pattern that fits the time reference; the blank itself is not supplied here.",
-          "answer_form": "Polite conversational speech (해요체).",
-          "source_sentence": "직업이 뭐예요? 저는 의사예요",
-          "source_kind": "contextualized practice adapted from the lesson"
+          "answer_form": "Informal polite form (해요체)"
         },
         {
           "prompt": "내일 ___",
-          "translation": "I will go tomorrow.",
+          "translation": "The thing/fact that I will go tomorrow.",
           "answer": "갈 거예요",
           "hint": "Base form: 가다",
           "explanation": "Use the noun predicate and future pattern that fits the time reference; the blank itself is not supplied here.",
-          "answer_form": "Polite conversational speech (해요체)."
+          "answer_form": "Informal polite form (해요체)"
         },
         {
           "prompt": "그 사람은 ___",
-          "translation": "That person is probably a doctor.",
+          "translation": "That person is a doctor.",
           "answer": "의사일 것이다",
           "hint": "Base form: 의사",
           "explanation": "Use the noun predicate and future pattern that fits the time reference; the blank itself is not supplied here.",
-          "answer_form": "Plain declarative speech (해라체; non-polite -다 form)."
+          "answer_form": "Informal/plain conversational form (해체/한다체)"
         },
         {
           "prompt": "저녁에 ___",
-          "translation": "I will study in the evening.",
+          "translation": "The thing/fact that I will study in the evening.",
           "answer": "공부할 것이다",
           "hint": "Base form: 공부하다",
           "explanation": "Use the noun predicate and future pattern that fits the time reference; the blank itself is not supplied here.",
-          "answer_form": "Plain declarative speech (해라체; non-polite -다 form)."
+          "answer_form": "Informal/plain conversational form (해체/한다체)"
         }
       ],
       "level": "HTSK Unit 1",
-      "topic": "Conjugating 이다 and future forms",
-      "source_note": "Some previously context-free recall prompts were rewritten as contextualized practice based on this lesson. Rewritten Korean sentences are adapted examples, not verbatim HTSK quotations."
+      "topic": "Conjugating 이다 and future forms"
     },
     {
       "unit": 1,
@@ -950,7 +943,7 @@
           "answer": "세 개",
           "hint": "Base form: 세",
           "explanation": "Learn the two Korean number systems, counters and how to tell the time.",
-          "answer_form": "No sentence-final speech level is encoded in this answer; treat its register as context-dependent.",
+          "answer_form": "No speech-level ending required — enter the target word or grammar form",
           "source_sentence": "사과 세 개"
         },
         {
@@ -959,7 +952,7 @@
           "answer": "두 시",
           "hint": "Base form: 시",
           "explanation": "Learn the two Korean number systems, counters and how to tell the time.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "No speech-level ending required — enter the target word or grammar form",
           "source_sentence": "지금 두 시예요."
         },
         {
@@ -968,7 +961,7 @@
           "answer": "세 시",
           "hint": "Base form: 시",
           "explanation": "Learn the two Korean number systems, counters and how to tell the time.",
-          "answer_form": "No sentence-final speech level is encoded in this answer; treat its register as context-dependent.",
+          "answer_form": "No speech-level ending required — enter the target word or grammar form",
           "source_sentence": "오후 세 시"
         },
         {
@@ -977,7 +970,7 @@
           "answer": "세 명이",
           "hint": "Base form: 세",
           "explanation": "Learn the two Korean number systems, counters and how to tell the time.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "No speech-level ending required — enter the target word or grammar form",
           "source_sentence": "사람 세 명이 왔어요."
         },
         {
@@ -986,7 +979,7 @@
           "answer": "열두 시",
           "hint": "Base form: 시",
           "explanation": "Learn the two Korean number systems, counters and how to tell the time.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "No speech-level ending required — enter the target word or grammar form",
           "source_sentence": "지금 열두 시예요."
         }
       ],
@@ -1035,7 +1028,7 @@
           "answer": "두 시간 동안",
           "hint": "Base form: 시간",
           "explanation": "Use common time expressions to say how long something lasted and when it happened.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "No speech-level ending required — enter the target word or grammar form",
           "source_sentence": "두 시간 동안 공부했어요."
         },
         {
@@ -1044,7 +1037,7 @@
           "answer": "전에",
           "hint": "Base form: 전",
           "explanation": "Use common time expressions to say how long something lasted and when it happened.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "No speech-level ending required — enter the target word or grammar form",
           "source_sentence": "3년 전에 한국에 왔어요."
         },
         {
@@ -1053,7 +1046,7 @@
           "answer": "수업 후에",
           "hint": "Base form: 후",
           "explanation": "Use common time expressions to say how long something lasted and when it happened.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "No speech-level ending required — enter the target word or grammar form",
           "source_sentence": "수업 후에 만나요."
         },
         {
@@ -1062,7 +1055,7 @@
           "answer": "한 달 동안",
           "hint": "Base form: 달",
           "explanation": "Use common time expressions to say how long something lasted and when it happened.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "No speech-level ending required — enter the target word or grammar form",
           "source_sentence": "한 달 동안 한국어를 공부했어요."
         },
         {
@@ -1071,7 +1064,7 @@
           "answer": "점심 후에",
           "hint": "Base form: 후",
           "explanation": "Use common time expressions to say how long something lasted and when it happened.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "No speech-level ending required — enter the target word or grammar form",
           "source_sentence": "점심 후에 전화할게요."
         }
       ],
@@ -1120,7 +1113,7 @@
           "answer": "친구들과 같이",
           "hint": "Base form: 친구",
           "explanation": "Learn frequently used particles for plural meaning, limitation, place, starting point, endpoint and direction.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "No speech-level ending required — enter the target word or grammar form",
           "source_sentence": "친구들과 같이 갔어요."
         },
         {
@@ -1129,7 +1122,7 @@
           "answer": "주말만",
           "hint": "Base form: 주말",
           "explanation": "Learn frequently used particles for plural meaning, limitation, place, starting point, endpoint and direction.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "No speech-level ending required — enter the target word or grammar form",
           "source_sentence": "주말만 쉬어요."
         },
         {
@@ -1138,7 +1131,7 @@
           "answer": "집에서",
           "hint": "Base form: 집",
           "explanation": "Learn frequently used particles for plural meaning, limitation, place, starting point, endpoint and direction.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "No speech-level ending required — enter the target word or grammar form",
           "source_sentence": "집에서 학교까지 걸어요."
         },
         {
@@ -1147,7 +1140,7 @@
           "answer": "친구들과 영화를",
           "hint": "Base form: 친구",
           "explanation": "Learn frequently used particles for plural meaning, limitation, place, starting point, endpoint and direction.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "No speech-level ending required — enter the target word or grammar form",
           "source_sentence": "친구들과 영화를 봤어요."
         },
         {
@@ -1156,7 +1149,7 @@
           "answer": "서울에서",
           "hint": "Base form: 서울",
           "explanation": "Learn frequently used particles for plural meaning, limitation, place, starting point, endpoint and direction.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "No speech-level ending required — enter the target word or grammar form",
           "source_sentence": "서울에서 부산까지 갔어요."
         }
       ],
@@ -1205,7 +1198,7 @@
           "answer": "친구하고",
           "hint": "Base form: 친구",
           "explanation": "Learn ways to express and/with, to/from a person, for and about.",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "No speech-level ending required — enter the target word or grammar form"
         },
         {
           "prompt": "___ 질문했어요.",
@@ -1213,7 +1206,7 @@
           "answer": "선생님에게",
           "hint": "Base form: 선생님",
           "explanation": "Learn ways to express and/with, to/from a person, for and about.",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "No speech-level ending required — enter the target word or grammar form"
         },
         {
           "prompt": "___ 선물을 샀어요.",
@@ -1221,7 +1214,7 @@
           "answer": "가족을 위해",
           "hint": "Base form: 가족",
           "explanation": "Learn ways to express and/with, to/from a person, for and about.",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Informal/plain conversational form (해체/한다체)"
         },
         {
           "prompt": "___ 이야기했어요.",
@@ -1229,7 +1222,7 @@
           "answer": "동생하고",
           "hint": "Base form: 동생",
           "explanation": "Learn ways to express and/with, to/from a person, for and about.",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "No speech-level ending required — enter the target word or grammar form"
         },
         {
           "prompt": "___ 편지를 보냈어요.",
@@ -1237,7 +1230,7 @@
           "answer": "친구에게",
           "hint": "Base form: 친구",
           "explanation": "Learn ways to express and/with, to/from a person, for and about.",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "No speech-level ending required — enter the target word or grammar form"
         }
       ],
       "level": "HTSK Unit 1",
@@ -1280,44 +1273,40 @@
       "examples_source": "How to Study Korean lesson-based sentence practice",
       "cards": [
         {
-          "prompt": "아침에 확인해 보니 문이 이미 ___",
-          "translation": "When I checked in the morning, the door had already been opened.",
-          "answer": "열렸어요",
+          "prompt": "___",
+          "translation": "The door was opened.",
+          "answer": "문이 열렸어요",
           "hint": "Base form: 열다",
           "explanation": "The subject receives the action. Choose the passive form that matches the verb and the sentence’s tense.",
-          "answer_form": "Polite conversational speech (해요체).",
-          "source_sentence": "아침에 확인해 보니 문이 이미 열렸어요",
-          "source_kind": "contextualized practice adapted from the lesson"
+          "answer_form": "Informal polite form (해요체)",
+          "source_sentence": "문이 열렸어요"
         },
         {
-          "prompt": "이 책은 학교에서 많이 ___",
-          "translation": "This book was widely read at school.",
-          "answer": "읽혔어요",
+          "prompt": "___",
+          "translation": "The book was read.",
+          "answer": "책이 읽혔어요",
           "hint": "Base form: 읽다",
           "explanation": "The subject receives the action. Choose the passive form that matches the verb and the sentence’s tense.",
-          "answer_form": "Polite conversational speech (해요체).",
-          "source_sentence": "이 책은 학교에서 많이 읽혔어요",
-          "source_kind": "contextualized practice adapted from the lesson"
+          "answer_form": "Informal polite form (해요체)",
+          "source_sentence": "책이 읽혔어요"
         },
         {
-          "prompt": "벽에 걸린 사진은 어제 ___",
-          "translation": "The photo on the wall was taken yesterday.",
-          "answer": "찍혔어요",
+          "prompt": "___",
+          "translation": "The photo was taken.",
+          "answer": "사진이 찍혔어요",
           "hint": "Base form: 찍다",
           "explanation": "The subject receives the action. Choose the passive form that matches the verb and the sentence’s tense.",
-          "answer_form": "Polite conversational speech (해요체).",
-          "source_sentence": "벽에 걸린 사진은 어제 찍혔어요",
-          "source_kind": "contextualized practice adapted from the lesson"
+          "answer_form": "Informal polite form (해요체)",
+          "source_sentence": "사진이 찍혔어요"
         },
         {
-          "prompt": "외출하기 전에 창문이 ___",
-          "translation": "The window was closed before going out.",
-          "answer": "닫혔어요",
+          "prompt": "___",
+          "translation": "The window was closed.",
+          "answer": "창문이 닫혔어요",
           "hint": "Base form: 닫다",
           "explanation": "The subject receives the action. Choose the passive form that matches the verb and the sentence’s tense.",
-          "answer_form": "Polite conversational speech (해요체).",
-          "source_sentence": "외출하기 전에 창문이 닫혔어요",
-          "source_kind": "contextualized practice adapted from the lesson"
+          "answer_form": "Informal polite form (해요체)",
+          "source_sentence": "창문이 닫혔어요"
         },
         {
           "prompt": "문이 ___",
@@ -1325,13 +1314,12 @@
           "answer": "바람에 열렸어요",
           "hint": "Base form: 열다",
           "explanation": "The subject receives the action. Choose the passive form that matches the verb and the sentence’s tense.",
-          "answer_form": "Polite conversational speech (해요체).",
+          "answer_form": "Informal polite form (해요체)",
           "source_sentence": "문이 바람에 열렸어요"
         }
       ],
       "level": "HTSK Unit 1",
-      "topic": "Passive verbs",
-      "source_note": "Some previously context-free recall prompts were rewritten as contextualized practice based on this lesson. Rewritten Korean sentences are adapted examples, not verbatim HTSK quotations."
+      "topic": "Passive verbs"
     },
     {
       "unit": 1,
@@ -1375,7 +1363,7 @@
           "answer": "좋아해요",
           "hint": "Base form: 좋아하다",
           "explanation": "Review useful grammar points, homonyms, compound verbs and expressions for describing illness.",
-          "answer_form": "Polite conversational speech (해요체)."
+          "answer_form": "Informal polite form (해요체)"
         },
         {
           "prompt": "감기에 ___",
@@ -1383,7 +1371,7 @@
           "answer": "걸렸어요",
           "hint": "Base form: 걸리다",
           "explanation": "Review useful grammar points, homonyms, compound verbs and expressions for describing illness.",
-          "answer_form": "Polite conversational speech (해요체)."
+          "answer_form": "Informal polite form (해요체)"
         },
         {
           "prompt": "약을 ___",
@@ -1391,7 +1379,7 @@
           "answer": "먹었어요",
           "hint": "Base form: 먹다",
           "explanation": "Review useful grammar points, homonyms, compound verbs and expressions for describing illness.",
-          "answer_form": "Polite conversational speech (해요체)."
+          "answer_form": "Informal polite form (해요체)"
         },
         {
           "prompt": "저는 매운 음식을 ___",
@@ -1399,7 +1387,7 @@
           "answer": "싫어해요",
           "hint": "Base form: 싫어하다",
           "explanation": "Review useful grammar points, homonyms, compound verbs and expressions for describing illness.",
-          "answer_form": "Polite conversational speech (해요체)."
+          "answer_form": "Informal polite form (해요체)"
         },
         {
           "prompt": "머리가 ___",
@@ -1407,7 +1395,7 @@
           "answer": "아파요",
           "hint": "Base form: 아프다",
           "explanation": "Review useful grammar points, homonyms, compound verbs and expressions for describing illness.",
-          "answer_form": "Polite conversational speech (해요체)."
+          "answer_form": "No speech-level ending required — enter the target word or grammar form"
         }
       ],
       "level": "HTSK Unit 1",
@@ -1455,7 +1443,7 @@
           "answer": "한국적인",
           "hint": "Base form: 한국적이다",
           "explanation": "Learn how 적 and 스럽다 attach to words and change their meaning.",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "No speech-level ending required — enter the target word or grammar form"
         },
         {
           "prompt": "___ 사람",
@@ -1463,7 +1451,7 @@
           "answer": "사랑스러운",
           "hint": "Base form: 사랑스럽다",
           "explanation": "Learn how 적 and 스럽다 attach to words and change their meaning.",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "No speech-level ending required — enter the target word or grammar form"
         },
         {
           "prompt": "___ 환경",
@@ -1471,7 +1459,7 @@
           "answer": "자연적인",
           "hint": "Base form: 자연적이다",
           "explanation": "Learn how 적 and 스럽다 attach to words and change their meaning.",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "No speech-level ending required — enter the target word or grammar form"
         },
         {
           "prompt": "___ 차이",
@@ -1479,7 +1467,7 @@
           "answer": "문화적인",
           "hint": "Base form: 문화적이다",
           "explanation": "Learn how 적 and 스럽다 attach to words and change their meaning.",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "No speech-level ending required — enter the target word or grammar form"
         },
         {
           "prompt": "___ 분위기",
@@ -1487,7 +1475,7 @@
           "answer": "자연스러운",
           "hint": "Base form: 자연스럽다",
           "explanation": "Learn how 적 and 스럽다 attach to words and change their meaning.",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "No speech-level ending required — enter the target word or grammar form"
         }
       ],
       "level": "HTSK Unit 1",
@@ -1535,7 +1523,7 @@
           "answer": "밥을 먹고",
           "hint": "Base form: 먹다",
           "explanation": "Use 고 to connect ideas and use 고 싶다 to express a desire to do something.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "No speech-level ending required — enter the target word or grammar form",
           "source_sentence": "밥을 먹고 공부했어요."
         },
         {
@@ -1544,7 +1532,7 @@
           "answer": "가고 싶어요",
           "hint": "Base form: 가다",
           "explanation": "Use 고 to connect ideas and use 고 싶다 to express a desire to do something.",
-          "answer_form": "Polite conversational speech (해요체).",
+          "answer_form": "Informal polite form (해요체)",
           "source_sentence": "한국에 가고 싶어요."
         },
         {
@@ -1553,7 +1541,7 @@
           "answer": "읽고",
           "hint": "Base form: 읽다",
           "explanation": "Use 고 to connect ideas and use 고 싶다 to express a desire to do something.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "No speech-level ending required — enter the target word or grammar form",
           "source_sentence": "책을 읽고 음악을 들었어요."
         },
         {
@@ -1562,23 +1550,21 @@
           "answer": "아침을 먹고",
           "hint": "Base form: 먹다",
           "explanation": "Use 고 to connect ideas and use 고 싶다 to express a desire to do something.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "No speech-level ending required — enter the target word or grammar form",
           "source_sentence": "아침을 먹고 학교에 갔어요."
         },
         {
-          "prompt": "휴가 때 ___",
+          "prompt": "___",
           "translation": "I want to travel.",
           "answer": "여행하고 싶어요",
           "hint": "Base form: 여행하다",
           "explanation": "Use 고 to connect ideas and use 고 싶다 to express a desire to do something.",
-          "answer_form": "Polite conversational speech (해요체).",
-          "source_sentence": "휴가 때 여행하고 싶어요",
-          "source_kind": "contextualized practice adapted from the lesson"
+          "answer_form": "Informal polite form (해요체)",
+          "source_sentence": "여행하고 싶어요."
         }
       ],
       "level": "HTSK Unit 1",
-      "topic": "Connecting clauses with 고",
-      "source_note": "Some previously context-free recall prompts were rewritten as contextualized practice based on this lesson. Rewritten Korean sentences are adapted examples, not verbatim HTSK quotations."
+      "topic": "Connecting clauses with 고"
     },
     {
       "unit": 1,
@@ -1622,7 +1608,7 @@
           "answer": "읽고 있어요",
           "hint": "Base form: 읽다",
           "explanation": "Use 고 있다 for an ongoing action and 아/어지다 to express becoming a certain way.",
-          "answer_form": "Polite conversational speech (해요체)."
+          "answer_form": "Informal polite form (해요체)"
         },
         {
           "prompt": "날씨가 ___.",
@@ -1630,7 +1616,7 @@
           "answer": "추워지고 있어요",
           "hint": "Base form: 춥다",
           "explanation": "Use 고 있다 for an ongoing action and 아/어지다 to express becoming a certain way.",
-          "answer_form": "Polite conversational speech (해요체)."
+          "answer_form": "Informal polite form (해요체)"
         },
         {
           "prompt": "한국어를 ___.",
@@ -1638,7 +1624,7 @@
           "answer": "공부하고 있어요",
           "hint": "Base form: 공부하다",
           "explanation": "Use 고 있다 for an ongoing action and 아/어지다 to express becoming a certain way.",
-          "answer_form": "Polite conversational speech (해요체)."
+          "answer_form": "Informal polite form (해요체)"
         },
         {
           "prompt": "친구를 ___.",
@@ -1646,7 +1632,7 @@
           "answer": "기다리고 있어요",
           "hint": "Base form: 기다리다",
           "explanation": "Use 고 있다 for an ongoing action and 아/어지다 to express becoming a certain way.",
-          "answer_form": "Polite conversational speech (해요체)."
+          "answer_form": "Informal polite form (해요체)"
         },
         {
           "prompt": "날이 ___.",
@@ -1654,7 +1640,7 @@
           "answer": "따뜻해지고 있어요",
           "hint": "Base form: 따뜻하다",
           "explanation": "Use 고 있다 for an ongoing action and 아/어지다 to express becoming a certain way.",
-          "answer_form": "Polite conversational speech (해요체)."
+          "answer_form": "Informal polite form (해요체)"
         }
       ],
       "level": "HTSK Unit 1",
@@ -1702,7 +1688,7 @@
           "answer": "영어보다",
           "hint": "Base form: 영어",
           "explanation": "Make comparative and superlative sentences and understand the common word 더.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Informal/plain conversational form (해체/한다체)",
           "source_sentence": "한국어가 영어보다 어려워요."
         },
         {
@@ -1711,7 +1697,7 @@
           "answer": "어제보다",
           "hint": "Base form: 어제",
           "explanation": "Make comparative and superlative sentences and understand the common word 더.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Informal/plain conversational form (해체/한다체)",
           "source_sentence": "오늘은 어제보다 더워요."
         },
         {
@@ -1720,7 +1706,7 @@
           "answer": "제일 좋아요",
           "hint": "Base form: 제일",
           "explanation": "Make comparative and superlative sentences and understand the common word 더.",
-          "answer_form": "Polite conversational speech (해요체).",
+          "answer_form": "Informal polite form (해요체)",
           "source_sentence": "이것이 제일 좋아요."
         },
         {
@@ -1729,7 +1715,7 @@
           "answer": "가방보다",
           "hint": "Base form: 가방",
           "explanation": "Make comparative and superlative sentences and understand the common word 더.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Informal/plain conversational form (해체/한다체)",
           "source_sentence": "이 가방은 저 가방보다 비싸요."
         },
         {
@@ -1738,7 +1724,7 @@
           "answer": "제일 커요",
           "hint": "Base form: 제일",
           "explanation": "Make comparative and superlative sentences and understand the common word 더.",
-          "answer_form": "Polite conversational speech (해요체).",
+          "answer_form": "No speech-level ending required — enter the target word or grammar form",
           "source_sentence": "서울이 한국에서 제일 커요."
         }
       ],
@@ -1782,24 +1768,22 @@
       "examples_source": "How to Study Korean lesson-based sentence practice",
       "cards": [
         {
-          "prompt": "저는 외국어 중에서 한국어를 ___",
+          "prompt": "___",
           "translation": "I speak Korean well.",
-          "answer": "잘해요",
+          "answer": "한국어를 잘해요",
           "hint": "Base form: 잘하다",
           "explanation": "Learn how 잘 and 못 express doing something well or poorly and how they differ from 잘하다 and 못하다.",
-          "answer_form": "Polite conversational speech (해요체).",
-          "source_sentence": "저는 외국어 중에서 한국어를 잘해요",
-          "source_kind": "contextualized practice adapted from the lesson"
+          "answer_form": "Informal polite form (해요체)",
+          "source_sentence": "한국어를 잘해요."
         },
         {
-          "prompt": "면허는 있지만 아직 운전을 ___",
-          "translation": "I have a driver’s license, but I can’t drive yet.",
-          "answer": "못해요",
+          "prompt": "___",
+          "translation": "I cannot drive well.",
+          "answer": "운전을 못해요",
           "hint": "Base form: 운전하다",
           "explanation": "Learn how 잘 and 못 express doing something well or poorly and how they differ from 잘하다 and 못하다.",
-          "answer_form": "Polite conversational speech (해요체).",
-          "source_sentence": "면허는 있지만 아직 운전을 못해요",
-          "source_kind": "contextualized practice adapted from the lesson"
+          "answer_form": "Informal polite form (해요체)",
+          "source_sentence": "운전을 못해요."
         },
         {
           "prompt": "저는 ___",
@@ -1807,7 +1791,7 @@
           "answer": "요리를 잘해요",
           "hint": "Base form: 잘하다",
           "explanation": "Learn how 잘 and 못 express doing something well or poorly and how they differ from 잘하다 and 못하다.",
-          "answer_form": "Polite conversational speech (해요체).",
+          "answer_form": "Informal polite form (해요체)",
           "source_sentence": "저는 요리를 잘해요."
         },
         {
@@ -1816,7 +1800,7 @@
           "answer": "수영을 잘해요",
           "hint": "Base form: 잘하다",
           "explanation": "Learn how 잘 and 못 express doing something well or poorly and how they differ from 잘하다 and 못하다.",
-          "answer_form": "Polite conversational speech (해요체).",
+          "answer_form": "Informal polite form (해요체)",
           "source_sentence": "저는 수영을 잘해요."
         },
         {
@@ -1825,13 +1809,12 @@
           "answer": "노래를 못해요",
           "hint": "Base form: 노래하다",
           "explanation": "Learn how 잘 and 못 express doing something well or poorly and how they differ from 잘하다 and 못하다.",
-          "answer_form": "Polite conversational speech (해요체).",
+          "answer_form": "Informal polite form (해요체)",
           "source_sentence": "동생은 노래를 못해요."
         }
       ],
       "level": "HTSK Unit 1",
-      "topic": "잘 and 못",
-      "source_note": "Some previously context-free recall prompts were rewritten as contextualized practice based on this lesson. Rewritten Korean sentences are adapted examples, not verbatim HTSK quotations."
+      "topic": "잘 and 못"
     },
     {
       "unit": 1,
@@ -1875,7 +1858,7 @@
           "answer": "누구를",
           "hint": "Base form: 누구",
           "explanation": "Form questions without question words and use common words.",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "No speech-level ending required — enter the target word or grammar form"
         },
         {
           "prompt": "___ 먹었어요?",
@@ -1883,7 +1866,7 @@
           "answer": "뭐를",
           "hint": "Base form: 뭐",
           "explanation": "Form questions without question words and use common words.",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "No speech-level ending required — enter the target word or grammar form"
         },
         {
           "prompt": "___ 와요?",
@@ -1891,7 +1874,7 @@
           "answer": "왜",
           "hint": "Base form: 왜",
           "explanation": "Form questions without question words and use common words.",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "No speech-level ending required — enter the target word or grammar form"
         },
         {
           "prompt": "___ 학교에 갔어요?",
@@ -1899,7 +1882,7 @@
           "answer": "언제",
           "hint": "Base form: 언제",
           "explanation": "Form questions without question words and use common words.",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "No speech-level ending required — enter the target word or grammar form"
         },
         {
           "prompt": "___ 살아요?",
@@ -1907,7 +1890,7 @@
           "answer": "어디에",
           "hint": "Base form: 어디",
           "explanation": "Form questions without question words and use common words.",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "No speech-level ending required — enter the target word or grammar form"
         }
       ],
       "level": "HTSK Unit 1",
@@ -1955,18 +1938,17 @@
           "answer": "어떻게",
           "hint": "Base form: 어떻게",
           "explanation": "Ask questions with how, which and how many.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "No speech-level ending required — enter the target word or grammar form",
           "source_sentence": "한국어를 어떻게 공부해요?"
         },
         {
-          "prompt": "___ 책이 좋아요?",
+          "prompt": "___",
           "translation": "Which book do you like?",
-          "answer": "어느",
+          "answer": "어느 책이 좋아요?",
           "hint": "Base form: 어느",
           "explanation": "Ask questions with how, which and how many.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
-          "source_sentence": "어느 책이 좋아요?",
-          "source_kind": "contextualized practice adapted from the lesson"
+          "answer_form": "No speech-level ending required — enter the target word or grammar form",
+          "source_sentence": "어느 책이 좋아요?"
         },
         {
           "prompt": "사과를 ___ 샀어요?",
@@ -1974,33 +1956,30 @@
           "answer": "몇 개",
           "hint": "Base form: 몇",
           "explanation": "Ask questions with how, which and how many.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "No speech-level ending required — enter the target word or grammar form",
           "source_sentence": "사과를 몇 개 샀어요?"
         },
         {
-          "prompt": "___ 명의 사람이 왔어요?",
+          "prompt": "___",
           "translation": "How many people came?",
-          "answer": "몇",
+          "answer": "몇 명의 사람이 왔어요?",
           "hint": "Base form: 몇",
           "explanation": "Ask questions with how, which and how many.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
-          "source_sentence": "몇 명의 사람이 왔어요?",
-          "source_kind": "contextualized practice adapted from the lesson"
+          "answer_form": "No speech-level ending required — enter the target word or grammar form",
+          "source_sentence": "몇 명의 사람이 왔어요?"
         },
         {
-          "prompt": "___ 영화를 좋아해요?",
+          "prompt": "___",
           "translation": "Which movie do you like?",
-          "answer": "어느",
+          "answer": "어느 영화를 좋아해요?",
           "hint": "Base form: 어느",
           "explanation": "Ask questions with how, which and how many.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
-          "source_sentence": "어느 영화를 좋아해요?",
-          "source_kind": "contextualized practice adapted from the lesson"
+          "answer_form": "No speech-level ending required — enter the target word or grammar form",
+          "source_sentence": "어느 영화를 좋아해요?"
         }
       ],
       "level": "HTSK Unit 1",
-      "topic": "Questions II",
-      "source_note": "Some previously context-free recall prompts were rewritten as contextualized practice based on this lesson. Rewritten Korean sentences are adapted examples, not verbatim HTSK quotations."
+      "topic": "Questions II"
     },
     {
       "unit": 1,
@@ -2039,59 +2018,53 @@
       "examples_source": "How to Study Korean lesson-based sentence practice",
       "cards": [
         {
-          "prompt": "비가 그친 뒤 하늘이 ___",
-          "translation": "The sky is blue.",
-          "answer": "파래요",
+          "prompt": "___",
+          "translation": "The sky is blue/clear.",
+          "answer": "날씨가 파래요",
           "hint": "Base form: 파랗다",
           "explanation": "Use the ㅎ irregular with colors and with 이렇다, 그렇다 and 저렇다.",
-          "answer_form": "Polite conversational speech (해요체).",
-          "source_sentence": "비가 그친 뒤 하늘이 파래요",
-          "source_kind": "contextualized practice adapted from the lesson"
+          "answer_form": "No speech-level ending required — enter the target word or grammar form",
+          "source_sentence": "날씨가 파래요."
         },
         {
-          "prompt": "이건 ___ 색이에요?",
-          "translation": "What color is this?",
-          "answer": "어떤",
+          "prompt": "___",
+          "translation": "What kind of color is it?",
+          "answer": "어떤 색이에요?",
           "hint": "Base form: 어떻다",
           "explanation": "Use the ㅎ irregular with colors and with 이렇다, 그렇다 and 저렇다.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
-          "source_sentence": "이건 어떤 색이에요?",
-          "source_kind": "contextualized practice adapted from the lesson"
+          "answer_form": "No speech-level ending required — enter the target word or grammar form",
+          "source_sentence": "어떤 색이에요?"
         },
         {
-          "prompt": "그분은 ___ 사람입니까?",
-          "translation": "What kind of person is that?",
-          "answer": "어떤",
+          "prompt": "___",
+          "translation": "What kind of person is he/she?",
+          "answer": "어떤 사람입니까?",
           "hint": "Base form: 어떻다",
           "explanation": "Use the ㅎ irregular with colors and with 이렇다, 그렇다 and 저렇다.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
-          "source_sentence": "그분은 어떤 사람입니까?",
-          "source_kind": "contextualized practice adapted from the lesson"
+          "answer_form": "No speech-level ending required — enter the target word or grammar form",
+          "source_sentence": "어떤 사람입니까?"
         },
         {
-          "prompt": "오늘 하늘은 ___",
+          "prompt": "___",
           "translation": "The sky is blue.",
-          "answer": "파래요",
+          "answer": "하늘이 파래요",
           "hint": "Base form: 파랗다",
           "explanation": "Use the ㅎ irregular with colors and with 이렇다, 그렇다 and 저렇다.",
-          "answer_form": "Polite conversational speech (해요체).",
-          "source_sentence": "오늘 하늘은 파래요",
-          "source_kind": "contextualized practice adapted from the lesson"
+          "answer_form": "No speech-level ending required — enter the target word or grammar form",
+          "source_sentence": "하늘이 파래요."
         },
         {
-          "prompt": "이 물건은 ___ 모양이에요?",
-          "translation": "What shape is this?",
-          "answer": "어떤",
+          "prompt": "___",
+          "translation": "What kind of shape is it?",
+          "answer": "어떤 모양이에요?",
           "hint": "Base form: 어떻다",
           "explanation": "Use the ㅎ irregular with colors and with 이렇다, 그렇다 and 저렇다.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
-          "source_sentence": "이 물건은 어떤 모양이에요?",
-          "source_kind": "contextualized practice adapted from the lesson"
+          "answer_form": "No speech-level ending required — enter the target word or grammar form",
+          "source_sentence": "어떤 모양이에요?"
         }
       ],
       "level": "HTSK Unit 1",
-      "topic": "ㅎ irregular and colors",
-      "source_note": "Some previously context-free recall prompts were rewritten as contextualized practice based on this lesson. Rewritten Korean sentences are adapted examples, not verbatim HTSK quotations."
+      "topic": "ㅎ irregular and colors"
     },
     {
       "unit": 1,
@@ -2135,7 +2108,7 @@
           "answer": "후",
           "hint": "Base form: 후",
           "explanation": "Use time words meaning before, after, since and within, and learn indefinite expressions.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "No speech-level ending required — enter the target word or grammar form",
           "source_sentence": "수업 후에 복습해요."
         },
         {
@@ -2144,7 +2117,7 @@
           "answer": "누구든지",
           "hint": "Base form: 누구",
           "explanation": "Use time words meaning before, after, since and within, and learn indefinite expressions.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Informal/plain conversational form (해체/한다체)",
           "source_sentence": "누구든지 올 수 있어요."
         },
         {
@@ -2153,7 +2126,7 @@
           "answer": "한 시간 이내",
           "hint": "Base form: 이내",
           "explanation": "Use time words meaning before, after, since and within, and learn indefinite expressions.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "No speech-level ending required — enter the target word or grammar form",
           "source_sentence": "한 시간 이내에 끝나요."
         },
         {
@@ -2162,7 +2135,7 @@
           "answer": "전에",
           "hint": "Base form: 전",
           "explanation": "Use time words meaning before, after, since and within, and learn indefinite expressions.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "No speech-level ending required — enter the target word or grammar form",
           "source_sentence": "회의 전에 도착했어요."
         },
         {
@@ -2171,7 +2144,7 @@
           "answer": "한 달 이내",
           "hint": "Base form: 이내",
           "explanation": "Use time words meaning before, after, since and within, and learn indefinite expressions.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "No speech-level ending required — enter the target word or grammar form",
           "source_sentence": "한 달 이내에 끝낼 거예요."
         }
       ],
