@@ -492,6 +492,8 @@ st.markdown("""
     .review-result-chip.is-retry {color:#80512f; background:#fff5e8; border-color:#f0d2aa;}
     .review-retry-hint {margin:8px auto 12px; padding:9px 13px; max-width:760px; border:1px solid #edc4dc; border-radius:14px; background:#fff5fa; color:#654b78; text-align:center; line-height:1.5;}
     .answer-form-note {margin-top:7px; color:#886d91; font-size:.9rem; line-height:1.4; text-align:center;}
+    .grammar-review-note {width:min(100%, 760px); box-sizing:border-box; margin:4px auto 10px; padding:0 12px; color:#886d91; font-size:.9rem; line-height:1.5; text-align:center;}
+    .grammar-review-cue {width:min(100%, 760px); box-sizing:border-box; margin:2px auto 10px; padding:8px 12px; color:#654b78; font-size:1rem; line-height:1.55; text-align:center;}
     .inline-answer-slot {display:inline-block; box-sizing:border-box; vertical-align:baseline; width:1em; min-width:1em; min-height:1.15em; text-align:left; white-space:pre;}
     .inline-answer-slot > .inline-answer-element {display:inline-flex !important; align-items:baseline; width:auto !important; min-width:0 !important; margin:0 !important; padding:0 !important; vertical-align:baseline;}
     .inline-answer-element[data-testid="stTextInput"], .inline-answer-element[data-baseweb="base-input"] {display:inline-flex !important; align-items:baseline !important; width:auto !important; min-width:0 !important; margin:0 !important; padding:0 !important; vertical-align:baseline !important;}
@@ -4285,21 +4287,21 @@ def render_card(card):
     cue_spans = re.findall(r'<span class="grammar-target">(.*?)</span>', translation_html)
     if hint_stage == 0 and cue_spans:
         cue_html = " · ".join(cue_spans)
-        st.markdown(f'<div class="review-translation"><b>Meaning cue</b><br>{cue_html}</div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="grammar-review-cue"><b>Meaning cue</b><br>{cue_html}</div>', unsafe_allow_html=True)
         hint_button_label, next_hint_stage = "Show full translation", 1
     elif hint_stage == 0:
-        st.caption("No short meaning cue is set for this card; the full translation is shown as your first hint.")
-        st.markdown(f'<div class="review-translation">{translation_html}</div>', unsafe_allow_html=True)
+        st.markdown('<div class="grammar-review-note">No short meaning cue is set for this card; the full translation is shown as your first hint.</div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="grammar-review-cue">{translation_html}</div>', unsafe_allow_html=True)
         hint_button_label, next_hint_stage = "Show grammar hint", 2
     elif hint_stage == 1:
-        st.markdown(f'<div class="review-translation">{translation_html}</div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="grammar-review-cue">{translation_html}</div>', unsafe_allow_html=True)
         hint_button_label, next_hint_stage = "Show grammar hint", 2
     elif hint_stage == 2:
         st.markdown("**Grammar hint**")
         st.write(card["explanation"] or "No grammar explanation is available for this card.")
         hint_button_label, next_hint_stage = "Show translation + grammar hint", 3
     else:
-        st.markdown(f'<div class="review-translation">{translation_html}</div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="grammar-review-cue">{translation_html}</div>', unsafe_allow_html=True)
         st.markdown("**Grammar hint**")
         st.write(card["explanation"] or "No grammar explanation is available for this card.")
         hint_button_label, next_hint_stage = "Restart hints", 0
@@ -4309,7 +4311,7 @@ def render_card(card):
             st.rerun(scope="fragment")
         st.rerun()
     speech_level = speech_level_from_expected_answer(card)
-    st.caption(f"Required form / speech level · {speech_level}")
+    st.markdown(f'<div class="grammar-review-note">Required form / speech level · {escape(str(speech_level))}</div>', unsafe_allow_html=True)
     related_patterns = [
         value.strip() for value in str(card.get("related_grammar", "") or "").split("\n")
         if value.strip()

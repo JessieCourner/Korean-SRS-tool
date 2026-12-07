@@ -10,3 +10,5 @@ Archive: `Mochi_Hangul_Grammar_Verified_Fixed_2026-12-07.zip`
 - Python compilation passed. The archive includes the expected speech-level, similar-grammar and near-miss review helpers.
 
 This verification checks packaging, internal consistency and Python syntax. It does not claim that a live Streamlit deployment or remote database was exercised.
+
+- Review-card layout update: meaning cues, translations and required-form/speech-level notes are centered directly below the Korean sentence.
