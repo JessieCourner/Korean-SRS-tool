@@ -1130,6 +1130,8 @@ def init_db():
         flexible_grammar_span TEXT DEFAULT '',
         free_word_span TEXT DEFAULT '',
         related_grammar TEXT DEFAULT '',
+        grammar_contrast TEXT DEFAULT '',
+        speech_level_override TEXT DEFAULT '',
         show_base_form INTEGER NOT NULL DEFAULT 1
     );
     CREATE TABLE IF NOT EXISTS reviews (
@@ -1199,7 +1201,7 @@ def init_db():
             c.execute("ALTER TABLE cards ADD COLUMN answer_form TEXT DEFAULT ''")
         if "seed_index" not in card_columns:
             c.execute("ALTER TABLE cards ADD COLUMN seed_index INTEGER")
-        for column, definition in {"blank_text":"TEXT DEFAULT ''", "english_highlight":"TEXT DEFAULT ''", "free_grammar_variants":"TEXT DEFAULT '[]'", "noun_ending_rule":"TEXT DEFAULT ''", "flexible_grammar_span":"TEXT DEFAULT ''", "free_word_span":"TEXT DEFAULT ''", "related_grammar":"TEXT DEFAULT ''", "show_base_form":"INTEGER NOT NULL DEFAULT 1"}.items():
+        for column, definition in {"blank_text":"TEXT DEFAULT ''", "english_highlight":"TEXT DEFAULT ''", "free_grammar_variants":"TEXT DEFAULT '[]'", "noun_ending_rule":"TEXT DEFAULT ''", "flexible_grammar_span":"TEXT DEFAULT ''", "free_word_span":"TEXT DEFAULT ''", "related_grammar":"TEXT DEFAULT ''", "grammar_contrast":"TEXT DEFAULT ''", "speech_level_override":"TEXT DEFAULT ''", "show_base_form":"INTEGER NOT NULL DEFAULT 1"}.items():
             if column not in card_columns:
                 c.execute(f"ALTER TABLE cards ADD COLUMN {column} {definition}")
         review_columns = postgres_columns("reviews")
@@ -1213,7 +1215,7 @@ def init_db():
             c.execute("ALTER TABLE cards ADD COLUMN answer_form TEXT DEFAULT ''")
         if "seed_index" not in card_columns:
             c.execute("ALTER TABLE cards ADD COLUMN seed_index INTEGER")
-        for column, definition in {"blank_text":"TEXT DEFAULT ''", "english_highlight":"TEXT DEFAULT ''", "free_grammar_variants":"TEXT DEFAULT '[]'", "noun_ending_rule":"TEXT DEFAULT ''", "flexible_grammar_span":"TEXT DEFAULT ''", "free_word_span":"TEXT DEFAULT ''", "related_grammar":"TEXT DEFAULT ''", "show_base_form":"INTEGER NOT NULL DEFAULT 1"}.items():
+        for column, definition in {"blank_text":"TEXT DEFAULT ''", "english_highlight":"TEXT DEFAULT ''", "free_grammar_variants":"TEXT DEFAULT '[]'", "noun_ending_rule":"TEXT DEFAULT ''", "flexible_grammar_span":"TEXT DEFAULT ''", "free_word_span":"TEXT DEFAULT ''", "related_grammar":"TEXT DEFAULT ''", "grammar_contrast":"TEXT DEFAULT ''", "speech_level_override":"TEXT DEFAULT ''", "show_base_form":"INTEGER NOT NULL DEFAULT 1"}.items():
             if column not in card_columns:
                 c.execute(f"ALTER TABLE cards ADD COLUMN {column} {definition}")
         for column, definition in review_migrations.items():
@@ -1261,10 +1263,11 @@ def import_seed_once():
         lesson_id = cur.lastrowid
         for seed_index, card in enumerate(lesson["cards"], start=1):
             card_id = c.execute("""
-                INSERT INTO cards(lesson_id,prompt,translation,answer,hint,explanation,answer_form,seed_index)
-                VALUES(?,?,?,?,?,?,?,?)
+                INSERT INTO cards(lesson_id,prompt,translation,answer,hint,explanation,answer_form,seed_index,related_grammar,grammar_contrast)
+                VALUES(?,?,?,?,?,?,?,?,?,?)
             """, (lesson_id, card["prompt"], card["translation"], card["answer"],
-                  card["hint"], card["explanation"], card.get("answer_form", ""), seed_index)).lastrowid
+                  card["hint"], card["explanation"], card.get("answer_form", ""), seed_index,
+                  card.get("related_grammar", ""), card.get("grammar_contrast", ""))).lastrowid
             c.execute("INSERT INTO reviews(card_id) VALUES(?)", (card_id,))
     c.commit()
     c.close()
@@ -1306,10 +1309,11 @@ def import_extended_seeds():
                       lesson["explanation"], lesson["source_url"], "available")).lastrowid
             for seed_index, card in enumerate(lesson.get("cards", []), start=1):
                 card_id = c.execute("""
-                    INSERT INTO cards(lesson_id,prompt,translation,answer,hint,explanation,answer_form,seed_index)
-                    VALUES(?,?,?,?,?,?,?,?)
+                    INSERT INTO cards(lesson_id,prompt,translation,answer,hint,explanation,answer_form,seed_index,related_grammar,grammar_contrast)
+                    VALUES(?,?,?,?,?,?,?,?,?,?)
                 """, (lesson_id, card["prompt"], card["translation"], card["answer"],
-                      card["hint"], card["explanation"], card.get("answer_form", ""), seed_index)).lastrowid
+                      card["hint"], card["explanation"], card.get("answer_form", ""), seed_index,
+                      card.get("related_grammar", ""), card.get("grammar_contrast", ""))).lastrowid
                 c.execute("INSERT INTO reviews(card_id) VALUES(?)", (card_id,))
             # Keep each lesson's write short so a cancelled browser request
             # cannot hold the unique lesson index for the entire course.
@@ -1413,6 +1417,8 @@ def sync_seed_card_content():
                     card["hint"],
                     card["explanation"],
                     card.get("answer_form", ""),
+                    card.get("related_grammar", ""),
+                    card.get("grammar_contrast", ""),
                 )
                 if old_row is not None:
                     c.execute(
@@ -1428,16 +1434,18 @@ def sync_seed_card_content():
                     )
                     c.execute(
                         """UPDATE cards
-                           SET seed_index=?, prompt=?, translation=?, answer=?, hint=?, explanation=?, answer_form=?
+                           SET seed_index=?, prompt=?, translation=?, answer=?, hint=?, explanation=?, answer_form=?,
+                               related_grammar=CASE WHEN COALESCE(related_grammar,'')='' THEN ? ELSE related_grammar END,
+                               grammar_contrast=CASE WHEN COALESCE(grammar_contrast,'')='' THEN ? ELSE grammar_contrast END
                            WHERE id=?""",
                         (seed_index, *values, old_row["id"]),
                     )
                 else:
                     card_id = c.execute(
                         """INSERT INTO cards
-                           (lesson_id,prompt,translation,answer,hint,explanation,answer_form,seed_index)
-                           VALUES(?,?,?,?,?,?,?,?)""",
-                        (lesson["id"], *values, seed_index),
+                           (lesson_id,prompt,translation,answer,hint,explanation,answer_form,seed_index,related_grammar,grammar_contrast)
+                           VALUES(?,?,?,?,?,?,?,?,?,?)""",
+                        (lesson["id"], *values[:6], seed_index, *values[6:]),
                     ).lastrowid
                     c.execute(
                         "INSERT OR IGNORE INTO reviews(card_id) VALUES(?)",
@@ -2556,36 +2564,101 @@ def answer_diff_markup(user_answer, correct_answer, lexical_hint=""):
 
 
 def highlight_grammar_translation(translation, pattern):
-    """Highlight the English meaning cue for common HTSK grammar points.
+    """Highlight a short English meaning cue for a grammar review card.
 
-    The Korean blank remains the authoritative answer.  This only marks the
-    corresponding English meaning cue when the translation contains one;
-    it never colors the whole translation as a false answer hint.
+    Pattern matching ignores spaces while preserving the literal Korean labels,
+    including parentheses such as (으), so a cue is not silently lost because
+    a regex interpreted the label as syntax.
     """
     safe = escape(str(translation or ""))
-    p = str(pattern or "")
-    cue_patterns = [
-        (r"것 같다|듯하다|나 봐|는가 보다", r"\b(?:probably|likely|seem\w*|appear\w*|look\w*|think|guess)\b"),
-        (r"못|수 없다", r"\b(?:cannot|can't|couldn't|unable|not able)\b"),
-        (r"않다|안", r"\b(?:not|never|no|won't|wouldn't|don't|doesn't|didn't|isn't|aren't)\b"),
-        (r"고 싶다", r"\b(?:want\w*|would like|wish\w*)\b"),
-        (r"아/어야|필요가 있다", r"\b(?:must|have to|need to|required to)\b"),
-        (r"(으)ㄹ 수 있다", r"\b(?:can|could|be able to)\b"),
-        (r"지만|(으)나|는데", r"\b(?:but|although|though|while)\b"),
-        (r"때문에|기에|길래|바람에", r"\b(?:because|since|due to)\b"),
-        (r"(으)면|다면", r"\b(?:if|when)\b"),
-        (r"(으)ㄹ 때", r"\b(?:when|while)\b"),
-        (r"자마자", r"\b(?:as soon as|immediately)\b"),
-        (r"기로 하다", r"\b(?:decide\w*|plan\w*)\b"),
-        (r"고 있다", r"\b(?:is|are|am)\s+\w+ing\b"),
-        (r"아/어 보다|아/어 봤", r"\b(?:try|tried|experience)\w*\b"),
-        (r"아/어도 되다", r"\b(?:may|can|be allowed to)\b"),
-        (r"지 마세요", r"\b(?:don't|do not|must not)\b"),
-        (r"(으)려고", r"\b(?:in order to|intend\w*|plan\w*)\b"),
+    p = re.sub(r"\s+", "", str(pattern or ""))
+    cue_rules = [
+        (("~ㄴ/은/는데다가", "는데다가"), r"\b(?:not only|in addition|on top of that|also)\b"),
+        (("바:prior-statement",), r"\b(?:as previously mentioned|according to|as stated|as announced|as specified|just as)\b"),
+        (("바:opportunity", "바:prior-statement"), r"\b(?:might as well|rather than|if we(?:'re| are) going to)\b"),
+        (("~(으)리라고", "~리라고"), r"\b(?:I think|I thought|I believe|predict|will|would)\b"),
+        (("~(으)려니", "~려니"), r"\b(?:figuring(?:\s+[a-z]+){0,2}|assuming|assume|assumed|I figured)\b"),
+        (("~ㄹ/을걸그랬다",), r"\b(?:should have|wish I had|regret)\b"),
+        (("~고서야",), r"\b(?:only after|not until)\b"),
+        (("~마저", "~조차"), r"\beven\b"),
+        (("~(이)나마", "~이나마"), r"\bat least\b"),
+        (("~치고",), r"\b(?:for a|for an|considering)\b"),
+        (("~려다가",), r"\b(?:was about to|were about to|tried to)\b"),
+        (("~고말았다", "~고말겠다", "~고야말겠다"), r"\b(?:ended up|end up|eventually)\b"),
+        (("~ㄹ/을것같다", "~듯하다", "~나보다", "~는가보다"), r"\b(?:probably|likely|seem\w*|appear\w*|look\w*|think|guess|might)\b"),
+        (("~같이보이다", "~처럼보이다"), r"\b(?:look like|looks like|look as if|looks as if)\b"),
+        (("~아/어보이다",), r"\b(?:look\w*|seem\w*|appear\w*)\b"),
+        (("~아/어서", "~기때문에", "~기에", "~길래", "~는바람에", "~(으)니까"), r"\b(?:because|since|due to|as a result|so)\b"),
+        (("~세요", "~지마세요", "~(으)십시오"), r"\b(?:please|do not|don[’']t|must not|should not)\b"),
+        (("~아/어주다",), r"\b(?:for me|for us|for him|for her|for them|as a favor|please)\b"),
+        (("~ㄹ/을때",), r"\b(?:when|while|during|whenever)\b"),
+        (("~(으)면", "~ㄴ/는다면", "~더라도", "~아/어야"), r"\b(?:if|only if|whenever|even if|even though|regardless of|regardless of if)\b"),
+        (("~자", "~(으)ㅂ시다", "~ㄹ래요"), r"\b(?:let[’']s|shall we|how about)\b"),
+        (("~고싶다",), r"\b(?:want to|would like to|wish to)\b"),
+        (("~았/었어야하다",), r"\b(?:should have|had to|was supposed to|need to)\b"),
+        (("~(으)로서",), r"\b(?:as (?:a|an|the)|in the role of|in one's capacity as)\b"),
+        (("~(으)로써",), r"\b(?:by means of|by using|through|using|with)\b"),
+        (("~ㄴ/는다니", "~다니", "~(이)라니"), r"\b(?:really|no way|you'?re .*\?|what a surprise|surprising)\b"),
+        (("~ㄹ/을걸요", "~ㄹ/을걸(요)"), r"\b(?:probably|I bet|I suppose|I guess)\b"),
+        (("~지뭐",), r"\b(?:I guess|I suppose|nothing I can do|have to accept)\b"),
+        (("~란",), r"\b(?:refers to|means|called|what .* is)\b"),
+        (("~(으)ㄹ수있다", "~(으)ㄹ수있다/없다", "~(으)ㄹ수없다"), r"\b(?:can|could|cannot|can't|unable|be able to)\b"),
+        (("~아/어야하다", "~ㄹ필요가있다", "~아/어야되다"), r"\b(?:must|have to|need to|necessity|required to)\b"),
+        (("~지만", "~(으)나", "~는데"), r"\b(?:but|although|though|while)\b"),
+        (("~아/어도", "~(이)라도", "~(으)나마"), r"\b(?:even if|even though|regardless of if|regardless of|at least)\b"),
+        (("~아/어도되다", "~았/었어도되다"), r"\b(?:may|can|allowed to|be allowed to|permission|could have|don[’']t need to|do not need to)\b"),
+        (("~ㄹ/을예정", "계획이다", "준비가되다"), r"\b(?:plan|planned|planning|scheduled|intend|prepared)\w*\b"),
+        (("~기도하다",), r"\b(?:also|sometimes|both)\b"),
+        (("~다고하다", "~냐고", "~자고", "~(이)라고하다"), r"\b(?:said|asked|told|according to)\b"),
+        (("~(으)라고하다",), r"\b(?:told|ordered|instructed|asked)\b"),
+        (("~(이)나", "~거나"), r"\b(?:or|either|whether)\b"),
+        (("~았/었으면좋겠다", "바라다"), r"\b(?:hope|wish|would like)\w*\b"),
+        (("~(으)면서",), r"\b(?:while|at the same time|simultaneously)\b"),
+        (("~(으)ㄹ지", "~는지"), r"\b(?:whether|if|wonder)\b"),
+        (("~곤하다",), r"\b(?:usually|used to|often|would)\b"),
+        (("~처럼", "~는듯이", "~듯이"), r"\b(?:like|as if|as though)\b"),
+        (("~(으)로써",), r"\b(?:by means of|through|using)\b"),
+        (("~(으)로서",), r"\b(?:as a|in the role of|in one's capacity as)\b"),
+        (("~밖에", "~수밖에없다"), r"\b(?:only|nothing but|cannot help but|have no choice but)\b"),
+        (("~뿐", "~뿐만아니라"), r"\b(?:only|not only|as well as)\b"),
+        (("~(으)ㄹ수록",), r"\b(?:the more|increasingly)\b"),
+        (("~아/어놓다",), r"\b(?:in advance|ahead of time|kept|left)\b"),
+        (("~(으)ㄹ뻔하다",), r"\b(?:almost|nearly)\b"),
+        (("하필",), r"\b(?:unfortunately|of all things|at the worst possible)\b"),
+        (("어쩐지",), r"\b(?:no wonder|as expected|somehow)\b"),
+        (("~(으)ㄹ만하다", "가치가있다"), r"\b(?:worth|deserve|good enough)\b"),
+        (("~(으)ㄹ리가없다",), r"\b(?:no way|impossible|cannot possibly)\b"),
+        (("~아/어야말이지",), r"\b(?:have to|must|if only)\b"),
+        (("~(이)야말로",), r"\b(?:precisely|truly|exactly|the very)\b"),
+        (("~(으)ㄹ까말까",), r"\b(?:whether to|can't decide|undecided)\b"),
+        (("~(으)ㄹ락말락",), r"\b(?:on the verge|almost|about to)\b"),
+        (("~은/는커녕",), r"\b(?:let alone|far from|not to mention)\b"),
+        (("~답다",), r"\b(?:characteristic of|worthy of|like a)\b"),
+        (("~롭다",), r"\b(?:full of|having the quality|characterized by)\b"),
+        (("제~회", "제~차"), r"\b(?:first|second|third|edition|round|time)\b"),
+        (("~기그지없다",), r"\b(?:extremely|utterly|incredibly|beyond description)\b"),
+        (("겸",), r"\b(?:as well as|while also|both)\b"),
+        (("~ㄴ/은셈이다",), r"\b(?:amounts to|effectively|it is as if|can be considered)\b"),
+        (("~는둥마는둥",), r"\b(?:halfheartedly|barely|without focus)\b"),
+        (("~(으)렴",), r"\b(?:please|go ahead|softly)\b"),
+        (("~(으)ㄹ까봐",), r"\b(?:afraid|worried|for fear|in case)\b"),
+        (("~(으)ㄹ걸요",), r"\b(?:probably|I bet|I suppose|I guess)\b"),
+        (("~다보면", "~다보니"), r"\b(?:as you continue|after doing|as a result)\b"),
+        (("~아/어보니까",), r"\b(?:after trying|when I tried|I found|I realized)\b"),
+        (("~는김에", "~는길"), r"\b(?:while|on the way|taking the opportunity)\b"),
+        (("~은/는채로",), r"\b(?:while still|with .* still)\b"),
+        (("~(으)ㄴ/은/는말이다",), r"\b(?:I mean|the thing is|as I said)\b"),
+        (("~(으)ㄴ/은/는데다가",), r"\b(?:not only|in addition|on top of that)\b"),
     ]
-    for pattern_re, cue_re in cue_patterns:
-        if re.search(pattern_re, p, re.IGNORECASE):
-            return re.sub(cue_re, lambda m: f'<span class="grammar-target">{m.group(0)}</span>', safe, count=1, flags=re.IGNORECASE)
+    for markers, cue_re in cue_rules:
+        if not any(re.sub(r"\s+", "", marker) in p for marker in markers):
+            continue
+        match = re.search(cue_re, str(translation or ""), re.IGNORECASE)
+        if match:
+            phrase = re.escape(match.group(0))
+            return re.sub(r"(?<![\w])(" + phrase + r")(?![\w])",
+                          lambda m: f'<span class="grammar-target">{m.group(1)}</span>',
+                          safe, count=1, flags=re.IGNORECASE)
     return safe
 
 
@@ -2610,9 +2683,23 @@ def highlight_explicit_english(translation, phrase):
 
 
 def card_accepted_answers(card):
-    """Return the canonical answer; grammar review does not accept free spans."""
+    """Return the canonical answer and explicitly curated exact alternatives."""
     value = card.get("answer", "") if hasattr(card, "get") else card["answer"]
-    return [normalize(value)] if normalize(value) else []
+    accepted = [normalize(value)] if normalize(value) else []
+    raw = card.get("free_grammar_variants", "[]") if hasattr(card, "get") else card["free_grammar_variants"]
+    if isinstance(raw, (list, tuple, set)):
+        variants = raw
+    else:
+        try:
+            parsed = json.loads(str(raw or "[]"))
+            variants = parsed if isinstance(parsed, list) else str(raw or "").splitlines()
+        except (json.JSONDecodeError, TypeError):
+            variants = str(raw or "").splitlines()
+    for variant in variants:
+        candidate = normalize(str(variant or ""))
+        if candidate and candidate.casefold() not in {item.casefold() for item in accepted}:
+            accepted.append(candidate)
+    return accepted
 
 
 def matches_flexible_grammar_span(entered, expected, span, allow_empty=False):
@@ -2670,18 +2757,105 @@ def inferred_answer_form(card):
 
 
 def explain_required_answer_form(card):
-    """Turn seed register labels into a direct instruction to the learner."""
-    raw = inferred_answer_form(card)
-    lowered = raw.lower()
-    if "informal polite" in lowered or "해요체" in raw:
-        return "Use polite conversational speech (해요체; typically an -아요/-어요 ending)."
-    if "formal polite" in lowered or "합니다체" in raw or "하십시오체" in raw:
-        return "Use formal polite speech (하십시오체; typically an -습니다/-ㅂ니다 ending)."
-    if "plain conversational" in lowered or "해체" in raw:
-        return "Use casual/plain speech (해체; omit 요 and use the requested plain ending)."
-    if not raw or "no speech-level ending required" in lowered:
-        return "No speech level is specified for this blank; enter the requested grammar or word form that fits the sentence."
-    return raw
+    """Compatibility wrapper; the expected surface and blank position are authoritative."""
+    return speech_level_from_expected_answer(card)
+
+
+SPEECH_LEVEL_OVERRIDE_LABELS = {
+    "polite": "Polite conversational speech (해요체)",
+    "formal": "Formal polite speech (하십시오체/합쇼체)",
+    "plain_declarative": "Plain declarative speech (해라체; non-polite -다 form)",
+    "casual": "Casual conversational speech (해체; non-polite ending)",
+    "non_polite": "Non-polite conversational or plain ending (not 해요체)",
+    "none": "No sentence-final speech level is encoded in this blank",
+}
+
+
+def speech_level_from_expected_answer(card):
+    """Describe only the speech level encoded by the actual answer surface.
+
+    Seed labels can become stale when an answer is edited. Prefer the visible
+    Korean form, and say explicitly when the blank does not contain enough
+    sentence-final material to determine a level.
+    """
+    getter = card.get if hasattr(card, "get") else lambda key, default=None: card[key] if key in card.keys() else default
+    override = str(getter("speech_level_override", "") or "").strip()
+    if override in SPEECH_LEVEL_OVERRIDE_LABELS:
+        return SPEECH_LEVEL_OVERRIDE_LABELS[override]
+    answer = normalize(str(getter("answer", "") or ""))
+    seeded_form = str(getter("answer_form", "") or "").strip()
+    # These forms carry an important literary/discourse instruction even when
+    # the blank is embedded before the sentence continues.
+    if seeded_form.startswith((
+        "Literary/formal connective ~",
+        "Formal/literary embedded prediction",
+        "Embedded assumption;",
+    )):
+        return seeded_form
+    prompt = str(getter("prompt", "") or "")
+    suffix = prompt.split("___", 1)[1] if "___" in prompt else ""
+    # Register belongs to the sentence-final ending. If more Korean text comes
+    # after the blank, the answer's last syllable may be a connective or modifier.
+    if re.sub(r"[\s.!?。！？\"'”’»）)\]]+", "", suffix):
+        return "Not specified here; the blank is followed by more sentence text"
+    return classify_korean_sentence_ending(answer)
+
+
+def classify_korean_sentence_ending(answer):
+    """Classify an actual Korean sentence ending, avoiding connective -니까."""
+    value = normalize(str(answer or ""))
+    value = re.sub(r"[.!?。！？\"'”’»）)\]]+$", "", value).strip()
+    if not value:
+        return "No sentence-final speech level is encoded in this blank"
+    # 합니다/됩니다/갑니다 and 합니다?/갑니까? use ㅂ니다/ㅂ니까
+    # orthographically as a final ㅂ in the syllable immediately before 니다/니까.
+    prior = value[-3] if len(value) >= 3 else ""
+    prior_has_b = False
+    if prior and 0xAC00 <= ord(prior) <= 0xD7A3:
+        prior_has_b = (ord(prior) - 0xAC00) % 28 == 17
+    if value.endswith(("습니다", "습니까", "십시오", "으십시오")):
+        return "Formal polite speech (하십시오체/합니다체)"
+    if value.endswith("니다") and prior_has_b:
+        return "Formal polite speech (하십시오체/합니다체)"
+    if value.endswith("니까") and prior_has_b:
+        return "Formal polite speech (하십시오체/합니다체)"
+    if value.endswith("시다") and prior_has_b:
+        return "Formal polite suggestion (-(으)ㅂ시다/합쇼체)"
+    if value.endswith(("어요", "아요", "여요", "예요", "이에요", "세요", "네요", "군요", "죠", "까요", "요")):
+        return "Polite conversational speech (해요체)"
+    # A single syllable such as 가 can be a lexical answer (or a kana
+    # composition exercise), so it is not enough evidence for speech level.
+    if len(value) <= 1:
+        return "No sentence-final speech level is encoded in this blank"
+    # Connective endings are not sentence-level speech styles, even when a
+    # prompt happens to end at that clause boundary.
+    if value.endswith(("다니까", "는다니까", "ㄴ다니까")):
+        return "Non-polite conversational or plain ending (not 해요체)"
+    if value.endswith(("니까", "으니까", "지만", "는데", "은데", "ㄴ데", "고", "아서", "어서", "여서", "면서", "으며", "거나", "려고", "으려고", "면", "으면", "도록", "자마자", "라고", "다고", "는지", "을지", "ㄹ지")):
+        return "No sentence-final speech level is encoded in this blank"
+    if value.endswith(("는다", "ㄴ다", "다")):
+        return "Plain declarative speech (해라체; non-polite -다 form)"
+    if value.endswith("자"):
+        return "Plain suggestion ending (-자; non-polite)"
+    # These forms are non-polite sentence endings, but they do not all belong
+    # to the same Korean speech level; keep the label broad instead of equating
+    # 해체 with 해라체. A final 지 alone remains ambiguous (e.g. 어쩐지).
+    if value.endswith(("냐", "니", "나", "네", "어", "아", "여", "해", "가", "와", "야", "마", "돼", "써", "구나", "거든", "더라", "던가", "던데", "잖아", "말이지", "말이야", "지 뭐", "나 봐", "나봐", "까", "래", "렴", "으렴", "어라", "아라")):
+        return "Non-polite conversational or plain ending (not 해요체)"
+    if value.endswith("지") and value not in {"어쩐지", "왠지"}:
+        return "Non-polite conversational or plain ending (not 해요체)"
+    if value.endswith("걸") and len(value) >= 2:
+        prior_to_geol = value[-2]
+        if 0xAC00 <= ord(prior_to_geol) <= 0xD7A3 and (ord(prior_to_geol) - 0xAC00) % 28 == 8:
+            return "Non-polite conversational or plain ending (not 해요체)"
+    return "No sentence-final speech level is encoded in this blank"
+
+
+def grammar_contrast_text(card):
+    """Return the editor-authored contrast note without inventing a rule."""
+    if hasattr(card, "get"):
+        return str(card.get("grammar_contrast", "") or "").strip()
+    return str(card["grammar_contrast"] if "grammar_contrast" in card.keys() else "").strip()
 
 
 # The lesson guide is stored directly on each lesson record in the unit seed
@@ -2693,7 +2867,6 @@ def explain_required_answer_form(card):
 def load_htsk_guides(_seed_signature):
     """Load and validate HTSK guide fields embedded in the lesson seeds."""
     guides = {}
-    source_validation_warnings = []
     for seed_path in [SEED_PATH, *EXTENDED_SEED_PATHS]:
         if not seed_path.exists():
             raise FileNotFoundError(
@@ -2747,11 +2920,8 @@ def load_htsk_guides(_seed_signature):
                     built = re.sub(r"[.!?。！？]+$", "", built)
                     expected_sentence = re.sub(r"[.!?。！？]+$", "", expected_sentence)
                     if built != expected_sentence:
-                        # Keep a bad source example from preventing the entire app
-                        # from starting. The card remains usable, and the issue is
-                        # surfaced below so the seed can be corrected explicitly.
-                        source_validation_warnings.append(
-                            f"Lesson {number}, card {card_index}: source sentence does not match prompt + answer."
+                        raise ValueError(
+                            f"Lesson {number} card {card_index} does not reconstruct its source sentence."
                         )
             source_sentences = [
                 normalize(card.get("source_sentence", ""))
@@ -2785,7 +2955,7 @@ def load_htsk_guides(_seed_signature):
             required = ("source_url", "meaning", "when_to_use", "how_to_build", "examples")
             if any(not guide.get(field) for field in required):
                 raise ValueError(f"HTSK guide for lesson {number} is incomplete.")
-    return guides, source_validation_warnings
+    return guides
 
 
 def htsk_seed_signature():
@@ -2799,13 +2969,7 @@ def htsk_seed_signature():
     return tuple(signature)
 
 
-HTSK_GUIDES, HTSK_SOURCE_VALIDATION_WARNINGS = load_htsk_guides(htsk_seed_signature())
-if HTSK_SOURCE_VALIDATION_WARNINGS:
-    st.warning(
-        "Some HTSK example cards need a source check. The app is available, but those examples should be reviewed: "
-        + "; ".join(HTSK_SOURCE_VALIDATION_WARNINGS[:8])
-        + ("; …" if len(HTSK_SOURCE_VALIDATION_WARNINGS) > 8 else "")
-    )
+HTSK_GUIDES = load_htsk_guides(htsk_seed_signature())
 
 
 def lesson_guide(lesson):
@@ -2934,10 +3098,17 @@ def check_answer(card_id, answer_key):
             detect_speech_level_nearmiss(entered, expected, context.get("answer_form", ""))
             or detect_grammar_nearmiss(entered, expected, context.get("pattern", ""))
         )
+        if feedback and "related grammar form" in feedback.lower():
+            contrast = grammar_contrast_text(card) or grammar_contrast_for_pattern(context.get("pattern", ""))
+            if contrast:
+                feedback += " " + contrast
         if not feedback and card.get("related_grammar"):
             similar = [x for x in str(card["related_grammar"]).split("\n") if x.strip()]
             if similar:
-                feedback = "This answer is incorrect. Related grammar patterns for comparison: " + ", ".join(similar)
+                feedback = "This construction is related, but the card requires a different grammar pattern. Compare: " + ", ".join(similar)
+                contrast = str(card.get("grammar_contrast", "") or "").strip()
+                if contrast:
+                    feedback += " — " + contrast
         if feedback:
             st.session_state["result_feedback"] = feedback
         else:
@@ -2960,6 +3131,29 @@ def check_answer(card_id, answer_key):
 
 def detect_speech_level_nearmiss(entered, expected, required):
     """Recognize the same Korean stem with a different polite/plain ending."""
+    expected_level_text = str(required or "").strip()
+    if not expected_level_text.startswith(("Formal polite", "Polite conversational", "Plain declarative", "Plain suggestion", "Casual conversational", "Non-polite conversational", "No sentence-final", "Not specified")):
+        expected_level_text = classify_korean_sentence_ending(expected)
+    submitted_level_text = classify_korean_sentence_ending(entered)
+    if expected_level_text.startswith("No sentence-final") or expected_level_text.startswith("Not specified"):
+        return ""
+    if submitted_level_text.startswith("No sentence-final") or submitted_level_text.startswith("Not specified"):
+        return ""
+
+    def level_name(value):
+        if value.startswith(("Formal polite", "Formal polite suggestion")):
+            return "formal polite"
+        if value.startswith("Polite conversational"):
+            return "informal polite"
+        if value.startswith(("Plain declarative", "Plain suggestion", "Casual conversational", "Non-polite conversational")):
+            return "non-polite"
+        return ""
+
+    expected_kind = level_name(expected_level_text)
+    submitted_kind = level_name(submitted_level_text)
+    if not expected_kind or not submitted_kind or expected_kind == submitted_kind:
+        return ""
+
     def remove_b_final(value):
         if not value: return value
         last = value[-1]
@@ -2978,22 +3172,27 @@ def detect_speech_level_nearmiss(entered, expected, required):
 
     def stem_level(value):
         value = re.sub(r"[\s.!?]+$", "", value)
-        formal = [("습니다", "formal polite"), ("습니까", "formal polite question"),
-                  ("니다", "formal polite"), ("니까", "formal polite question")]
-        for ending, level in formal:
-            if value.endswith(ending):
-                stem = value[:-len(ending)]
-                if ending in ("니다", "니까"):
-                    stem = remove_b_final(stem)
-                return stem, level
-        if value.endswith(("어요", "아요", "여요", "예요", "이에요")):
-            return value[:-2], "informal polite"
-        if value.endswith("요"):
-            return value[:-1], "informal polite"
-        if value.endswith(("는다", "ㄴ다")):
-            return value[:-2], "plain/casual"
-        if value.endswith(("다", "어", "아", "여")):
-            return remove_n_final(value[:-1]), "plain/casual"
+        kind = level_name(classify_korean_sentence_ending(value))
+        if kind == "formal polite":
+            for ending in ("으십시오", "십시오", "십시다", "읍시다", "습니다", "습니까", "니다", "니까", "시다"):
+                if value.endswith(ending):
+                    stem = value[:-len(ending)]
+                    if ending in ("니다", "니까", "시다"):
+                        stem = remove_b_final(stem)
+                    return stem, kind
+        if kind == "informal polite":
+            for ending in ("이에요", "예요", "어요", "아요", "여요", "세요", "네요", "군요", "죠", "까요", "요"):
+                if value.endswith(ending):
+                    return value[:-len(ending)], kind
+        if kind == "non-polite":
+            if value.endswith(("는다", "ㄴ다")):
+                return value[:-2], kind
+            for ending in ("말이지", "말이야", "지 뭐", "나 봐", "나봐", "구나", "거든", "더라", "던가", "잖아", "렴", "으렴", "걸", "까", "다", "어", "아", "여", "해", "가", "와", "자", "냐", "니", "지"):
+                if value.endswith(ending):
+                    stem = value[:-len(ending)]
+                    if ending == "다":
+                        stem = remove_n_final(stem)
+                    return stem, kind
         return value, ""
 
     submitted_stem, submitted_level = stem_level(entered)
@@ -3015,11 +3214,8 @@ def detect_speech_level_nearmiss(entered, expected, required):
     same_lexical_stem = bool(
         contracted_stem_forms(submitted_stem) & contracted_stem_forms(expected_stem)
     )
-    if submitted_stem and expected_stem and same_lexical_stem and expected_level:
-        if not submitted_level and submitted_stem == entered:
-            submitted_level = "plain/casual"
-        if submitted_level and submitted_level != expected_level:
-                return f"This answer uses the {submitted_level} ending. The correct answer requires {required or expected_level}."
+    if submitted_stem and expected_stem and same_lexical_stem and submitted_level and submitted_level != expected_level:
+        return f"This answer uses the {submitted_level} ending. The correct answer requires {required or expected_level_text}."
     return ""
 
 
@@ -3036,15 +3232,125 @@ GRAMMAR_NEARMISS_PAIRS = (
     ("~(으)면서", (("~는데", r"는데"),)),
     ("~느라고", (("~는 바람에", r"는\s*바람에"), ("~아/어서", r"(?:아|어|여)서"))),
     ("~는 바람에", (("~느라고", r"느라고"), ("~기 때문에", r"기\s*때문에"))),
+    ("~아/어서", (("~고", r"고$"), ("~(으)니까", r"(?:으)?니까"))),
+    ("~고", (("~아/어서", r"(?:아|어|여)서"), ("~(으)면서", r"(?:으)?면서"))),
+    ("~ㄹ/을 텐데", (("~ㄹ/을 것 같다", r"(?:ㄹ|을)\s*것\s*같"), ("~(으)니까", r"(?:으)?니까"))),
+    ("~나 보다", (("~ㄹ/을 것 같다", r"(?:ㄹ|을)\s*것\s*같"), ("~는가 보다", r"는가\s*봐?"))),
+    ("~같이 보이다", (("~아/어 보이다", r"(?:아|어|여)\s*보이"), ("~처럼 보이다", r"처럼\s*보이"))),
+    ("~아/어 보이다", (("~같이 보이다", r"(?:같이|처럼)\s*보이"),)),
+    ("~(으)ㄹ 줄 알다", (("~(으)ㄹ 수 있다", r"(?:ㄹ|을)\s*수\s*있"),)),
+    ("~(으)ㄹ 수 있다", (("~(으)ㄹ 줄 알다", r"줄\s*알"),)),
+    ("~아/어 있다", (("~고 있다", r"고\s*있"),)),
+    ("~고 있다", (("~아/어 있다", r"(?:아|어|여)\s*있"),)),
+    ("~(으)면 안 되다", (("~아/어도 되다", r"(?:아|어|여)도\s*(?:돼|되)"), ("~아/어서는 안 되다", r"(?:아|어|여)서는\s*안"))),
+    ("~아/어도 되다", (("~(으)면 안 되다", r"(?:면|으면)\s*안\s*되"),)),
+    ("~고서", (("~고서야", r"고서야"), ("~아/어서", r"(?:아|어|여)서"))),
+    ("~고서야", (("~고서", r"고서(?!야)"),)),
+    ("~ㄴ/은/는데다가", (("~고", r"고$"), ("~ㄴ/은/는데", r"(?:는데|은데|ㄴ데)"))),
+    ("~마저", (("~조차", r"조차"), ("~까지", r"까지"))),
+    ("~조차", (("~마저", r"마저"), ("~까지", r"까지"))),
+    ("~밖에", (("~뿐", r"뿐"),)),
+    ("~뿐", (("~밖에", r"밖에"),)),
+    ("~처럼", (("~같이", r"같이"),)),
+    ("~같이", (("~처럼", r"처럼"),)),
+    ("~아/어야 하다", (("~아/어야 되다", r"(?:아|어|여)야\s*되"),)),
+    ("~아/어야 되다", (("~아/어야 하다", r"(?:아|어|여)야\s*하"),)),
 )
+
+
+GRAMMAR_CONTRAST_PAIR_NOTES = {
+    ("~아/어야 하다", "~ㄹ/을 필요가 있다"): "Both can express necessity. ~아/어야 하다 presents an obligation; 필요가 있다 frames something as necessary.",
+    ("~(으)면 안 되다", "~아/어서는 안 되다"): "Both prohibit an action. Check the sentence context and the exact form being practiced; this card asks for the pattern shown above.",
+    ("~아/어서", "~(으)니까"): "Both can give a reason. -아/어서 is natural for a close or expected cause and result; -(으)니까 can introduce a command or suggestion, where -아/어서 is generally awkward.",
+    ("~아/어서", "~기 때문에"): "Both can state a reason. -기 때문에 presents the cause explicitly; -아/어서 also links sequences of actions and close cause-and-result clauses.",
+    ("~(으)니까", "~아/어서"): "Both can give a reason. -(으)니까 can introduce a command or suggestion; -아/어서 is generally awkward before one.",
+    ("~아/어도 되다", "~아/어도"): "-아/어도 되다 grants permission. -아/어도 alone means 'even if/even though' and does not itself grant permission.",
+    ("~아/어도", "~아/어도 되다"): "-아/어도 alone means 'even if/even though'. Adding 되다 creates a permission construction.",
+    ("~아/어도", "~더라도"): "Both can express concession or 'even if'. Compare whether the sentence presents the condition as hypothetical or acknowledged; the surrounding context determines the natural choice.",
+    ("~ㄹ/을 것 같다", "~나 보다"): "Both can express inference. -것 같다 often presents an impression or guess; -나 보다 commonly presents a conclusion drawn from what the speaker notices.",
+    ("~ㄹ/을 것 같다", "~는가 보다"): "Both can express inference. -것 같다 often presents an impression or guess; -는가 보다 commonly presents a conclusion drawn from what the speaker notices.",
+    ("~(으)ㄹ 수 있다", "~ㄹ/을 줄 알다"): "-(으)ㄹ 수 있다 expresses possibility or ability; -ㄹ/을 줄 알다 specifically expresses knowing how to do something.",
+    ("~아/어 보다", "~아/어 보이다"): "-아/어 보다 means trying or experiencing an action; -아/어 보이다 means that something appears a certain way.",
+    ("~아/어 보다", "~아/어 주다"): "-아/어 보다 means trying an action; -아/어 주다 means doing an action for someone or as a favor.",
+    ("~(으)면서", "~는데"): "-(으)면서 links simultaneous actions or states; -는데 has broader background-setting and contrast uses.",
+    ("~느라고", "~는 바람에"): "-느라고 focuses on being occupied with an action, often with an inconvenient result; -는 바람에 presents an often unexpected cause with an unfavorable result.",
+    ("~느라고", "~아/어서"): "-느라고 gives a reason tied to being occupied with an action; -아/어서 is a broader cause-and-result or sequence connector.",
+    ("~는 바람에", "~느라고"): "-는 바람에 presents an often unexpected cause with an unfavorable result; -느라고 focuses on being occupied with an action.",
+    ("~는 바람에", "~기 때문에"): "-는 바람에 often presents an unexpected, unfavorable result; -기 때문에 states a reason more generally.",
+    ("~아/어서", "~고"): "-아/어서 commonly marks a close cause/result or a sequence of connected actions; -고 more neutrally links actions or facts and does not by itself mark cause.",
+    ("~고", "~아/어서"): "-고 neutrally links actions or facts; -아/어서 more readily marks close cause/result or sequential connection.",
+    ("~고", "~(으)면서"): "-고 links clauses; -(으)면서 specifically presents simultaneous actions or states.",
+    ("~ㄹ/을 텐데", "~ㄹ/을 것 같다"): "Both can express expectation. -것 같다 presents a guess or impression; -텐데 presents an assumed situation as background, often with a following contrast, concern, or consequence.",
+    ("~나 보다", "~ㄹ/을 것 같다"): "Both can express inference. -나 보다 commonly presents a conclusion drawn from observable clues; -것 같다 is a broader impression or guess.",
+    ("~같이 보이다", "~아/어 보이다"): "Noun + 같이/처럼 보이다 means ‘look like [a noun]’; adjective stem + -아/어 보이다 means ‘look/seem [adjective]’.",
+    ("~아/어 보이다", "~같이 보이다"): "Adjective stem + -아/어 보이다 means ‘look/seem [adjective]’; noun + 같이/처럼 보이다 means ‘look like [a noun]’.",
+    ("~(으)ㄹ 줄 알다", "~(으)ㄹ 수 있다"): "-ㄹ/을 줄 알다 means knowing how to do something; -(으)ㄹ 수 있다 can express ability or possibility more broadly.",
+    ("~(으)ㄹ 수 있다", "~(으)ㄹ 줄 알다"): "-(으)ㄹ 수 있다 expresses ability or possibility; -ㄹ/을 줄 알다 specifically means knowing how to do something.",
+    ("~아/어 있다", "~고 있다"): "-고 있다 usually presents an action in progress; -아/어 있다 usually describes a resulting state after an action, with verb-dependent restrictions.",
+    ("~고 있다", "~아/어 있다"): "-고 있다 usually presents an action in progress; -아/어 있다 usually describes a resulting state after an action, with verb-dependent restrictions.",
+    ("~(으)면 안 되다", "~아/어도 되다"): "-(으)면 안 되다 prohibits an action; -아/어도 되다 gives permission.",
+    ("~아/어도 되다", "~(으)면 안 되다"): "-아/어도 되다 gives permission; -(으)면 안 되다 prohibits an action.",
+    ("~고서", "~고서야"): "-고서 links a completed action to what follows; -고서야 emphasizes that the next event becomes possible only after the first action.",
+    ("~고서야", "~고서"): "-고서야 emphasizes ‘only after’; -고서 can simply link sequential actions or a causal relation.",
+    ("~ㄴ/은/는데다가", "~고"): "-는데다가 accumulates information and gives the second point added weight; -고 is a more neutral connector.",
+    ("~마저", "~조차"): "Both can mean ‘even’. Their nuance depends on context: -마저 often marks an additional, sometimes last or unexpected item; -조차 emphasizes inclusion of an extreme or surprising case.",
+    ("~조차", "~마저"): "Both can mean ‘even’. -조차 often emphasizes an extreme or surprising inclusion; -마저 often marks an additional, sometimes last or unexpected item.",
+    ("~밖에", "~뿐"): "With a negative predicate, -밖에 means ‘only/nothing but’; 뿐 also means ‘only’ and can occur with either positive or negative clauses depending on its construction.",
+    ("~뿐", "~밖에"): "뿐 means ‘only’ and can occur with positive or negative clauses; -밖에 normally pairs with a negative predicate.",
+    ("~처럼", "~같이"): "Both can mean ‘like/as’. The natural choice depends on construction and idiom; compare the exact example rather than assuming they are always interchangeable.",
+    ("~같이", "~처럼"): "Both can mean ‘like/as’. The natural choice depends on construction and idiom; compare the exact example rather than assuming they are always interchangeable.",
+    ("~아/어야 하다", "~아/어야 되다"): "Both are common ways to express necessity (‘have to’); they are often interchangeable, with differences mainly in lexical preference and context.",
+    ("~아/어야 되다", "~아/어야 하다"): "Both are common ways to express necessity (‘have to’); they are often interchangeable, with differences mainly in lexical preference and context.",
+}
+
+
+def grammar_pattern_is_present(pattern, candidate):
+    """Match a full grammar label and avoid treating a longer form as its prefix."""
+    compact = re.sub(r"\s+", "", str(pattern or ""))
+    target = re.sub(r"\s+", "", str(candidate or ""))
+    if not target:
+        return False
+    start = compact.find(target)
+    while start >= 0:
+        end = start + len(target)
+        following = compact[end:end + 1]
+        if not following or not re.match(r"[가-힣ㄱ-ㅎㅏ-ㅣ]", following):
+            return True
+        start = compact.find(target, start + 1)
+    return False
+
+
+def grammar_contrast_for_pattern(pattern):
+    notes = []
+    for required, alternatives in GRAMMAR_NEARMISS_PAIRS:
+        if not grammar_pattern_is_present(pattern, required):
+            continue
+        for alternative, _regex in alternatives:
+            if grammar_pattern_is_present(pattern, alternative):
+                continue
+            note = GRAMMAR_CONTRAST_PAIR_NOTES.get((required, alternative))
+            if note:
+                notes.append(note)
+    return " ".join(dict.fromkeys(notes))
+
+
+def related_patterns_for_pattern(pattern):
+    """Use curated near-miss pairs to show contrasts even before card editing."""
+    related = []
+    for required, alternatives in GRAMMAR_NEARMISS_PAIRS:
+        if grammar_pattern_is_present(pattern, required):
+            related.extend(
+                label for label, _regex in alternatives
+                if not grammar_pattern_is_present(pattern, label)
+            )
+    return list(dict.fromkeys(related))
 
 
 def detect_grammar_nearmiss(entered, expected, pattern):
     """Flag curated Korean constructions with overlapping meanings before grading."""
     compact_pattern = re.sub(r"\s+", "", str(pattern or ""))
     for required, alternatives in GRAMMAR_NEARMISS_PAIRS:
-        required_compact = re.sub(r"\s+", "", required)
-        if required_compact not in compact_pattern:
+        if not grammar_pattern_is_present(compact_pattern, required):
             continue
         for alternative, regex in alternatives:
             if re.search(regex, entered) and not re.search(regex, expected):
@@ -3812,6 +4118,36 @@ def render_card_editor(card, explicit_highlight=""):
             edit_prompt = st.text_area("Korean sentence with one ___ blank", value=str(card["prompt"]), key=f"edit_prompt_{card_id}")
             edit_translation = st.text_area("English sentence / translation", value=str(card["translation"]), key=f"edit_translation_{card_id}")
             edit_answer = st.text_input("Expected answer", value=str(card["answer"]), key=f"edit_answer_{card_id}")
+            speech_override_options = {
+                "Auto from the expected answer and blank position": "",
+                "Polite conversational speech (해요체)": "polite",
+                "Formal polite speech (하십시오체/합쇼체)": "formal",
+                "Plain declarative speech (해라체; -다 form)": "plain_declarative",
+                "Casual conversational speech (해체)": "casual",
+                "Other non-polite sentence ending": "non_polite",
+                "No sentence-final speech level in this blank": "none",
+            }
+            saved_speech_override = str(card_get("speech_level_override", "") or "")
+            speech_choice = next((label for label, code in speech_override_options.items() if code == saved_speech_override), "Auto from the expected answer and blank position")
+            edit_speech_choice = st.selectbox(
+                "Speech-level cue for this card",
+                list(speech_override_options),
+                index=list(speech_override_options).index(speech_choice),
+                key=f"edit_speech_level_{card_id}",
+                help="Automatic mode reads the expected Korean form and checks whether the blank is sentence-final. Choose a manual label only when the automatic cue is ambiguous or the sentence needs a specific instruction.",
+            )
+            edit_speech_override = speech_override_options[edit_speech_choice]
+            raw_variants = card_get("free_grammar_variants", "[]")
+            try:
+                parsed_variants = json.loads(str(raw_variants or "[]")) if not isinstance(raw_variants, (list, tuple, set)) else list(raw_variants)
+            except (json.JSONDecodeError, TypeError):
+                parsed_variants = str(raw_variants or "").splitlines()
+            edit_variants = st.text_area(
+                "Other acceptable complete answers (one per line)",
+                value="\n".join(str(item) for item in parsed_variants if str(item).strip()),
+                key=f"edit_grammar_variants_{card_id}",
+                help="Add only full Korean answers that are genuinely interchangeable in this sentence, such as a spacing variant. Each listed answer is accepted exactly; grammar and speech-level errors are still marked wrong.",
+            )
             edit_highlight = st.text_input("English word(s) to highlight", value=str(explicit_highlight or ""), key=f"edit_highlight_{card_id}", help="Enter one or more English words. Each word will be highlighted wherever it appears, even when the words are not next to each other.")
             edit_hint = st.text_input("Base-form hint", value=str(card_get("hint", "") or ""), key=f"edit_hint_{card_id}")
             edit_free_word_span = st.text_input(
@@ -3828,13 +4164,20 @@ def render_card_editor(card, explicit_highlight=""):
             saved_patterns = set(x for x in str(card_get("related_grammar", "") or "").split("\n") if x)
             saved_related = [label for label, pattern in grammar_options.items() if pattern in saved_patterns]
             similar_grammar = st.multiselect("Similar grammar for an incorrect-answer hint", list(grammar_options), default=saved_related, key=f"edit_related_grammar_{card_id}", help="Choose related lesson patterns. If an answer uses one of these forms, the result will explain that this card requires a different grammar form.")
+            grammar_contrast = st.text_area("How the similar grammar differs", value=str(card_get("grammar_contrast", "") or ""), key=f"edit_grammar_contrast_{card_id}", help="Write the distinction you want to remember (meaning, context, or usage). This appears beside the similar-grammar hint and after a related-form mistake.")
             show_base = st.checkbox("Show the word in its base form", value=bool(card_get("show_base_form", 1)), key=f"edit_show_base_{card_id}")
             apply_bottom = st.form_submit_button("✅ Применить изменения / Apply changes", key=f"save_card_edit_bottom_{card_id}", type="primary", use_container_width=True)
 
     if apply_top or apply_bottom:
         normalized_free_word_span = normalize(edit_free_word_span)
+        normalized_variants = list(dict.fromkeys(
+            normalize(value) for value in edit_variants.splitlines()
+            if normalize(value) and normalize(value).casefold() != normalize(edit_answer).casefold()
+        ))
         if edit_prompt.count("___") != 1 or not edit_answer.strip():
             st.error("The Korean prompt must contain exactly one ___ and the answer cannot be empty.")
+        elif any("\n" in value for value in normalized_variants):
+            st.error("Enter one complete Korean answer on each line.")
         elif normalized_free_word_span and (
             not re.fullmatch(r"[가-힣]+", normalized_free_word_span)
             or normalize(edit_answer).count(normalized_free_word_span) != 1
@@ -3843,13 +4186,15 @@ def render_card_editor(card, explicit_highlight=""):
         else:
             related_patterns = [grammar_options[label] for label in similar_grammar]
             c = db()
-            c.execute("UPDATE cards SET prompt=?, translation=?, answer=?, english_highlight=?, hint=?, free_word_span=?, related_grammar=?, show_base_form=? WHERE id=?", (edit_prompt.strip(), edit_translation.strip(), edit_answer.strip(), edit_highlight.strip(), edit_hint.strip(), normalized_free_word_span, "\n".join(related_patterns), int(show_base), card_id))
+            c.execute("UPDATE cards SET prompt=?, translation=?, answer=?, free_grammar_variants=?, english_highlight=?, hint=?, free_word_span=?, related_grammar=?, grammar_contrast=?, speech_level_override=?, show_base_form=? WHERE id=?", (edit_prompt.strip(), edit_translation.strip(), edit_answer.strip(), json.dumps(normalized_variants, ensure_ascii=False), edit_highlight.strip(), edit_hint.strip(), normalized_free_word_span, "\n".join(related_patterns), grammar_contrast.strip(), edit_speech_override, int(show_base), card_id))
             c.commit()
             c.close()
             for field, value in (("prompt", edit_prompt.strip()), ("translation", edit_translation.strip()),
-                                 ("answer", edit_answer.strip()), ("english_highlight", edit_highlight.strip()),
+                                 ("answer", edit_answer.strip()), ("free_grammar_variants", json.dumps(normalized_variants, ensure_ascii=False)), ("english_highlight", edit_highlight.strip()),
                                  ("hint", edit_hint.strip()), ("free_word_span", normalized_free_word_span),
                                  ("related_grammar", "\n".join(related_patterns)),
+                                 ("grammar_contrast", grammar_contrast.strip()),
+                                 ("speech_level_override", edit_speech_override),
                                  ("show_base_form", int(show_base))):
                 try:
                     card[field] = value
@@ -3862,10 +4207,14 @@ def render_card_editor(card, explicit_highlight=""):
                     edit_answer.strip(), edit_hint.strip(), normalized_free_word_span
                 )
                 current_context["pattern"] = card_get("pattern", current_context.get("pattern", ""))
-                current_context["answer_form"] = inferred_answer_form(card) or ""
+                current_context["answer_form"] = speech_level_from_expected_answer(card)
             if st.session_state.get("result_card_id") == card_id:
                 st.session_state["result_correct_answer"] = edit_answer.strip()
             st.session_state.pop("_review_answer_cache", None)
+            st.session_state.pop(
+                f"grammar_hint_stage_{card_id}_{st.session_state.get('review_nonce', 0)}",
+                None,
+            )
             st.session_state[state_key] = False
             st.session_state[f"card_edit_saved_{card_id}"] = True
             # The editor lives inside the review dialog (a Streamlit
@@ -3881,7 +4230,7 @@ def render_card(card):
     st.session_state.setdefault("_review_answer_cache", {})[card["id"]] = dict(card)
     st.session_state.setdefault("_review_card_context", {})[card["id"]] = {
         "pattern": card.get("pattern", ""),
-        "answer_form": inferred_answer_form(card) or "",
+        "answer_form": speech_level_from_expected_answer(card),
         "hint": card.get("hint", ""),
         "free_word_span": infer_free_word_span(
             str(card.get("answer", "") or ""), str(card.get("hint", "") or ""),
@@ -3928,9 +4277,57 @@ def render_card(card):
     translation_html = (highlight_explicit_english(card["translation"], explicit_highlight) if explicit_highlight else highlight_grammar_translation(card["translation"], card["pattern"])).replace("\n", "<br>")
     render_card_editor(card, explicit_highlight)
     st.markdown(
-        f'''{retry_note}<div class="review-question-paper"><div class="review-prompt">{prompt_html}</div><div class="review-translation">{translation_html}</div></div>''',
+        f'''{retry_note}<div class="review-question-paper"><div class="review-prompt">{prompt_html}</div></div>''',
         unsafe_allow_html=True,
     )
+    hint_stage_key = f"grammar_hint_stage_{card['id']}_{nonce}"
+    hint_stage = int(st.session_state.get(hint_stage_key, 0)) % 4
+    cue_spans = re.findall(r'<span class="grammar-target">(.*?)</span>', translation_html)
+    if hint_stage == 0 and cue_spans:
+        cue_html = " · ".join(cue_spans)
+        st.markdown(f'<div class="review-translation"><b>Meaning cue</b><br>{cue_html}</div>', unsafe_allow_html=True)
+        hint_button_label, next_hint_stage = "Show full translation", 1
+    elif hint_stage == 0:
+        st.caption("No short meaning cue is set for this card; the full translation is shown as your first hint.")
+        st.markdown(f'<div class="review-translation">{translation_html}</div>', unsafe_allow_html=True)
+        hint_button_label, next_hint_stage = "Show grammar hint", 2
+    elif hint_stage == 1:
+        st.markdown(f'<div class="review-translation">{translation_html}</div>', unsafe_allow_html=True)
+        hint_button_label, next_hint_stage = "Show grammar hint", 2
+    elif hint_stage == 2:
+        st.markdown("**Grammar hint**")
+        st.write(card["explanation"] or "No grammar explanation is available for this card.")
+        hint_button_label, next_hint_stage = "Show translation + grammar hint", 3
+    else:
+        st.markdown(f'<div class="review-translation">{translation_html}</div>', unsafe_allow_html=True)
+        st.markdown("**Grammar hint**")
+        st.write(card["explanation"] or "No grammar explanation is available for this card.")
+        hint_button_label, next_hint_stage = "Restart hints", 0
+    if st.button(hint_button_label, key=f"grammar_hint_next_{card['id']}_{nonce}"):
+        st.session_state[hint_stage_key] = next_hint_stage
+        if hasattr(st, "dialog") and st.session_state.get("nav") == "Review":
+            st.rerun(scope="fragment")
+        st.rerun()
+    speech_level = speech_level_from_expected_answer(card)
+    st.caption(f"Required form / speech level · {speech_level}")
+    related_patterns = [
+        value.strip() for value in str(card.get("related_grammar", "") or "").split("\n")
+        if value.strip()
+    ]
+    if not related_patterns:
+        related_patterns = related_patterns_for_pattern(card.get("pattern", ""))
+    contrast = grammar_contrast_text(card) or grammar_contrast_for_pattern(card.get("pattern", ""))
+    if related_patterns or contrast:
+        with st.expander("Compare similar grammar"):
+            if related_patterns:
+                st.markdown("**Related patterns**")
+                for pattern in related_patterns:
+                    st.write(f"• {pattern}")
+            if contrast:
+                st.markdown("**How they differ**")
+                st.write(contrast)
+            else:
+                st.caption("Add a short contrast note in Edit if you want this card to explain the difference in meaning or usage.")
     if notice:
         with st.expander("Show the correct grammar"):
             st.markdown(
@@ -3941,8 +4338,6 @@ def render_card(card):
     if bool(card.get("show_base_form", 1)):
         with st.expander("Show the word in its base form"):
             st.write(meaningful_base_form_hint(card))
-    with st.expander("Show a grammar hint"):
-        st.write(card["explanation"])
     with st.form(key=form_key, clear_on_submit=False):
         st.markdown(f'<span id="{marker_id}" class="answer-widget-marker"></span>', unsafe_allow_html=True)
         st.text_input(

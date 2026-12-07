@@ -1,11 +1,7 @@
-Mochi Hangul V2 — strict grammar review and word-only correction fix
+Mochi Hangul V2 — grammar review update (2026-12-06)
 
 Install
-Replace these two Python files in the existing V2 project folder:
-- korean_bunpro_app_v2.py
-- korean_bunpro_v2_features.py
-
-Keep the project's existing lesson and vocabulary seed files beside them. This archive contains only the two replacement modules and this note; it is not a standalone copy of the complete app.
+This ZIP is a full copy of the supplied Mochi Hangul project files, including its lesson and vocabulary seed files. It does not contain a user database. To update an existing installation, replace korean_bunpro_app_v2.py with the file in this archive, keep your current lesson and vocabulary seeds and database, then restart the app. Database migrations add columns without resetting review progress.
 
 Dashboard and vocabulary review
 Start vocabulary review opens the review queue immediately. Review Pack buttons open a queue scoped to that pack. The Dashboard includes a control to add 1–20 unseen vocabulary cards; the selected number becomes the daily new-card limit. Cards that do not fit today are scheduled on later days. The Dashboard also keeps a separate action for finding or adding one specific word.
@@ -34,3 +30,13 @@ Both editors show a prominent Apply changes button above and below their fields.
 Review answer field
 The answer is entered directly in the Korean sentence. At first, the blank is only wide enough for an ellipsis; it no longer reserves space for the full expected answer. As the learner types, the inline space expands to fit and reflows the rest of the sentence.
 After a free Vocabulary Review grammar-correction retry or Grammar Review word-only retry, the learner's answer stays in that same inline field and can be edited in place. Incorrect submitted answers remain inside the sentence on the result screen. Empty submissions do not count as review activity.
+
+Grammar review update — 2026-12-06
+
+This build adds a four-step hint ladder to Grammar Review: a highlighted English meaning cue, the full translation, the grammar explanation, and the translation with explanation. The learner still types the Korean form into the sentence blank.
+
+Every grammar card now displays a speech-level cue. Automatic mode checks whether the blank is sentence-final and classifies common Korean endings from the expected answer. It distinguishes polite conversational 해요체, formal polite endings, plain -다 declaratives, and other non-polite endings; connective endings such as -(으)니까 are not mistaken for formal questions. The card editor also has a manual override for ambiguous forms.
+
+Similar grammar is shown in a comparison panel. Curated contrasts are included for common near-miss pairs in the app; the editor lets you add related patterns and a card-specific contrast note. Other acceptable complete Korean answers can be saved one per line. Each alternative is matched exactly, so a wrong grammar form or speech level is not accepted automatically.
+
+The database changes are additive: the app adds the new card columns during its usual migration and preserves review progress. Replace korean_bunpro_app_v2.py in the existing project folder, keep the lesson and vocabulary seed files beside it, and restart the app.
