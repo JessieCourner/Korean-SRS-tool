@@ -292,16 +292,16 @@
           "source_sentence": "이것은 제 책이에요."
         },
         {
-          "prompt": "저는 ___을 좋아해요",
-          "translation": "I like Korean food.",
+          "prompt": "___은 맛있어요.",
+          "translation": "Korean food is delicious.",
           "answer": "한국 음식",
           "hint": "Base form: 한국",
           "explanation": "Learn to make sentences with adjectives and verbs, express possession with 의, and distinguish 좋다 from 좋아하다.",
           "answer_form": "Not specified here; the blank is followed by sentence text",
-          "source_sentence": "저는 한국 음식을 좋아해요",
+          "source_sentence": "한국 음식은 맛있어요.",
           "source_kind": "contextualized practice adapted from the lesson",
           "source_original_sentence": "저는 한국의 음식을 좋아해요",
-          "source_note": "Adapted from HTSK Lesson 3; original source wording retained in source_original_sentence. The prompt and answer use the natural expression 한국 음식."
+          "source_note": "Adapted practice sentence based on HTSK Lesson 3. The original source wording is retained in source_original_sentence; this card uses a distinct context so it does not duplicate another review sentence."
         },
         {
           "prompt": "저는 ___",

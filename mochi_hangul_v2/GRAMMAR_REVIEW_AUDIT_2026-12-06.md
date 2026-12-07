@@ -44,4 +44,4 @@ The short English cue highlighter has a reliable cue for a subset of cards; wher
 
 ## Startup validation correction (2026-12-07)
 
-The launch error came from an adapted Lesson 3 card: its displayed prompt used `한국 음식`, while the provenance field still contained the older wording `한국의 음식`. The card now stores the sentence reconstructed by its prompt as `source_sentence` and retains the original HTSK wording as `source_original_sentence`. This preserves the source trail and allows startup validation to verify the actual exercise shown to the learner.
+The launch error came from an adapted Lesson 3 card: its displayed prompt used `한국 음식`, while the provenance field still contained the older wording `한국의 음식`. The card now uses the distinct sentence `한국 음식은 맛있어요.` and stores that as `source_sentence`; the original HTSK wording remains in `source_original_sentence`. This preserves the source trail, avoids duplicating another card, and allows startup validation to verify the exercise shown to the learner.
