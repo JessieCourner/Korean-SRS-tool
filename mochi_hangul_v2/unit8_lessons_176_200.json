@@ -185,7 +185,7 @@
       "source_url": "https://www.howtostudykorean.com/unit-8/lessons-176-183/lesson-178/",
       "cards": [
         {
-          "prompt": "그는 마감일을 맞추려고 밤늦게까지 ___ 결국 보고서를 제출했어요",
+      "prompt": "그는 마감일을 맞추려고 밤늦게까지 ___, 결국 보고서를 제출했어요",
           "translation": "He worked late to meet the deadline and eventually submitted the report.",
           "answer": "일했구요",
           "hint": "Base form: 일하다",
@@ -195,7 +195,7 @@
           "source_url": "https://www.howtostudykorean.com/unit-8/lessons-176-183/lesson-178/"
         },
         {
-          "prompt": "우리는 산길을 쭉 ___ 정상에서 일출을 봤어요",
+      "prompt": "우리는 산길을 쭉 ___, 정상에서 일출을 봤어요",
           "translation": "We kept climbing the mountain trail and watched the sunrise at the summit.",
           "answer": "올라갔구요",
           "hint": "Base form: 올라가다",
@@ -205,7 +205,7 @@
           "source_url": "https://www.howtostudykorean.com/unit-8/lessons-176-183/lesson-178/"
         },
         {
-          "prompt": "그대는 항상 제 곁에 ___ 말없이 저를 위로해 줬어요",
+      "prompt": "그대는 항상 제 곁에 ___, 말없이 저를 위로해 줬어요",
           "translation": "You were always by my side and comforted me without a word.",
           "answer": "있었구요",
           "hint": "Base form: 있다",
@@ -215,7 +215,7 @@
           "source_url": "https://www.howtostudykorean.com/unit-8/lessons-176-183/lesson-178/"
         },
         {
-          "prompt": "갑자기 비가 세차게 ___ 모두가 우산을 펼쳤어요",
+      "prompt": "갑자기 비가 세차게 ___, 모두가 우산을 펼쳤어요",
           "translation": "It suddenly rained hard, and everyone opened an umbrella.",
           "answer": "내렸구요",
           "hint": "Base form: 내리다",
@@ -225,7 +225,7 @@
           "source_url": "https://www.howtostudykorean.com/unit-8/lessons-176-183/lesson-178/"
         },
         {
-          "prompt": "그 사람 얼굴이 또렷이 ___ 목소리도 익숙했어요",
+      "prompt": "그 사람 얼굴은 또렷이 ___, 목소리도 익숙했어요",
           "translation": "I clearly remember the person’s face, and the voice was familiar too.",
           "answer": "기억나구요",
           "hint": "Base form: 기억나다",
@@ -1905,7 +1905,7 @@
           "grammar_contrast": "Past-notice use: refers formally to something previously stated, announced, or specified; common frames include 바와 같이, 바에 따르면, and 바대로."
         },
         {
-          "prompt": "그가 ___ 따르면, 이미 출발했대요",
+      "prompt": "그가 ___ 따르면 이미 출발했대요",
           "translation": "According to what he said, he has already left.",
           "answer": "말한 바에",
           "hint": "Base form: 말하다",

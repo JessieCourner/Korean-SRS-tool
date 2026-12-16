@@ -711,7 +711,7 @@
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-159-166/lesson-159/"
         },
         {
-          "prompt": "저축을 충분히 해 두었으니 당분간 생활비를 ___",
+      "prompt": "저축을 충분히 해 두었으니 당분간 생활비를 ___ 돼요",
           "translation": "I’ve saved enough, so I don’t need to worry about living expenses for a while.",
           "answer": "걱정치 않아도",
           "hint": "Base form: 걱정하다",
@@ -2021,7 +2021,7 @@
       "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-174/",
       "cards": [
         {
-          "prompt": "키가 크네요! ___ 그냥 조명 때문에 그렇게 보이는 거예요.",
+      "prompt": "키가 크네요! ___. 그냥 조명 때문에 그렇게 보이는 거예요.",
           "translation": "Tall? Not really; it just looks that way because of the lighting.",
           "answer": "크기는요",
           "hint": "Base form: 크다",
@@ -2031,7 +2031,7 @@
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-174/"
         },
         {
-          "prompt": "시험에서 만점을 받으셨네요! ___ 찍은 문제도 많았어요.",
+      "prompt": "시험에서 만점을 받으셨네요! ___. 찍은 문제도 많았어요.",
           "translation": "A perfect score? Not really; I guessed on quite a few questions.",
           "answer": "만점이기는요",
           "hint": "Base form: 만점",
@@ -2041,7 +2041,7 @@
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-174/"
         },
         {
-          "prompt": "수영을 정말 잘하시네요! ___ 그냥 물에 떠 있는 거예요.",
+      "prompt": "수영을 정말 잘하시네요! ___. 그냥 물에 떠 있는 거예요.",
           "translation": "You swim really well! — Not really; I’m just floating in the water.",
           "answer": "잘하기는요",
           "hint": "Base form: 잘하다",
@@ -2051,7 +2051,7 @@
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-174/"
         },
         {
-          "prompt": "마라톤 대회에 여러 번 나가셨다니 프로시네요! ___ 몇 번이나 숨이 차서 멈췄어요.",
+      "prompt": "마라톤 대회에 여러 번 나가셨다니 프로시네요! ___. 몇 번이나 숨이 차서 멈췄어요.",
           "translation": "You’ve run several marathons, so you must be a pro! — Not at all; I had to stop several times because I was out of breath.",
           "answer": "프로기는요",
           "hint": "Base form: 프로",
@@ -2061,7 +2061,7 @@
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-174/"
         },
         {
-          "prompt": "친구분은 수영 선수세요? ___ 그냥 친구 따라 수영하는 거예요.",
+      "prompt": "친구분은 수영 선수세요? ___. 그냥 친구 따라 수영하는 거예요.",
           "translation": "Is your friend a swimmer? — No, not a competitive athlete; they just swim because a friend does.",
           "answer": "선수이기는요",
           "hint": "Base form: 선수",
@@ -2119,7 +2119,7 @@
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-175/"
         },
         {
-          "prompt": "우리 반 학생 ___ 오늘 숙제를 안 한 사람은 없어요",
+      "prompt": "우리 반 학생___ 오늘 숙제를 안 한 사람은 없어요",
           "translation": "In our class, every student did today’s homework.",
           "answer": "치고",
           "hint": "Base form: 학생",
@@ -2129,7 +2129,7 @@
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-175/"
         },
         {
-          "prompt": "이번 세미나 발표자 ___ 발표 자료를 미리 준비하지 않은 사람은 거의 없었어요",
+      "prompt": "이번 세미나 발표자___ 발표 자료를 미리 준비하지 않은 사람은 거의 없었어요",
           "translation": "At this seminar, almost every presenter had prepared their materials in advance.",
           "answer": "치고",
           "hint": "Base form: 발표자",
@@ -2139,7 +2139,7 @@
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-175/"
         },
         {
-          "prompt": "이번 주에 문을 연 가게 ___ 안내 표지를 붙이지 않은 곳은 없었어요",
+      "prompt": "이번 주에 문을 연 가게___ 안내 표지를 붙이지 않은 곳은 없었어요",
           "translation": "Every shop that opened this week had put up a notice.",
           "answer": "치고",
           "hint": "Base form: 가게",
@@ -2149,7 +2149,7 @@
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-175/"
         },
         {
-          "prompt": "이번 안전 교육에 참여한 사람 ___ 대피 경로를 확인하지 않은 사람은 없었어요",
+      "prompt": "이번 안전 교육에 참여한 사람___ 대피 경로를 확인하지 않은 사람은 없었어요",
           "translation": "Everyone who took part in this safety training checked the evacuation route.",
           "answer": "치고",
           "hint": "Base form: 사람",

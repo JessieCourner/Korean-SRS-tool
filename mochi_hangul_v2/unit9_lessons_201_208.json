@@ -107,7 +107,7 @@
           "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/lesson-202/"
         },
         {
-          "prompt": "사람도 별로 ___ 하고 나룻배를 탔는데, 도착해 보니 사람이 많았어요",
+      "prompt": "사람도 별로 ___ 하고 나룻배를 탔는데 도착해 보니 사람이 많았어요",
           "translation": "I assumed there would not be many people and took the ferry, but there were many when I arrived.",
           "answer": "없으려니",
           "hint": "Base form: 없다",
@@ -185,7 +185,7 @@
       "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/",
       "cards": [
         {
-          "prompt": "담당자가 곧 답장을 보내 ___ 하고 기다렸어요",
+      "prompt": "담당자가 곧 답장을 보내___ 하고 기다렸어요",
           "answer": "겠거니",
           "translation": "I waited, assuming the person in charge would reply soon.",
           "hint": "Base form: 보내다",
@@ -645,7 +645,7 @@
           "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/"
         },
         {
-          "prompt": "지원자가 많아 업무가 밀렸고, 참고 자료___ 제때 도착하지 않았어요",
+      "prompt": "지원자가 많아 업무가 밀렸고 참고 자료___ 제때 도착하지 않았어요",
           "answer": "마저",
           "translation": "There were many applicants and work had piled up; on top of that, even the reference materials did not arrive in time.",
           "hint": "Base form: 참고 자료 + 마저",

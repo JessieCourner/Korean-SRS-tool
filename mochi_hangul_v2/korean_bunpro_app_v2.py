@@ -1597,7 +1597,7 @@ def verify_live_card_content():
 # their SRS levels and history, but every card is re-synced from the checked-in
 # lesson JSON on the next startup. This prevents an old split-answer record
 # from surviving after the seed content has been corrected.
-CONTENT_SYNC_VERSION = "2026-12-15-language-content-repair-v1"
+CONTENT_SYNC_VERSION = "2026-12-16-startup-validation-repair-v2"
 
 
 def ensure_seed_bundle():
@@ -2858,6 +2858,22 @@ def grammar_contrast_text(card):
 # guide examples remain separate from the cards array in the same lesson.
 
 
+def guide_is_study_ready(guide):
+    """Whether the app has enough of its own lesson material to teach this point.
+
+    HTSK publication/access status describes the external source, not whether
+    this app has a usable study guide. Keep those two decisions separate.
+    """
+    return bool(
+        guide
+        and guide.get("source_status") in {"published", "public_listing", "protected", "original_practice"}
+        and guide.get("meaning")
+        and guide.get("when_to_use")
+        and guide.get("how_to_build")
+        and guide.get("examples")
+    )
+
+
 @st.cache_data(show_spinner=False)
 def load_htsk_guides(_seed_signature):
     """Load and validate HTSK guide fields embedded in the lesson seeds."""
@@ -2965,22 +2981,6 @@ def htsk_seed_signature():
 
 
 HTSK_GUIDES = load_htsk_guides(htsk_seed_signature())
-
-
-def guide_is_study_ready(guide):
-    """Whether the app has enough of its own lesson material to teach this point.
-
-    HTSK publication/access status describes the external source, not whether
-    this app has a usable study guide. Keep those two decisions separate.
-    """
-    return bool(
-        guide
-        and guide.get("source_status") in {"published", "public_listing", "protected", "original_practice"}
-        and guide.get("meaning")
-        and guide.get("when_to_use")
-        and guide.get("how_to_build")
-        and guide.get("examples")
-    )
 
 
 def lesson_guide(lesson):
