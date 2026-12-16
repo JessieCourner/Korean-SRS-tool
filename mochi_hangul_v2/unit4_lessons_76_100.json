@@ -14,7 +14,7 @@
           "answer": "좋아하는데",
           "hint": "Base form: 좋아하다",
           "explanation": "~는데 is a common connective that gives background, contrast, a situation or a lead-in to what follows.\n\nUse it to set up context, soften a request, contrast information or leave an opening for the listener's response.\n\nAttach ~는데 to verbs, ~ㄴ/은데 to adjectives and nouns, following the tense and stem rules given by HTSK.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "제가 고기를 안 좋아하는데 먹어볼 거예요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-76-83/lesson-76/"
         },
@@ -24,7 +24,7 @@
           "answer": "있는데",
           "hint": "Base form: 있다",
           "explanation": "~는데 is a common connective that gives background, contrast, a situation or a lead-in to what follows.\n\nUse it to set up context, soften a request, contrast information or leave an opening for the listener's response.\n\nAttach ~는데 to verbs, ~ㄴ/은데 to adjectives and nouns, following the tense and stem rules given by HTSK.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "질문이 있는데 이 일을 언제까지 해야 되나요?",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-76-83/lesson-76/"
         },
@@ -34,7 +34,7 @@
           "answer": "없는데",
           "hint": "Base form: 없다",
           "explanation": "~는데 is a common connective that gives background, contrast, a situation or a lead-in to what follows.\n\nUse it to set up context, soften a request, contrast information or leave an opening for the listener's response.\n\nAttach ~는데 to verbs, ~ㄴ/은데 to adjectives and nouns, following the tense and stem rules given by HTSK.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "저는 아들 한 명밖에 없는데 손자 세 명이 있어요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-76-83/lesson-76/"
         },
@@ -44,7 +44,7 @@
           "answer": "하는데",
           "hint": "Base form: 하다",
           "explanation": "~는데 is a common connective that gives background, contrast, a situation or a lead-in to what follows.\n\nUse it to set up context, soften a request, contrast information or leave an opening for the listener's response.\n\nAttach ~는데 to verbs, ~ㄴ/은데 to adjectives and nouns, following the tense and stem rules given by HTSK.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "저는 참석을 못 하는데 저 대신에 저의 부인이 갈 거예요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-76-83/lesson-76/"
         },
@@ -54,7 +54,7 @@
           "answer": "되는데",
           "hint": "Base form: 되다",
           "explanation": "~는데 is a common connective that gives background, contrast, a situation or a lead-in to what follows.\n\nUse it to set up context, soften a request, contrast information or leave an opening for the listener's response.\n\nAttach ~는데 to verbs, ~ㄴ/은데 to adjectives and nouns, following the tense and stem rules given by HTSK.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "제가 지금 가야 되는데 혹시 그것을 내일 저한테 줄 수 있어요?",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-76-83/lesson-76/"
         }
@@ -97,13 +97,13 @@
       "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-76-83/lesson-77/",
       "cards": [
         {
-          "prompt": "손님을 맞이하러 공항에 ___ 2 시간이 걸렸어요",
-          "translation": "It took two hours to go to the airport to meet the guest",
+          "prompt": "손님을 맞이하러 공항에 ___ 2시간이 걸렸어요",
+          "translation": "It took two hours to go to the airport to meet the guest.",
           "answer": "가는 데",
           "hint": "Base form: 가다",
           "explanation": "The lesson distinguishes connective ~는데 from noun-like ~는 데, which can refer to a place, situation, purpose or the act of doing something.\n\nUse the first for background or contrast and the second when 데 is a noun in expressions such as needing time or being useful for an action.\n\nBuild ~는데 as a clause connector. Build V-는 데 by using the present modifier before 데, then add the particle or predicate required by the meaning.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
-          "source_sentence": "손님을 맞이하러 공항에 가는 데 2 시간이 걸렸어요",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
+          "source_sentence": "손님을 맞이하러 공항에 가는 데 2시간이 걸렸어요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-76-83/lesson-77/"
         },
         {
@@ -112,7 +112,7 @@
           "answer": "발달시키는 데",
           "hint": "Base form: 발달시키다",
           "explanation": "The lesson distinguishes connective ~는데 from noun-like ~는 데, which can refer to a place, situation, purpose or the act of doing something.\n\nUse the first for background or contrast and the second when 데 is a noun in expressions such as needing time or being useful for an action.\n\nBuild ~는데 as a clause connector. Build V-는 데 by using the present modifier before 데, then add the particle or predicate required by the meaning.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "창의성을 발달시키는 데 좋은 것 중 하나는 독서예요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-76-83/lesson-77/"
         },
@@ -122,7 +122,7 @@
           "answer": "먹는 데",
           "hint": "Base form: 먹다",
           "explanation": "The lesson distinguishes connective ~는데 from noun-like ~는 데, which can refer to a place, situation, purpose or the act of doing something.\n\nUse the first for background or contrast and the second when 데 is a noun in expressions such as needing time or being useful for an action.\n\nBuild ~는데 as a clause connector. Build V-는 데 by using the present modifier before 데, then add the particle or predicate required by the meaning.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "밥을 다 먹는 데 한 시간 걸렸어요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-76-83/lesson-77/"
         },
@@ -132,7 +132,7 @@
           "answer": "오는 데",
           "hint": "Base form: 오다",
           "explanation": "The lesson distinguishes connective ~는데 from noun-like ~는 데, which can refer to a place, situation, purpose or the act of doing something.\n\nUse the first for background or contrast and the second when 데 is a noun in expressions such as needing time or being useful for an action.\n\nBuild ~는데 as a clause connector. Build V-는 데 by using the present modifier before 데, then add the particle or predicate required by the meaning.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "여기까지 오는 데 시간이 많이 걸렸어요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-76-83/lesson-77/"
         },
@@ -142,7 +142,7 @@
           "answer": "여는 데",
           "hint": "Base form: 열다",
           "explanation": "The lesson distinguishes connective ~는데 from noun-like ~는 데, which can refer to a place, situation, purpose or the act of doing something.\n\nUse the first for background or contrast and the second when 데 is a noun in expressions such as needing time or being useful for an action.\n\nBuild ~는데 as a clause connector. Build V-는 데 by using the present modifier before 데, then add the particle or predicate required by the meaning.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "자물쇠를 여는 데 시간이 왜 이렇게 오래 걸려요?",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-76-83/lesson-77/"
         }
@@ -179,90 +179,90 @@
     {
       "unit": 4,
       "lesson_number": 78,
-      "title": "Because of / due to",
+      "title": "According to / because of: ~에 의하다, ~(으)로 인하다",
       "pattern": "~에 의하다, ~(으)로 인하다",
-      "explanation": "Original practice for the HTSK Lesson 78 focus. Use the official lesson for the full explanation and additional examples.",
+      "explanation": "~에 의하다 has two related patterns: ~에 의하면 means “according to” a source, while ~에 의해 can mean “by” in a passive sentence or “due to” a cause. ~(으)로 인해 also means “due to/as a result of”; it does not mean “according to.”",
       "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-76-83/lesson-78/",
       "cards": [
         {
-          "prompt": "___ 심장병 사망률은 아주 높아요",
-          "translation": "According to the newspaper, the death rate for heart disease is very high",
+          "prompt": "___ 심장병으로 인한 사망률은 아주 높아요",
+          "translation": "According to the newspaper, the mortality rate from heart disease is very high.",
           "answer": "신문에 의하면",
           "hint": "Base form: 신문",
-          "explanation": "~에 의하다 and ~(으)로 인하다 express being based on or caused by something, often in passive or formal explanations.\n\nUse them to identify the factor, decision or event on which a result is based or by which it was caused.\n\nUse noun + ~에 의하다 for based on/by and noun + ~(으)로 인하다 for due to/caused by, applying the consonant-vowel rule.",
-          "source_sentence": "신문에 의하면 심장병 사망률은 아주 높아요",
+          "explanation": "신문 means “newspaper.” The particle phrase 에 의하면 attaches to a source and means “according to.” Here it identifies the newspaper as the source of the information. Translation: “According to the newspaper, the mortality rate from heart disease is very high.”",
+          "source_sentence": "신문에 의하면 심장병으로 인한 사망률은 아주 높아요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-76-83/lesson-78/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Noun + 에 의하면 (source-of-information expression)"
         },
         {
-          "prompt": "___ 그 학생은 학교에서 자퇴했어요",
-          "translation": "According to rumors, that student dropped out of school",
+          "prompt": "___ 그 학생은 학교를 자퇴했어요",
+          "translation": "According to the rumor, that student left school.",
           "answer": "소문에 의하면",
           "hint": "Base form: 소문",
-          "explanation": "~에 의하다 and ~(으)로 인하다 express being based on or caused by something, often in passive or formal explanations.\n\nUse them to identify the factor, decision or event on which a result is based or by which it was caused.\n\nUse noun + ~에 의하다 for based on/by and noun + ~(으)로 인하다 for due to/caused by, applying the consonant-vowel rule.",
-          "source_sentence": "소문에 의하면 그 학생은 학교에서 자퇴했어요",
+          "explanation": "소문 means rumors; 에 의하면 attaches to a source of information and means ‘according to’. Here it introduces the source for the following statement. It is not the causal pattern 에 의해 or (으)로 인해. Translation: According to rumors, that student dropped out of school.",
+          "source_sentence": "소문에 의하면 그 학생은 학교를 자퇴했어요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-76-83/lesson-78/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Noun + 에 의하면 (source-of-information expression)"
         },
         {
-          "prompt": "그 사람의 ___ 옥수수 밭은 저 쪽이에요",
-          "translation": "According to what that person says, the corn field is that way",
-          "answer": "말에 의하면",
-          "hint": "Base form: 말",
-          "explanation": "~에 의하다 and ~(으)로 인하다 express being based on or caused by something, often in passive or formal explanations.\n\nUse them to identify the factor, decision or event on which a result is based or by which it was caused.\n\nUse noun + ~에 의하다 for based on/by and noun + ~(으)로 인하다 for due to/caused by, applying the consonant-vowel rule.",
-          "source_sentence": "그 사람의 말에 의하면 옥수수 밭은 저 쪽이에요",
-          "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-76-83/lesson-78/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
-        },
-        {
-          "prompt": "___ 저는 규칙을 어겼어요",
-          "translation": "According to the referee, I broke the rules",
-          "answer": "심판에 의하면",
-          "hint": "Base form: 심판",
-          "explanation": "~에 의하다 and ~(으)로 인하다 express being based on or caused by something, often in passive or formal explanations.\n\nUse them to identify the factor, decision or event on which a result is based or by which it was caused.\n\nUse noun + ~에 의하다 for based on/by and noun + ~(으)로 인하다 for due to/caused by, applying the consonant-vowel rule.",
-          "source_sentence": "심판에 의하면 저는 규칙을 어겼어요",
-          "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-76-83/lesson-78/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
-        },
-        {
-          "prompt": "치과 ___ 입에 잇몸 병이 생겼어요",
-          "translation": "According to the dentist, a gum-diseased sprung up in my mouth",
+          "prompt": "치과 ___ 잇몸병이 생겼어요.",
+          "translation": "The dentist says I have gum disease.",
           "answer": "의사에 의하면",
-          "hint": "Base form: 의사",
-          "explanation": "~에 의하다 and ~(으)로 인하다 express being based on or caused by something, often in passive or formal explanations.\n\nUse them to identify the factor, decision or event on which a result is based or by which it was caused.\n\nUse noun + ~에 의하다 for based on/by and noun + ~(으)로 인하다 for due to/caused by, applying the consonant-vowel rule.",
-          "source_sentence": "치과 의사에 의하면 입에 잇몸 병이 생겼어요",
+          "hint": "Base form: 의사 (doctor); 치과 의사 = dentist",
+          "explanation": "치과 의사 means “dentist.” 에 의하면 marks the source of information, so the sentence reports what the dentist said rather than giving the cause of the gum disease. Translation: “According to the dentist, I have developed gum disease.”",
+          "source_sentence": "치과 의사에 의하면 잇몸병이 생겼어요.",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-76-83/lesson-78/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Noun + 에 의하면 (source-of-information expression)"
+        },
+        {
+          "prompt": "자동문은 센서___ 작동돼요.",
+          "translation": "The automatic door is operated by a sensor.",
+          "answer": "에 의해",
+          "hint": "Noun + 에 의해; 바람 = wind",
+          "explanation": "에 의해 marks the agent or means in a passive or formal construction. Here 센서 is the mechanism that operates the door. This is not 에 의하면 (“according to”), which introduces a source of information. Translation: “The automatic door is operated by a sensor.”",
+          "source_sentence": "자동문은 센서에 의해 작동돼요.",
+          "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-76-83/lesson-78/",
+          "answer_form": "Noun + 에 의해 (passive agent/cause marker)"
+        },
+        {
+          "prompt": "야외 결혼식이 비___ 취소되었어요.",
+          "translation": "The outdoor wedding was cancelled because of the rain.",
+          "answer": "로 인해",
+          "hint": "비 + 로 인해; attach 로 after a vowel-final noun",
+          "explanation": "비 means “rain.” Because 비 ends in a vowel, the cause expression takes 로: 비로 인해 (“due to the rain”). This gives the reason the outdoor wedding was cancelled. Translation: “The outdoor wedding was cancelled because of the rain.”",
+          "source_sentence": "야외 결혼식이 비로 인해 취소되었어요.",
+          "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-76-83/lesson-78/",
+          "answer_form": "Noun + 로 인해 (cause/result expression)"
         }
       ],
       "source_status": "published",
       "source_title": "Because of / due to",
       "source_pattern": "~에 의하다, ~(으)로 인하다",
-      "meaning": "~에 의하다 and ~(으)로 인하다 express being based on or caused by something, often in passive or formal explanations.",
-      "when_to_use": "Use them to identify the factor, decision or event on which a result is based or by which it was caused.",
-      "how_to_build": "Use noun + ~에 의하다 for based on/by and noun + ~(으)로 인하다 for due to/caused by, applying the consonant-vowel rule.",
+      "meaning": "Distinguish the forms: N에 의하면 = according to N; N에 의해 = by N (passive agent/cause) or due to N; N(으)로 인해 = due to/as a result of N. Before a noun, use 에 의한 or (으)로 인한.",
+      "when_to_use": "Use 에 의하면 to attribute information to a source. Use 에 의해 with a passive agent or a cause, especially in formal or written Korean. Use (으)로 인해 for a cause/result relationship. In everyday conversation, 때문에 is often more natural for “because of.”",
+      "how_to_build": "Attach 에 의하면/에 의해 to a noun. For the causal form, attach 로 인해 after a vowel or ㄹ and 으로 인해 after another consonant: 비로 인해, 지진으로 인해. To modify a noun, use 에 의한 or (으)로 인한: 담배에 의한 사망, 지진으로 인한 피해.",
       "examples": [
         [
-          "지진으로 인한 피해",
-          "damage due to an earthquake"
+          "신문에 의하면 심장병 사망률은 아주 높아요.",
+          "According to the newspaper, the death rate for heart disease is very high."
         ],
         [
-          "담배로 인한 사망은 증가하고 있어요",
-          "Deaths due to smoking are increasing"
+          "문이 바람에 의해 열렸어요.",
+          "The door was opened by the wind."
         ],
         [
-          "그 지역에서 호우로 인한 홍수가 많이 생겨요",
-          "In this region/area, there are a lot of floods that are caused by heavy rain"
+          "야외 결혼식이 비로 인해 취소되었어요.",
+          "The outdoor wedding was cancelled because of the rain."
         ],
         [
-          "이번에 다행히 지진으로 인한 피해가 없었어요",
-          "Thankfully, there was no damage due to the earthquake this time"
+          "지진으로 인한 피해가 없었어요.",
+          "There was no damage caused by the earthquake."
         ]
       ],
       "examples_source": "HTSK Lesson 78 page",
-      "source_note": "The guide is a concise paraphrase of the official HTSK lesson; the examples are separate sentences taken from that lesson page, not from the SRS cards.",
+      "source_note": "The examples are sourced from the HTSK Lesson 78 page. The card set deliberately practises all three forms named in the lesson title.",
       "level": "HTSK Unit 4",
-      "topic": "Because of / due to"
+      "topic": "Source attribution and causes"
     },
     {
       "unit": 4,
@@ -280,7 +280,7 @@
           "explanation": "Keep the state unchanged.",
           "source_sentence": "그대로 움직이지 마",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-76-83/lesson-79/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence."
         },
         {
           "prompt": "그 선생님은 키가 커서 학생들한테 ___ 많아요",
@@ -290,7 +290,7 @@
           "explanation": "Use the noun for popularity with the appropriate subject marker.",
           "source_sentence": "그 선생님은 키가 커서 학생들한테 인기가 많아요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-76-83/lesson-79/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence."
         },
         {
           "prompt": "이 결과는 ___",
@@ -320,7 +320,7 @@
           "explanation": "Use the adverb for an occasional, non-regular event.",
           "source_sentence": "어쩌다 한 번씩 그 식당에 가요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-76-83/lesson-79/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence."
         }
       ],
       "source_status": "published",
@@ -450,7 +450,7 @@
           "answer": "안 고프니까",
           "hint": "Base form: 고프다",
           "explanation": "~(으)니까 and ~으니 express a reason or basis, with uses and nuances that HTSK compares with ~아/어서.\n\nUse them when giving a reason, especially before commands, suggestions or questions, and in the formal or literary uses described in the lesson.\n\nAttach ~으니까/~으니 after a consonant and ~니까/~니 after a vowel or ㄹ; conjugate the following clause normally.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "제가 배가 안 고프니까 더 먹기 싫어요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-76-83/lesson-81/"
         },
@@ -460,7 +460,7 @@
           "answer": "되니까",
           "hint": "Base form: 되다",
           "explanation": "~(으)니까 and ~으니 express a reason or basis, with uses and nuances that HTSK compares with ~아/어서.\n\nUse them when giving a reason, especially before commands, suggestions or questions, and in the formal or literary uses described in the lesson.\n\nAttach ~으니까/~으니 after a consonant and ~니까/~니 after a vowel or ㄹ; conjugate the following clause normally.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "학교에 가야 되니까 지금 못 만나요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-76-83/lesson-81/"
         },
@@ -470,7 +470,7 @@
           "answer": "시끄러우니까",
           "hint": "Base form: 시끄럽다",
           "explanation": "~(으)니까 and ~으니 express a reason or basis, with uses and nuances that HTSK compares with ~아/어서.\n\nUse them when giving a reason, especially before commands, suggestions or questions, and in the formal or literary uses described in the lesson.\n\nAttach ~으니까/~으니 after a consonant and ~니까/~니 after a vowel or ㄹ; conjugate the following clause normally.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "옆방이 아주 시끄러우니까 저는 잠을 못 잤어요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-76-83/lesson-81/"
         },
@@ -480,7 +480,7 @@
           "answer": "없으니까",
           "hint": "Base form: 없다",
           "explanation": "~(으)니까 and ~으니 express a reason or basis, with uses and nuances that HTSK compares with ~아/어서.\n\nUse them when giving a reason, especially before commands, suggestions or questions, and in the formal or literary uses described in the lesson.\n\nAttach ~으니까/~으니 after a consonant and ~니까/~니 after a vowel or ㄹ; conjugate the following clause normally.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "그 셔츠를 사고 싶은데 돈이 없으니까 살 수 없어요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-76-83/lesson-81/"
         },
@@ -490,7 +490,7 @@
           "answer": "바빴으니까",
           "hint": "Base form: 바쁘다",
           "explanation": "~(으)니까 and ~으니 express a reason or basis, with uses and nuances that HTSK compares with ~아/어서.\n\nUse them when giving a reason, especially before commands, suggestions or questions, and in the formal or literary uses described in the lesson.\n\nAttach ~으니까/~으니 after a consonant and ~니까/~니 after a vowel or ㄹ; conjugate the following clause normally.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "어제 너무 바빴으니까 못 갔어요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-76-83/lesson-81/"
         }
@@ -539,13 +539,13 @@
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-76-83/lesson-82-2/"
         },
         {
-          "prompt": "해군에 ___",
-          "translation": "I didn’t realize that you were a general in the navy",
+          "prompt": "해군 ___",
+          "translation": "Oh, you’re a navy colonel.",
           "answer": "대령이군요",
           "hint": "Base form: 대령",
           "explanation": "~구나, ~군 and ~군요 show that the speaker has realized or noticed something. The form and politeness vary.\n\nUse them for a new realization, discovery or reaction to information, with ~군요 as a polite conversational form.\n\nAttach the ending to the appropriate plain form of a verb, adjective or noun predicate, then use the politeness form required by the context.",
           "answer_form": "Polite conversational speech (해요체).",
-          "source_sentence": "해군에 대령이군요",
+          "source_sentence": "해군 대령이군요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-76-83/lesson-82-2/"
         },
         {
@@ -648,7 +648,7 @@
         },
         {
           "prompt": "그랬어? 그랬구나. 어린이집이었구나. 아빠가 ___.",
-          "translation": "Was it like that? Oh, I didn’t realize it was like that. I didn’t realize it was a daycare. I guess/I didn’t realize that I forgot",
+          "translation": "“Oh, right. It was daycare. Dad forgot.”",
           "answer": "깜빡했네",
           "hint": "Base form: 깜빡하다",
           "explanation": "~네(요) expresses surprise, discovery or a reaction to newly noticed information.\n\nUse it when the speaker notices something and responds with an impressed, surprised or acknowledging tone.\n\nAttach ~네(요) to the appropriate stem or predicate; follow the tense and noun-predicate patterns shown in HTSK.",
@@ -712,7 +712,7 @@
           "explanation": "~자마자 means as soon as, while ~자 can mark the moment one action happens before another.\n\nUse them when the second event follows immediately or at the point when the first event occurs.\n\nAttach ~자마자 to a verb stem. Use verb stem + ~자 in the temporal construction and follow the source examples for the difference.",
           "source_sentence": "공항에서 폭탄을 찾자마자 경찰관들은 그 폭탄을 처리해야 돼요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-84-91/lesson-84/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence."
         },
         {
           "prompt": "급행 열차가 ___ 사람들이 무리하게 탔어요",
@@ -722,7 +722,7 @@
           "explanation": "~자마자 means as soon as, while ~자 can mark the moment one action happens before another.\n\nUse them when the second event follows immediately or at the point when the first event occurs.\n\nAttach ~자마자 to a verb stem. Use verb stem + ~자 in the temporal construction and follow the source examples for the difference.",
           "source_sentence": "급행 열차가 도착하자마자 사람들이 무리하게 탔어요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-84-91/lesson-84/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence."
         },
         {
           "prompt": "선수들이 ___ 저는 소리를 질러 환호할 거예요",
@@ -732,7 +732,7 @@
           "explanation": "~자마자 means as soon as, while ~자 can mark the moment one action happens before another.\n\nUse them when the second event follows immediately or at the point when the first event occurs.\n\nAttach ~자마자 to a verb stem. Use verb stem + ~자 in the temporal construction and follow the source examples for the difference.",
           "source_sentence": "선수들이 나오자마자 저는 소리를 질러 환호할 거예요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-84-91/lesson-84/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence."
         },
         {
           "prompt": "이 신제품이 ___ 우리가 특허를 신청해야 돼요",
@@ -742,7 +742,7 @@
           "explanation": "~자마자 means as soon as, while ~자 can mark the moment one action happens before another.\n\nUse them when the second event follows immediately or at the point when the first event occurs.\n\nAttach ~자마자 to a verb stem. Use verb stem + ~자 in the temporal construction and follow the source examples for the difference.",
           "source_sentence": "이 신제품이 나오자마자 우리가 특허를 신청해야 돼요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-84-91/lesson-84/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence."
         },
         {
           "prompt": "이 붕대를 ___ 애기가 기어 다니기 시작해도 돼요",
@@ -752,7 +752,7 @@
           "explanation": "~자마자 means as soon as, while ~자 can mark the moment one action happens before another.\n\nUse them when the second event follows immediately or at the point when the first event occurs.\n\nAttach ~자마자 to a verb stem. Use verb stem + ~자 in the temporal construction and follow the source examples for the difference.",
           "source_sentence": "이 붕대를 풀자마자 애기가 기어 다니기 시작해도 돼요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-84-91/lesson-84/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence."
         }
       ],
       "source_status": "published",
@@ -884,17 +884,17 @@
           "explanation": "~는 게 아니라 means not A but B and corrects or contrasts an earlier assumption.\n\nUse it to deny one description and replace it with the more accurate one.\n\nNominalize the first clause with 것, contract 것 + 이 to 게, then add 아니라 and the contrasting clause.",
           "source_sentence": "이 숙제 핵심은 이 두 개를 구별하는 게 아니라 두 개를 설명하는 거예요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-84-91/lesson-86/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence."
         },
         {
           "prompt": "파업을 금년에 ___ 내년에 할 거예요",
-          "translation": "We don’t go on strike this year, we will do it next year",
+          "translation": "We aren’t going on strike this year; we’ll do it next year.",
           "answer": "하는 게 아니라",
           "hint": "Base form: 하다",
           "explanation": "~는 게 아니라 means not A but B and corrects or contrasts an earlier assumption.\n\nUse it to deny one description and replace it with the more accurate one.\n\nNominalize the first clause with 것, contract 것 + 이 to 게, then add 아니라 and the contrasting clause.",
           "source_sentence": "파업을 금년에 하는 게 아니라 내년에 할 거예요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-84-91/lesson-86/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence."
         },
         {
           "prompt": "저는 한국에서 ___ 캐나다에서 태어난 교포예요",
@@ -904,7 +904,7 @@
           "explanation": "~는 게 아니라 means not A but B and corrects or contrasts an earlier assumption.\n\nUse it to deny one description and replace it with the more accurate one.\n\nNominalize the first clause with 것, contract 것 + 이 to 게, then add 아니라 and the contrasting clause.",
           "source_sentence": "저는 한국에서 태어난 게 아니라 캐나다에서 태어난 교포예요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-84-91/lesson-86/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence."
         },
         {
           "prompt": "제품 생산을 ___ 그 문제를 해결해서 곧 다시 생산할 거예요",
@@ -914,17 +914,17 @@
           "explanation": "~는 게 아니라 means not A but B and corrects or contrasts an earlier assumption.\n\nUse it to deny one description and replace it with the more accurate one.\n\nNominalize the first clause with 것, contract 것 + 이 to 게, then add 아니라 and the contrasting clause.",
           "source_sentence": "제품 생산을 중단하는 게 아니라 그 문제를 해결해서 곧 다시 생산할 거예요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-84-91/lesson-86/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence."
         },
         {
-          "prompt": "우리 둘 다 같은 시간이 ___ 교대하는 거에요",
-          "translation": "We don’t both work at the same time, we take turns doing it",
+          "prompt": "우리 둘 다 같은 시간에 ___ 교대하는 거예요",
+          "translation": "We don’t work at the same time; we work in shifts.",
           "answer": "일하는 게 아니라",
           "hint": "Base form: 일하다",
           "explanation": "~는 게 아니라 means not A but B and corrects or contrasts an earlier assumption.\n\nUse it to deny one description and replace it with the more accurate one.\n\nNominalize the first clause with 것, contract 것 + 이 to 게, then add 아니라 and the contrasting clause.",
-          "source_sentence": "우리 둘 다 같은 시간이 일하는 게 아니라 교대하는 거에요",
+          "source_sentence": "우리 둘 다 같은 시간에 일하는 게 아니라 교대하는 거예요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-84-91/lesson-86/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence."
         }
       ],
       "source_status": "published",
@@ -1006,7 +1006,7 @@
         },
         {
           "prompt": "그 부품이 고장이 나서 수리비가 얼마인지 ___",
-          "translation": "That part is broken, so I decided to go to the store tomorrow to see how much the repair cost will be",
+          "translation": "That part is broken, so I decided to go find out how much the repair would cost.",
           "answer": "알아보러 가기로 했어요",
           "hint": "Base form: 가다",
           "explanation": "~기로 하다 means decide to or agree to do something.\n\nUse it for a decision, agreement or plan that has been made.\n\nAttach ~기로 하다 to the verb stem and conjugate 하다 for tense and politeness; add the subject or context of the decision as needed.",
@@ -1054,7 +1054,7 @@
           "answer": "준비했다가",
           "hint": "Base form: 준비하다",
           "explanation": "~다가 links an action that is interrupted or changes into another action. ~았/었다가 describes a completed action followed by a change or reversal.\n\nUse it when something happens while doing another thing, or when a state/action changes after being completed.\n\nAttach ~다가 to the first verb. Use ~았/었다가 when the first action is completed before the second situation begins.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "저는 공무원 시험을 준비했다가 포기했어요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-84-91/lesson-88/"
         },
@@ -1064,7 +1064,7 @@
           "answer": "했다가",
           "hint": "Base form: 하다",
           "explanation": "~다가 links an action that is interrupted or changes into another action. ~았/었다가 describes a completed action followed by a change or reversal.\n\nUse it when something happens while doing another thing, or when a state/action changes after being completed.\n\nAttach ~다가 to the first verb. Use ~았/었다가 when the first action is completed before the second situation begins.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "저는 그녀한테 데이트를 하자고 했다가 거절당했어요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-84-91/lesson-88/"
         },
@@ -1074,7 +1074,7 @@
           "answer": "탔다가",
           "hint": "Base form: 타다",
           "explanation": "~다가 links an action that is interrupted or changes into another action. ~았/었다가 describes a completed action followed by a change or reversal.\n\nUse it when something happens while doing another thing, or when a state/action changes after being completed.\n\nAttach ~다가 to the first verb. Use ~았/었다가 when the first action is completed before the second situation begins.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "임산부가 전철을 탔다가 자리가 없어서 전철에서 내렸어요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-84-91/lesson-88/"
         },
@@ -1084,7 +1084,7 @@
           "answer": "떨어졌다가",
           "hint": "Base form: 떨어지다",
           "explanation": "~다가 links an action that is interrupted or changes into another action. ~았/었다가 describes a completed action followed by a change or reversal.\n\nUse it when something happens while doing another thing, or when a state/action changes after being completed.\n\nAttach ~다가 to the first verb. Use ~았/었다가 when the first action is completed before the second situation begins.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "날씨가 영하 10도까지 떨어졌다가 다시 영상으로 올랐어요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-84-91/lesson-88/"
         },
@@ -1094,7 +1094,7 @@
           "answer": "보수적이었다가",
           "hint": "Base form: 보수적이다",
           "explanation": "~다가 links an action that is interrupted or changes into another action. ~았/었다가 describes a completed action followed by a change or reversal.\n\nUse it when something happens while doing another thing, or when a state/action changes after being completed.\n\nAttach ~다가 to the first verb. Use ~았/었다가 when the first action is completed before the second situation begins.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "장모님이 한때 보수적이었다가 나이가 들면서 성격이 변했어요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-84-91/lesson-88/"
         }
@@ -1142,7 +1142,7 @@
           "answer": "인구에 비해",
           "hint": "Base form: 인구",
           "explanation": "비교하다 means compare, and ~에 비해 means compared to or in comparison with.\n\nUse them when evaluating similarities, differences or relative levels between people, things or situations.\n\nUse N과/와 비교하다 for the comparison, or N에 비해(서) before the result; conjugate the surrounding predicate normally.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "한국 인구는 캐나다 인구에 비해 조금 많아요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-84-91/lesson-89/"
         },
@@ -1152,18 +1152,18 @@
           "answer": "학교에 비해",
           "hint": "Base form: 학교",
           "explanation": "비교하다 means compare, and ~에 비해 means compared to or in comparison with.\n\nUse them when evaluating similarities, differences or relative levels between people, things or situations.\n\nUse N과/와 비교하다 for the comparison, or N에 비해(서) before the result; conjugate the surrounding predicate normally.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "우리 학교는 다른 학교에 비해 영어 선생님이 많아요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-84-91/lesson-89/"
         },
         {
-          "prompt": "하철기에는 보통 가스비가 ___ 훨씬 적게 나와요",
+          "prompt": "하절기에는 보통 가스비가 ___ 훨씬 적게 나와요",
           "translation": "The gas bill is usually much lower in the summer compared to winter",
           "answer": "동절기에 비해",
           "hint": "Base form: 동절기",
           "explanation": "비교하다 means compare, and ~에 비해 means compared to or in comparison with.\n\nUse them when evaluating similarities, differences or relative levels between people, things or situations.\n\nUse N과/와 비교하다 for the comparison, or N에 비해(서) before the result; conjugate the surrounding predicate normally.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
-          "source_sentence": "하철기에는 보통 가스비가 동절기에 비해 훨씬 적게 나와요",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
+          "source_sentence": "하절기에는 보통 가스비가 동절기에 비해 훨씬 적게 나와요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-84-91/lesson-89/"
         },
         {
@@ -1172,7 +1172,7 @@
           "answer": "학생들에 비해",
           "hint": "Base form: 학생",
           "explanation": "비교하다 means compare, and ~에 비해 means compared to or in comparison with.\n\nUse them when evaluating similarities, differences or relative levels between people, things or situations.\n\nUse N과/와 비교하다 for the comparison, or N에 비해(서) before the result; conjugate the surrounding predicate normally.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "대체로 중학교 학생들이 고등학교 학생들에 비해 키가 작아요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-84-91/lesson-89/"
         },
@@ -1182,7 +1182,7 @@
           "answer": "곳에 비해",
           "hint": "Base form: 곳",
           "explanation": "비교하다 means compare, and ~에 비해 means compared to or in comparison with.\n\nUse them when evaluating similarities, differences or relative levels between people, things or situations.\n\nUse N과/와 비교하다 for the comparison, or N에 비해(서) before the result; conjugate the surrounding predicate normally.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "이곳은 다른 곳에 비해 공기가 맑고 깨끗해서 더 쾌적하게 느껴져요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-84-91/lesson-89/"
         }
@@ -1236,7 +1236,7 @@
           "answer": "토요일이잖아요",
           "hint": "Base form: 토요일",
           "explanation": "~잖다 and ~잖아요 remind the listener of shared knowledge or something the speaker assumes should be known.\n\nUse them to point out an obvious fact, give a reminder or add a mildly persuasive or corrective tone.\n\nAttach ~잖다 to the clause in the appropriate tense and politeness form; polite speech commonly uses ~잖아요.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Embedded/quoted form; the sentence-final clause determines the overall speech level.",
           "source_sentence": "내일은 토요일이잖아요! 그래서 우리가 일찍 가야 될 것 같아요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-84-91/lesson-90/"
         },
@@ -1266,7 +1266,7 @@
           "answer": "말대답을 했잖아",
           "hint": "Base form: 하다",
           "explanation": "~잖다 and ~잖아요 remind the listener of shared knowledge or something the speaker assumes should be known.\n\nUse them to point out an obvious fact, give a reminder or add a mildly persuasive or corrective tone.\n\nAttach ~잖다 to the clause in the appropriate tense and politeness form; polite speech commonly uses ~잖아요.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "선생님이 왜 화가 났냐고? 선생님에게 말대답을 했잖아! 선생님에게 그렇게 맞서면 당연히 선생님이 화가 나실 거예요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-84-91/lesson-90/"
         }
@@ -1310,7 +1310,7 @@
       "cards": [
         {
           "prompt": "저는 요즘에 너무 늦게 자요. 일이 ___",
-          "translation": "These days I am going to bed too late. Because I have so much work.",
+          "translation": "These days I’ve been going to bed very late. I have a lot of work.",
           "answer": "많거든요",
           "hint": "Base form: 많다",
           "explanation": "~거든(요) gives a reason, background or correction, and can also set up a condition in conversation.\n\nUse it when adding an explanation, revealing relevant background or saying if/when something is the case.\n\nAttach ~거든(요) to the clause using the form required for verbs, adjectives and nouns; follow the conversational placement in HTSK.",
@@ -1320,7 +1320,7 @@
         },
         {
           "prompt": "문을 닫았어요. 이제 ___.",
-          "translation": "I closed the door. Because the air conditioner is running.",
+          "translation": "I closed the door because the air conditioning is on.",
           "answer": "냉방 중이거든요",
           "hint": "Base form: 중",
           "explanation": "~거든(요) gives a reason, background or correction, and can also set up a condition in conversation.\n\nUse it when adding an explanation, revealing relevant background or saying if/when something is the case.\n\nAttach ~거든(요) to the clause using the form required for verbs, adjectives and nouns; follow the conversational placement in HTSK.",
@@ -1349,13 +1349,13 @@
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-84-91/lesson-91/"
         },
         {
-          "prompt": "이제 직원들이 부장님을 아주 잘 하고 있어요. 부장님이 아직 자기 후계자를 ___.",
-          "translation": "Everybody is being nice to the boss now. Because he hasn’t chosen/designated his successor yet.",
+          "prompt": "요즘 직원들이 부장님께 잘해요. 부장님이 아직 자기 후계자를 ___",
+          "translation": "The employees are treating the department head well these days because he hasn’t appointed a successor yet.",
           "answer": "지명하지 않았거든요",
           "hint": "Base form: 지명하다",
           "explanation": "~거든(요) gives a reason, background or correction, and can also set up a condition in conversation.\n\nUse it when adding an explanation, revealing relevant background or saying if/when something is the case.\n\nAttach ~거든(요) to the clause using the form required for verbs, adjectives and nouns; follow the conversational placement in HTSK.",
           "answer_form": "Polite conversational speech (해요체).",
-          "source_sentence": "이제 직원들이 부장님을 아주 잘 하고 있어요. 부장님이 아직 자기 후계자를 지명하지 않았거든요.",
+          "source_sentence": "요즘 직원들이 부장님께 잘해요. 부장님이 아직 자기 후계자를 지명하지 않았거든요.",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-84-91/lesson-91/"
         }
       ],
@@ -1404,7 +1404,7 @@
           "explanation": "~도록 has several meanings in HTSK, including so that, to the extent that and until a point is reached.\n\nUse it for purpose or result, degree and duration, choosing the interpretation from context.\n\nAttach ~도록 to the verb or adjective clause. The main clause and the surrounding adverbs determine which of the source meanings applies.",
           "source_sentence": "아침에 일찍 일어나도록 어젯밤에 일찍 잤어요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-92-100/lesson-82/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence."
         },
         {
           "prompt": "버스를 ___ 정류장으로 뛰어 갔어요",
@@ -1414,7 +1414,7 @@
           "explanation": "~도록 has several meanings in HTSK, including so that, to the extent that and until a point is reached.\n\nUse it for purpose or result, degree and duration, choosing the interpretation from context.\n\nAttach ~도록 to the verb or adjective clause. The main clause and the surrounding adverbs determine which of the source meanings applies.",
           "source_sentence": "버스를 놓치지 않도록 정류장으로 뛰어 갔어요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-92-100/lesson-82/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence."
         },
         {
           "prompt": "학생들이 ___ 천천히 말했어요",
@@ -1424,7 +1424,7 @@
           "explanation": "~도록 has several meanings in HTSK, including so that, to the extent that and until a point is reached.\n\nUse it for purpose or result, degree and duration, choosing the interpretation from context.\n\nAttach ~도록 to the verb or adjective clause. The main clause and the surrounding adverbs determine which of the source meanings applies.",
           "source_sentence": "학생들이 알아들을 수 있도록 천천히 말했어요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-92-100/lesson-82/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence."
         },
         {
           "prompt": "그 범죄자는 범죄를 저지를 때 피해자가 자기를 ___ 마스크를 써요",
@@ -1434,7 +1434,7 @@
           "explanation": "~도록 has several meanings in HTSK, including so that, to the extent that and until a point is reached.\n\nUse it for purpose or result, degree and duration, choosing the interpretation from context.\n\nAttach ~도록 to the verb or adjective clause. The main clause and the surrounding adverbs determine which of the source meanings applies.",
           "source_sentence": "그 범죄자는 범죄를 저지를 때 피해자가 자기를 알아볼 수 없도록 마스크를 써요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-92-100/lesson-82/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence."
         },
         {
           "prompt": "다른 승객들이 ___ 신문을 읽지 마세요",
@@ -1444,7 +1444,7 @@
           "explanation": "~도록 has several meanings in HTSK, including so that, to the extent that and until a point is reached.\n\nUse it for purpose or result, degree and duration, choosing the interpretation from context.\n\nAttach ~도록 to the verb or adjective clause. The main clause and the surrounding adverbs determine which of the source meanings applies.",
           "source_sentence": "다른 승객들이 불편하지 않도록 신문을 읽지 마세요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-92-100/lesson-82/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence."
         }
       ],
       "source_status": "published",
@@ -1471,49 +1471,49 @@
     {
       "unit": 4,
       "lesson_number": 93,
-      "title": "Seeking agreement with ~지/~죠",
-      "pattern": "~지요 / ~죠",
-      "explanation": "Original practice for the HTSK Lesson 93 focus. Use the official lesson for the full explanation and additional examples.",
+      "title": "~지 / ~죠: confirmation, self-questioning and obligation",
+      "pattern": "~지 / ~지요 / ~죠",
+      "explanation": "~지/~죠 often turns a statement into a question that checks or reconfirms what the speaker believes. With a question word, it can also soften a question or express a question to oneself: 누구를 만나지? means “Who should I meet?” In colloquial use, ~지 can also replace 하다/되다 after ~아/어야 to express “should/must.”",
       "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-92-100/lesson-93/",
       "cards": [
         {
           "prompt": "선생님! ___?",
-          "translation": "Teacher! You are busy, aren’t you?",
+          "translation": "You’re busy, aren’t you?",
           "answer": "바쁘죠",
           "hint": "Base form: 바쁘다",
-          "explanation": "~지 and the polite ~지요/~죠 seek agreement, confirm information or soften a statement.\n\nUse them when asking the listener to agree, checking shared knowledge or making a conversational assertion.\n\nAttach ~지 to the predicate; use ~지요 or the contracted ~죠 in polite speech, with tense marked before the ending.",
+          "explanation": "바쁘다 means “to be busy.” Before polite confirmation -죠, the stem 바쁘- changes ㅡ to ㅏ after the ㅂ irregular change: 바빠요/바쁘죠? Here -죠 asks the listener to confirm what the speaker expects.",
           "answer_form": "Polite conversational speech (해요체).",
           "source_sentence": "선생님! 바쁘죠?",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-92-100/lesson-93/"
         },
         {
           "prompt": "누구를 ___?",
-          "translation": "Who should I meet?",
+          "translation": "Who should I meet? (A question to oneself while deciding.)",
           "answer": "만나지",
           "hint": "Base form: 만나다",
-          "explanation": "~지 and the polite ~지요/~죠 seek agreement, confirm information or soften a statement.\n\nUse them when asking the listener to agree, checking shared knowledge or making a conversational assertion.\n\nAttach ~지 to the predicate; use ~지요 or the contracted ~죠 in polite speech, with tense marked before the ending.",
-          "answer_form": "No sentence-final speech level is encoded in this answer; treat its register as context-dependent.",
+          "explanation": "만나다 is the dictionary form (“to meet”). In 누구를 만나지?, 누구를 is “whom” marked as the object by 를; 만나- takes the plain conversational question ending -지. Here it is self-directed deliberation (“Who should I meet?”), not a tag question seeking agreement. The polite confirmation counterpart is commonly -죠/-지요.",
+          "answer_form": "Plain conversational deliberative question (self-directed)",
           "source_sentence": "누구를 만나지?",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-92-100/lesson-93/"
         },
         {
           "prompt": "이 향기가 ___?",
-          "translation": "This smell/fragrance is nice, isn’t it?",
+          "translation": "This fragrance is nice, isn’t it? (casual speech)",
           "answer": "좋지",
           "hint": "Base form: 좋다",
-          "explanation": "~지 and the polite ~지요/~죠 seek agreement, confirm information or soften a statement.\n\nUse them when asking the listener to agree, checking shared knowledge or making a conversational assertion.\n\nAttach ~지 to the predicate; use ~지요 or the contracted ~죠 in polite speech, with tense marked before the ending.",
+          "explanation": "좋다 means “to be good/nice.” Its stem 좋- takes -지, a casual confirmation question here. Because this is plain casual speech, use it with someone you can address informally; a polite version is 좋죠?",
           "answer_form": "No sentence-final speech level is encoded in this answer; treat its register as context-dependent.",
           "source_sentence": "이 향기가 좋지?",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-92-100/lesson-93/"
         },
         {
-          "prompt": "그 사람의 가족이 재산이 ___?",
-          "translation": "That person’s family has a lot of wealth/assets, right?",
+          "prompt": "그 사람은 재산이 ___?",
+          "translation": "That person is quite wealthy, right?",
           "answer": "많죠",
           "hint": "Base form: 많다",
-          "explanation": "~지 and the polite ~지요/~죠 seek agreement, confirm information or soften a statement.\n\nUse them when asking the listener to agree, checking shared knowledge or making a conversational assertion.\n\nAttach ~지 to the predicate; use ~지요 or the contracted ~죠 in polite speech, with tense marked before the ending.",
+          "explanation": "많다 means “to be many/a lot.” The descriptive stem 많- takes polite confirmation ending -죠. The topic marker 은 sets up the person as the topic; the speaker checks an expected fact.",
           "answer_form": "Polite conversational speech (해요체).",
-          "source_sentence": "그 사람의 가족이 재산이 많죠?",
+          "source_sentence": "그 사람은 재산이 많죠?",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-92-100/lesson-93/"
         },
         {
@@ -1521,7 +1521,7 @@
           "translation": "You didn’t go to school yesterday, did you?",
           "answer": "갔죠",
           "hint": "Base form: 가다",
-          "explanation": "~지 and the polite ~지요/~죠 seek agreement, confirm information or soften a statement.\n\nUse them when asking the listener to agree, checking shared knowledge or making a conversational assertion.\n\nAttach ~지 to the predicate; use ~지요 or the contracted ~죠 in polite speech, with tense marked before the ending.",
+          "explanation": "가다 means “to go.” The past form is 가- + 았- → 갔-, followed by polite confirmation -죠. 안 negates the verb; 에 marks the destination/location. The question checks an assumption about yesterday.",
           "answer_form": "Polite conversational speech (해요체).",
           "source_sentence": "어제 학교에 안 갔죠?",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-92-100/lesson-93/"
@@ -1530,9 +1530,9 @@
       "source_status": "published",
       "source_title": "Seeking agreement with ~지/~죠",
       "source_pattern": "~지요 / ~죠",
-      "meaning": "~지 and the polite ~지요/~죠 seek agreement, confirm information or soften a statement.",
-      "when_to_use": "Use them when asking the listener to agree, checking shared knowledge or making a conversational assertion.",
-      "how_to_build": "Attach ~지 to the predicate; use ~지요 or the contracted ~죠 in polite speech, with tense marked before the ending.",
+      "meaning": "~지/~죠 can seek confirmation or reconfirm shared information. With a question word it may ask for remembered information or express self-directed deliberation. A separate colloquial use replaces 하다/되다 after ~아/어야: 가야지 (“I should go”).",
+      "when_to_use": "Use ~지 in informal conversation and ~죠 as its polite counterpart for confirmation. With question words, use it for softened questions or self-questioning (누구를 만나지? “Who should I meet?”). Use ~아/어야지 colloquially for “should/must.”",
+      "how_to_build": "Attach 지 to the predicate stem; attach 지요 or the contraction 죠 for polite confirmation. In past/future questions, place it after the tense form (갔죠, 갈 거죠). In the obligation use, attach 지 after ~아/어야 and omit 하다/되다: 가야지.",
       "examples": [
         [
           "나는 지금 가야지!",
@@ -1602,7 +1602,7 @@
         },
         {
           "prompt": "무엇을 먹을지 결정을 못해서 그냥 집에 있던 찌개를 ___",
-          "translation": "We couldn’t decide what to eat, so we ended up just eating the stew that had at home",
+          "translation": "We couldn’t decide what to eat, so we ended up eating the stew we had at home.",
           "answer": "먹게 되었어요",
           "hint": "Base form: 먹다",
           "explanation": "~게 되다 means come to, end up or become a situation, often describing a change that occurs.\n\nUse it when a new circumstance results from events, a decision or conditions rather than a simple deliberate action.\n\nAttach verb or adjective + ~게 되다 and conjugate 되다; use the tense and politeness of 되다 for the new state.",
@@ -1680,7 +1680,7 @@
         },
         {
           "prompt": "그 지역에서 살아 남은 사람들은 ___",
-          "translation": "The only people left in that area are the natives",
+          "translation": "The only people left in that area are the Indigenous people.",
           "answer": "원주민뿐이에요",
           "hint": "Base form: 원주민",
           "explanation": "뿐 means only or just, and ~뿐만 아니라 means not only A but also B.\n\nUse them to limit a statement or to add a second, stronger item to the first.\n\nUse noun + 뿐 or clause + 것일 뿐 as appropriate. Use N뿐만 아니라 or the clause construction before the additional clause.",
@@ -1742,7 +1742,7 @@
           "answer": "보려면",
           "hint": "Base form: 보다",
           "explanation": "~(으)려면 means if one wants to or in order to, provided that a condition is met.\n\nUse it when stating what must be true or done in order to reach a goal.\n\nAttach ~려면 after a vowel or ㄹ stem and ~으려면 after another consonant; follow it with the needed condition or requirement.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "예쁜 경치를 보려면 아침 일찍 일어나야 돼요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-92-100/lesson-96/"
         },
@@ -1752,7 +1752,7 @@
           "answer": "열려면",
           "hint": "Base form: 열다",
           "explanation": "~(으)려면 means if one wants to or in order to, provided that a condition is met.\n\nUse it when stating what must be true or done in order to reach a goal.\n\nAttach ~려면 after a vowel or ㄹ stem and ~으려면 after another consonant; follow it with the needed condition or requirement.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "문을 열려면 현관에서 직접 열쇠로 열어 주세요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-92-100/lesson-96/"
         },
@@ -1762,7 +1762,7 @@
           "answer": "맞이하려면",
           "hint": "Base form: 맞이하다",
           "explanation": "~(으)려면 means if one wants to or in order to, provided that a condition is met.\n\nUse it when stating what must be true or done in order to reach a goal.\n\nAttach ~려면 after a vowel or ㄹ stem and ~으려면 after another consonant; follow it with the needed condition or requirement.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "새해를 맞이하려면 우선 새해 계획부터 짜야 해요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-92-100/lesson-96/"
         },
@@ -1772,18 +1772,18 @@
           "answer": "개발하려면",
           "hint": "Base form: 개발하다",
           "explanation": "~(으)려면 means if one wants to or in order to, provided that a condition is met.\n\nUse it when stating what must be true or done in order to reach a goal.\n\nAttach ~려면 after a vowel or ㄹ stem and ~으려면 after another consonant; follow it with the needed condition or requirement.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "땅을 개발하려면 땅 주변 환경을 먼저 정리해야 돼요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-92-100/lesson-96/"
         },
         {
-          "prompt": "자기개발에 ___ 돈을 낭비하지 말고 매달 저축하는 게 중요해요",
-          "translation": "If you intend to work on improving yourself, don’t waste any money, and putting away money every month is important",
+          "prompt": "자기 계발에 ___ 돈을 낭비하지 말고 매달 저축하는 게 중요해요",
+          "translation": "If you want to work on personal development, it’s important to avoid wasting money and save every month.",
           "answer": "힘쓰려면",
           "hint": "Base form: 힘쓰다",
           "explanation": "~(으)려면 means if one wants to or in order to, provided that a condition is met.\n\nUse it when stating what must be true or done in order to reach a goal.\n\nAttach ~려면 after a vowel or ㄹ stem and ~으려면 after another consonant; follow it with the needed condition or requirement.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
-          "source_sentence": "자기개발에 힘쓰려면 돈을 낭비하지 말고 매달 저축하는 게 중요해요",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
+          "source_sentence": "자기 계발에 힘쓰려면 돈을 낭비하지 말고 매달 저축하는 게 중요해요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-92-100/lesson-96/"
         }
       ],
@@ -1832,7 +1832,7 @@
           "explanation": "갖다 is a colloquial contraction of 가지다 and has special behavior in common spoken forms.\n\nUse it in conversational Korean where speakers shorten 가지다, while recognizing that the full form remains possible.\n\nLearn the contracted lexical forms as shown by HTSK rather than applying a general verb rule; conjugate the resulting spoken form naturally.",
           "source_sentence": "용기를 가지고 힘내세요!",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-92-100/lesson-97/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence."
         },
         {
           "prompt": "이 문법 현상에 관심을 ___ 사람이 없어요",
@@ -1842,7 +1842,7 @@
           "explanation": "갖다 is a colloquial contraction of 가지다 and has special behavior in common spoken forms.\n\nUse it in conversational Korean where speakers shorten 가지다, while recognizing that the full form remains possible.\n\nLearn the contracted lexical forms as shown by HTSK rather than applying a general verb rule; conjugate the resulting spoken form naturally.",
           "source_sentence": "이 문법 현상에 관심을 가지는 사람이 없어요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-92-100/lesson-97/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence."
         },
         {
           "prompt": "저는 지난 주에 읽던 책을 마침내 ___ 왔어요",
@@ -1852,7 +1852,7 @@
           "explanation": "갖다 is a colloquial contraction of 가지다 and has special behavior in common spoken forms.\n\nUse it in conversational Korean where speakers shorten 가지다, while recognizing that the full form remains possible.\n\nLearn the contracted lexical forms as shown by HTSK rather than applying a general verb rule; conjugate the resulting spoken form naturally.",
           "source_sentence": "저는 지난 주에 읽던 책을 마침내 가지고 왔어요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-92-100/lesson-97/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence."
         },
         {
           "prompt": "최종적으로 아무도 그녀에게 관심을 ___ 않았어요",
@@ -1862,7 +1862,7 @@
           "explanation": "갖다 is a colloquial contraction of 가지다 and has special behavior in common spoken forms.\n\nUse it in conversational Korean where speakers shorten 가지다, while recognizing that the full form remains possible.\n\nLearn the contracted lexical forms as shown by HTSK rather than applying a general verb rule; conjugate the resulting spoken form naturally.",
           "source_sentence": "최종적으로 아무도 그녀에게 관심을 가지지 않았어요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-92-100/lesson-97/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence."
         },
         {
           "prompt": "지금까지 아주 끔찍한 시간인 것을 알고 있지만 조금 더 힘내고 ___ 다시 나가 보세요",
@@ -1872,7 +1872,7 @@
           "explanation": "갖다 is a colloquial contraction of 가지다 and has special behavior in common spoken forms.\n\nUse it in conversational Korean where speakers shorten 가지다, while recognizing that the full form remains possible.\n\nLearn the contracted lexical forms as shown by HTSK rather than applying a general verb rule; conjugate the resulting spoken form naturally.",
           "source_sentence": "지금까지 아주 끔찍한 시간인 것을 알고 있지만 조금 더 힘내고 자신감을 가지고 다시 나가 보세요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-92-100/lesson-97/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence."
         }
       ],
       "source_status": "published",
@@ -1920,7 +1920,7 @@
           "explanation": "척하다 means pretend or act as if. It combines with noun-like clause forms such as ~는 척하다.\n\nUse it when someone behaves as though something is true while the speaker indicates that it is not necessarily true.\n\nUse noun + 척하다 or place the appropriate modifier before 척하다: V-는 척하다, V-ㄴ/은 척하다 and related tense forms.",
           "source_sentence": "그 사람이 부자인 척하고 항상 돈의 중요성을 강조했어요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-92-100/lesson-98/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence."
         },
         {
           "prompt": "그 단체가 우리 사생활을 ___ 개인 정보를 유출했어요",
@@ -1930,7 +1930,7 @@
           "explanation": "척하다 means pretend or act as if. It combines with noun-like clause forms such as ~는 척하다.\n\nUse it when someone behaves as though something is true while the speaker indicates that it is not necessarily true.\n\nUse noun + 척하다 or place the appropriate modifier before 척하다: V-는 척하다, V-ㄴ/은 척하다 and related tense forms.",
           "source_sentence": "그 단체가 우리 사생활을 보호하는 척하고 개인 정보를 유출했어요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-92-100/lesson-98/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence."
         },
         {
           "prompt": "그 친구가 팔에 덴 자국을 못 ___ 얘기했어요",
@@ -1940,7 +1940,7 @@
           "explanation": "척하다 means pretend or act as if. It combines with noun-like clause forms such as ~는 척하다.\n\nUse it when someone behaves as though something is true while the speaker indicates that it is not necessarily true.\n\nUse noun + 척하다 or place the appropriate modifier before 척하다: V-는 척하다, V-ㄴ/은 척하다 and related tense forms.",
           "source_sentence": "그 친구가 팔에 덴 자국을 못 본 척하고 얘기했어요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-92-100/lesson-98/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence."
         },
         {
           "prompt": "물이 흐르는 소리를 못 ___ 그냥 잤어요",
@@ -1950,7 +1950,7 @@
           "explanation": "척하다 means pretend or act as if. It combines with noun-like clause forms such as ~는 척하다.\n\nUse it when someone behaves as though something is true while the speaker indicates that it is not necessarily true.\n\nUse noun + 척하다 or place the appropriate modifier before 척하다: V-는 척하다, V-ㄴ/은 척하다 and related tense forms.",
           "source_sentence": "물이 흐르는 소리를 못 들은 척하고 그냥 잤어요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-92-100/lesson-98/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence."
         },
         {
           "prompt": "학생이 그 문단을 ___ 수업 시간 동안 그냥 앉아 있었어요",
@@ -1960,7 +1960,7 @@
           "explanation": "척하다 means pretend or act as if. It combines with noun-like clause forms such as ~는 척하다.\n\nUse it when someone behaves as though something is true while the speaker indicates that it is not necessarily true.\n\nUse noun + 척하다 or place the appropriate modifier before 척하다: V-는 척하다, V-ㄴ/은 척하다 and related tense forms.",
           "source_sentence": "학생이 그 문단을 읽는 척하고 수업 시간 동안 그냥 앉아 있었어요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-92-100/lesson-98/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence."
         }
       ],
       "source_status": "published",
@@ -2002,7 +2002,7 @@
           "answer": "옮기더라도",
           "hint": "Base form: 옮기다",
           "explanation": "~더라도 means even if or even though, with a strong concessive meaning.\n\nUse it when the result remains valid despite an extreme, hypothetical or accepted condition.\n\nAttach ~더라도 to the verb, adjective or noun predicate using the patterns in HTSK; conjugate the main clause normally.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "그 소파를 방에서 옮기더라도 공간이 없을 거예요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-92-100/lesson-99/"
         },
@@ -2012,7 +2012,7 @@
           "answer": "보더라도",
           "hint": "Base form: 보다",
           "explanation": "~더라도 means even if or even though, with a strong concessive meaning.\n\nUse it when the result remains valid despite an extreme, hypothetical or accepted condition.\n\nAttach ~더라도 to the verb, adjective or noun predicate using the patterns in HTSK; conjugate the main clause normally.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "이 시험을 잘 보더라도 국내 대학교에 입학하지 못할 거예요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-92-100/lesson-99/"
         },
@@ -2022,7 +2022,7 @@
           "answer": "가더라도",
           "hint": "Base form: 가다",
           "explanation": "~더라도 means even if or even though, with a strong concessive meaning.\n\nUse it when the result remains valid despite an extreme, hypothetical or accepted condition.\n\nAttach ~더라도 to the verb, adjective or noun predicate using the patterns in HTSK; conjugate the main clause normally.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "이 술집은 인기가 많아서 일찍 가더라도 입장할 수 없을지도 몰라요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-92-100/lesson-99/"
         },
@@ -2032,7 +2032,7 @@
           "answer": "하더라도",
           "hint": "Base form: 하다",
           "explanation": "~더라도 means even if or even though, with a strong concessive meaning.\n\nUse it when the result remains valid despite an extreme, hypothetical or accepted condition.\n\nAttach ~더라도 to the verb, adjective or noun predicate using the patterns in HTSK; conjugate the main clause normally.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "제대로 운동을 하더라도 스트레칭을 하지 않으면 효과가 별로 없어요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-92-100/lesson-99/"
         },
@@ -2042,7 +2042,7 @@
           "answer": "있더라도",
           "hint": "Base form: 있다",
           "explanation": "~더라도 means even if or even though, with a strong concessive meaning.\n\nUse it when the result remains valid despite an extreme, hypothetical or accepted condition.\n\nAttach ~더라도 to the verb, adjective or noun predicate using the patterns in HTSK; conjugate the main clause normally.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "그 작가를 만날 기회가 있더라도 부끄러워서 눈을 바라보고 악수하지 못할 거예요",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-92-100/lesson-99/"
         }
@@ -2079,7 +2079,7 @@
     {
       "unit": 4,
       "lesson_number": 100,
-      "title": "Expectation and supposition with ~ㄹ/을 텐데",
+      "title": "Expectation and reason with ~ㄹ/을 텐데 and ~ㄹ/을 테니까",
       "pattern": "~ㄹ/을 텐데(요), ~ㄹ/을 테니까",
       "explanation": "Original practice for the HTSK Lesson 100 focus. Use the official lesson for the full explanation and additional examples.",
       "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-92-100/lesson-100/",
@@ -2115,28 +2115,28 @@
           "answer_form": "No sentence-final speech level is encoded in this answer; treat its register as context-dependent."
         },
         {
-          "prompt": "그 식당이 이미 ___",
-          "translation": "The restaurant is probably already closed (Ugh, it’s too bad because the restaurant will probably already be closed/I’m irritated/worried because the restaurant will probably already be closed)",
-          "answer": "닫았을 텐데",
-          "hint": "Base form: 닫다",
-          "explanation": "~ㄹ/을 텐데 expresses an expected or assumed situation, often with a nuance of regret or contrast. ~ㄹ/을 테니까 gives a related basis or expectation.\n\nUse it for supposition, anticipated conditions, gentle contradiction or giving a reason based on what is expected.\n\nAttach ~ㄹ 텐데 after a vowel or ㄹ stem and ~을 텐데 after another consonant. Use ~ㄹ/을 테니까 in the clause pattern explained by HTSK.",
-          "source_sentence": "그 식당이 이미 닫았을 텐데",
+          "prompt": "제가 먼저 자리를 ___ 천천히 오세요",
+          "translation": "I’ll save a seat first, so take your time.",
+          "answer": "맡을 테니까",
+          "hint": "Base form: 맡다",
+          "explanation": "~ㄹ/을 테니까 presents the speaker’s intention or expectation as a reason for the next clause. 맡다 has a consonant-final stem, so add -을 테니까: 맡을 테니까.",
+          "source_sentence": "제가 먼저 자리를 맡을 테니까 천천히 오세요.",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-92-100/lesson-100/",
           "answer_form": "No sentence-final speech level is encoded in this answer; treat its register as context-dependent."
         },
         {
-          "prompt": "퇴근시간이라서 길이 ___",
-          "translation": "The roads will probably be jammed because it is rush hour (Ugh, it’s too bad because the road will probably be jammed because it’s rush hour/I’m irritated/worried because the roads will probably be jammed)",
-          "answer": "막힐 텐데",
+          "prompt": "길이 많이 ___ 지하철을 타세요",
+          "translation": "Traffic will probably be heavy, so take the subway.",
+          "answer": "막힐 테니까",
           "hint": "Base form: 막히다",
-          "explanation": "~ㄹ/을 텐데 expresses an expected or assumed situation, often with a nuance of regret or contrast. ~ㄹ/을 테니까 gives a related basis or expectation.\n\nUse it for supposition, anticipated conditions, gentle contradiction or giving a reason based on what is expected.\n\nAttach ~ㄹ 텐데 after a vowel or ㄹ stem and ~을 텐데 after another consonant. Use ~ㄹ/을 테니까 in the clause pattern explained by HTSK.",
-          "source_sentence": "퇴근시간이라서 길이 막힐 텐데",
+          "explanation": "~ㄹ/을 테니까 presents a likely situation as a reason for the following suggestion. 막히다 has a vowel-final stem, so add -ㄹ 테니까: 막힐 테니까.",
+          "source_sentence": "길이 많이 막힐 테니까 지하철을 타세요.",
           "source_url": "https://www.howtostudykorean.com/upper-intermediate-korean-grammar/unit-4-lessons-92-100/lesson-100/",
           "answer_form": "No sentence-final speech level is encoded in this answer; treat its register as context-dependent."
         }
       ],
       "source_status": "published",
-      "source_title": "Expectation and supposition with ~ㄹ/을 텐데",
+      "source_title": "Expectation and reason with ~ㄹ/을 텐데 and ~ㄹ/을 테니까",
       "source_pattern": "~ㄹ/을 텐데(요), ~ㄹ/을 테니까",
       "meaning": "~ㄹ/을 텐데 expresses an expected or assumed situation, often with a nuance of regret or contrast. ~ㄹ/을 테니까 gives a related basis or expectation.",
       "when_to_use": "Use it for supposition, anticipated conditions, gentle contradiction or giving a reason based on what is expected.",
@@ -2162,7 +2162,7 @@
       "examples_source": "HTSK Lesson 100 page",
       "source_note": "The guide is a concise paraphrase of the official HTSK lesson; the examples are separate sentences taken from that lesson page, not from the SRS cards.",
       "level": "HTSK Unit 4",
-      "topic": "Expectation and supposition with ~ㄹ/을 텐데"
+      "topic": "Expectation and reason with ~ㄹ/을 텐데 and ~ㄹ/을 테니까"
     }
   ]
 }

@@ -87,7 +87,44 @@ def generated_target_phrase(pos: str, gloss: str, past: bool) -> str:
     if pos == "adjective": return g[3:] if g.startswith("be ") else g
     return g
 
+def manual_target_gloss(word: str, gloss: str) -> str:
+    """Keep the source meaning in dictionary form; never invent past-tense glosses."""
+    overrides = {
+        "하다": "to do; perform an action",
+        "있다": "to exist; be located; have (depending on context)",
+        "않다": "not to do; used to form negation",
+        "아니다": "not to be",
+        "버리다": "to throw away; also a grammatical auxiliary with a resultative/irreversible nuance",
+        "보다": "to see; watch; try; more than (depending on context)",
+        "말": "words; speech; end (depending on context)",
+        "차": "car/vehicle; tea; turn (depending on context)",
+        "배": "boat; stomach; pear; times/fold (depending on context)",
+        "수": "way; method; number; bound noun used in ability expressions (depending on context)",
+    }
+    value = re.sub(r"\s+", " ", gloss).strip()
+    if word in overrides: return overrides[word]
+    low = value.lower()
+    if low == "did it": return "to do"
+    if low == "be": return "to be; exist"
+    if low.startswith("did not "): return "not to " + low[8:]
+    if low.startswith("did be "): return "to be " + low[7:]
+    if low.startswith("did "): return "to " + low[4:]
+    return value[0].lower() + value[1:] if value else word
+
+def vocabulary_explanation(word: str, gloss: str, answer: str, pos: str) -> str:
+    """Give useful card-specific meaning and surface-form feedback without guessing morphology."""
+    if answer == word:
+        form = "The answer is the dictionary form here; use the sentence context to identify its intended sense."
+    elif answer.startswith(word):
+        suffix = answer[len(word):]
+        particles = {"은":"topic marker after a consonant", "는":"topic marker after a vowel", "이":"subject marker after a consonant", "가":"subject marker after a vowel", "을":"object marker after a consonant", "를":"object marker after a vowel", "에":"particle required by this context", "에서":"place-of-action particle required by this context", "로":"direction/means particle required by this context"}
+        form = f"The target is followed by {suffix}, the {particles[suffix]}." if suffix in particles else f"The answer is the contextual form {answer}; compare it with the dictionary form {word} and notice the attached ending or particle {suffix}."
+    else:
+        form = f"The answer is an inflected or derived contextual form: {word} → {answer}. Compare it with the dictionary form and use the sentence context to identify the change."
+    return f'Dictionary form: {word} — “{gloss}.” {form} The full sentence and translation show which sense is intended.'
+
 def make_card(row: dict, pack_id: str, seq: int) -> dict:
+    raise RuntimeError("Template card generation is disabled: author and proofread new cards before adding them to the production corpus.")
     word, gloss = row["word"], gloss_text(row["source_gloss"])
     if not word:
         raise ValueError(f"Cannot build a card without a headword: source {row['source_id']}")
@@ -107,9 +144,10 @@ def make_card(row: dict, pack_id: str, seq: int) -> dict:
         meaning_tokens = set(re.findall(r"[a-z]+", candidate["meaning"].lower()))
         translation_tokens = re.findall(r"[a-z]+", translation.lower())
         target_en = next((token for token in translation_tokens if token in meaning_tokens), candidate["meaning"])
+        target_en = manual_target_gloss(word, target_en)
     else:
         past = seq % 2 == 0
-        target_en = generated_target_phrase(pos, gloss, past)
+        target_en = manual_target_gloss(word, gloss)
         if pos == "verb":
             answer = conjugate(word, past)
             sentence = f"저는 어제 {answer}." if past else f"저는 오늘 {answer}."
@@ -133,31 +171,25 @@ def make_card(row: dict, pack_id: str, seq: int) -> dict:
     return {"id": f"{pack_id}_{seq:04d}", "pack_id": pack_id, "card_type":"context", "target":word,
             "part_of_speech":pos, "target_translation":target_en, "prompt":prompt, "source_sentence":sentence,
             "translation":translation, "answer":answer, "base_form":f"{word} ({pos})", "answer_form":answer_form,
-            "explanation":"Vocabulary practice: the blank requires this target word in the sentence.",
+            "explanation":vocabulary_explanation(word, target_en, answer, pos),
             "source_label":source_label, "source_url":source_url, "artist":"", "song":""}
 
 def main():
-    old_topik = {p["id"] for p in OLD["packs"] if p.get("pack_type") == "topik"}
-    packs = [p for p in OLD["packs"] if p["id"] not in old_topik]
-    cards = [c for c in OLD["cards"] if c["pack_id"] not in old_topik]
-    by_level = {i: [r for r in AUDIT["vocabulary"] if r["level"] == i] for i in range(1,7)}
-    skipped = []
-    for level, rows in by_level.items():
-        pid = f"topik{level}_full"
-        packs.append({"id":pid, "title":f"TOPIK {level} vocabulary", "level":f"TOPIK {level}", "topic":f"TOPIK {level} · supplied list", "pack_type":"topik", "source_label":f"Supplied TOPIK {level} vocabulary PDF; supplemental dictionary examples where sense matched", "source_url":"https://krdict.korean.go.kr/eng/", "description":f"{len(rows)} source entries from the supplied TOPIK {level} list. Each word has its own contextual review card."})
-        n = 0
-        for row in rows:
-            if not row["word"]:
-                skipped.append({"level":level, "source_id":row["source_id"], "reason":"The supplied PDF row has no Korean headword."})
-                continue
-            n += 1
-            cards.append(make_card(row, pid, n))
-    # Keep all existing validation and add a report for later manual content review.
-    for c in cards:
-        if c["prompt"].count("___") != 1 or c["prompt"].replace("___", c["answer"], 1) != c["source_sentence"]:
-            raise ValueError(f"Invalid blank reconstruction: {c['id']}")
-    OUT.write_text(json.dumps({"schema_version":2, "source_note":"TOPIK levels 1–6 are built from the supplied PDFs. Supplemental examples are accepted only when their gloss overlaps the supplied meaning; remaining cards use controlled present/past study contexts.", "skipped_source_records":skipped, "packs":packs, "cards":cards}, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
-    print(f"Built {len(packs)} packs and {len(cards)} cards")
-    for level, rows in by_level.items(): print(f"TOPIK {level}: {len(rows)}")
+    """Preserve reviewed TOPIK cards; never replace the production corpus with generated templates.
+
+    The current corpus contains manually edited examples and card-specific explanations.
+    Rebuilding it from the source PDF would discard those editorial decisions. New source
+    entries must be authored and reviewed before they are added to the production JSON.
+    """
+    current = json.loads(OUT.read_text(encoding="utf-8"))
+    topik_ids = {p["id"] for p in current["packs"] if p.get("pack_type") == "topik"}
+    source_by_level = {i: [r for r in AUDIT["vocabulary"] if r["level"] == i] for i in range(1, 7)}
+    current_by_level = {i: sum(1 for c in current["cards"] if c["pack_id"] == f"topik{i}_full") for i in range(1, 7)}
+    print("Production content was not rewritten. Existing TOPIK cards are preserved.")
+    for level, rows in source_by_level.items():
+        print(f"TOPIK {level}: {current_by_level[level]} reviewed cards; {len(rows)} source rows")
+    if len(topik_ids) != 6:
+        raise SystemExit("One or more TOPIK packs are missing. Add new examples through editorial review before building production data.")
+    print("If source rows have changed, review and add new examples manually; template generation is not a publish step.")
 
 if __name__ == "__main__": main()

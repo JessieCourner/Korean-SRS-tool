@@ -643,6 +643,9 @@ def install_v2(namespace):
                 study_date TEXT NOT NULL, card_id TEXT NOT NULL, created_at TEXT NOT NULL,
                 PRIMARY KEY(study_date, card_id)
             )""",
+            """CREATE TABLE IF NOT EXISTS v2_vocab_introductions (
+                card_id TEXT PRIMARY KEY, completed_at TEXT NOT NULL
+            )""",
             """CREATE TABLE IF NOT EXISTS v2_vocab_daily_settings (
                 study_date TEXT PRIMARY KEY, daily_limit INTEGER NOT NULL
             )""",
@@ -1008,6 +1011,10 @@ def install_v2(namespace):
             st.session_state["v2_review_select"] = pack_id
         saved = v2_one("SELECT daily_limit FROM v2_vocab_daily_settings WHERE study_date=?",
                        (vocab_local_now().date().isoformat(),))
+        new_cards = unintroduced_selected_cards(pack_id=pack_id, limit=int(saved["daily_limit"]) if saved else 20)
+        if new_cards:
+            begin_vocab_learning(new_cards, return_pack=pack_id)
+            return
         start_vocab_queue(pack_id=pack_id, new_limit=int(saved["daily_limit"]) if saved else 20)
         st.session_state["nav"] = "Vocabulary Review"
 
@@ -1656,7 +1663,117 @@ def install_v2(namespace):
                 return day
         raise RuntimeError("Could not find an open study day for this vocabulary card.")
 
+    def unintroduced_selected_cards(pack_id=None, limit=20):
+        """Return selected new cards that the learner has not previewed yet."""
+        today_key = vocab_local_now().date().isoformat()
+        pack_clause = "" if not pack_id else " AND c.pack_id=?"
+        params = (today_key,) + ((pack_id,) if pack_id else ()) + (max(1, min(20, int(limit))),)
+        return [row["card_id"] for row in v2_rows("""SELECT d.card_id
+            FROM v2_vocab_daily_selection d
+            JOIN v2_vocab_progress v ON v.card_id=d.card_id
+            JOIN v2_vocab_cards c ON c.id=d.card_id
+            LEFT JOIN v2_vocab_introductions i ON i.card_id=d.card_id
+            WHERE d.study_date<=? AND COALESCE(v.reviews,0)=0
+              AND i.card_id IS NULL
+              AND NOT EXISTS (SELECT 1 FROM manual_mastery m WHERE m.item_kind='vocab_pack' AND m.item_id=c.pack_id AND m.mastered=1)
+              AND NOT EXISTS (SELECT 1 FROM manual_mastery m WHERE m.item_kind='vocab_word' AND m.item_id=(c.pack_id || ':' || c.target) AND m.mastered=1)
+            """ + pack_clause + " ORDER BY d.study_date,d.created_at,d.card_id LIMIT ?", params)]
+
+    def begin_vocab_learning(card_ids, return_pack=None):
+        ids = list(dict.fromkeys(str(card_id) for card_id in card_ids if card_id))
+        if not ids:
+            return False
+        st.session_state["vocab_learning_ids"] = ids
+        st.session_state["vocab_learning_index"] = 0
+        st.session_state["vocab_learning_return_pack"] = return_pack
+        st.session_state["nav"] = "Vocabulary Review"
+        st.session_state.pop("vocab_queue_ids", None)
+        st.session_state.pop("vocab_queue_index", None)
+        st.session_state.pop("vocab_result", None)
+        return True
+
+    def finish_vocab_learning():
+        ids = st.session_state.get("vocab_learning_ids", [])
+        today_key = vocab_local_now().date().isoformat()
+        conn = namespace["db"]()
+        scheduled_today = scheduled_later = 0
+        try:
+            for card_id in ids:
+                conn.execute(
+                    "INSERT INTO v2_vocab_introductions(card_id,completed_at) VALUES(?,?) ON CONFLICT(card_id) DO NOTHING",
+                    (card_id, vocab_local_now().isoformat(timespec="seconds")),
+                )
+                assigned_day = assign_vocab_study_day(conn, card_id)
+                if assigned_day == today_key:
+                    scheduled_today += 1
+                else:
+                    scheduled_later += 1
+            conn.commit()
+        finally:
+            conn.close()
+        return_pack = st.session_state.pop("vocab_learning_return_pack", None)
+        st.session_state.pop("vocab_learning_ids", None)
+        st.session_state.pop("vocab_learning_index", None)
+        st.session_state["v2_vocab_study_flash"] = {
+            "count": len(ids), "today": scheduled_today, "later": scheduled_later
+        }
+        if return_pack:
+            saved = v2_one("SELECT daily_limit FROM v2_vocab_daily_settings WHERE study_date=?", (today_key,))
+            start_vocab_queue(pack_id=return_pack, new_limit=int(saved["daily_limit"]) if saved else 20)
+
+    def render_vocab_learning_session():
+        ids = st.session_state.get("vocab_learning_ids", [])
+        index = int(st.session_state.get("vocab_learning_index", 0))
+        if not ids:
+            return False
+        if index >= len(ids):
+            finish_vocab_learning()
+            st.rerun()
+        card = current_vocab_card(ids[index])
+        if not card:
+            st.session_state["vocab_learning_index"] = index + 1
+            st.rerun()
+        st.markdown('<div class="review-page-heading">📖 Learn the new words</div>', unsafe_allow_html=True)
+        st.caption(f"Read the meaning and example before this card enters your SRS deck · {index + 1} of {len(ids)}")
+        st.progress((index + 1) / len(ids))
+        with st.container(border=True):
+            st.markdown(f"## {escape(str(card['target']))}")
+            st.markdown(f"**Meaning:** {escape(str(card['target_translation']))}")
+            st.markdown(f"**Dictionary form:** {escape(str(card['base_form']))} · {escape(str(card['part_of_speech']))}")
+            sentence = str(card.get("source_sentence") or card.get("prompt") or "")
+            if "___" in sentence:
+                sentence = sentence.replace("___", str(card.get("answer") or card["target"]), 1)
+            st.markdown("**Example**")
+            st.markdown(f"{sentence}")
+            if card.get("translation"):
+                st.caption(str(card["translation"]))
+            if card.get("explanation"):
+                st.markdown("**How the word is used**")
+                st.write(card["explanation"])
+        label = "I've studied this word →" if index + 1 < len(ids) else "I've studied this word; finish and add to deck"
+        if st.button(label, key=f"v2_vocab_learned_{ids[index]}", type="primary", use_container_width=True):
+            if index + 1 < len(ids):
+                st.session_state["vocab_learning_index"] = index + 1
+            else:
+                st.session_state["vocab_learning_index"] = len(ids)
+                finish_vocab_learning()
+            st.rerun()
+        return True
+
+    namespace["begin_vocab_learning"] = begin_vocab_learning
+    namespace["unintroduced_selected_cards"] = unintroduced_selected_cards
+
     def start_vocab_queue(pack_id="__all__", pack_type_filter=None, mode="mixed", new_limit=20):
+        pending_intro = unintroduced_selected_cards(
+            pack_id=None if pack_id in (None, "__all__") else pack_id,
+            limit=new_limit,
+        )
+        if pending_intro:
+            begin_vocab_learning(
+                pending_intro,
+                return_pack=None if pack_id in (None, "__all__") else pack_id,
+            )
+            return
         now_dt = vocab_local_now()
         now = now_dt.isoformat(timespec="seconds")
         day = now_dt.date().isoformat()
@@ -1673,6 +1790,7 @@ def install_v2(namespace):
         selected = v2_rows("""SELECT c.id FROM v2_vocab_daily_selection d
             JOIN v2_vocab_cards c ON c.id=d.card_id JOIN v2_vocab_progress v ON v.card_id=c.id
             WHERE d.study_date<=? AND COALESCE(v.reviews,0)=0
+            AND EXISTS (SELECT 1 FROM v2_vocab_introductions i WHERE i.card_id=c.id)
             AND NOT EXISTS (SELECT 1 FROM manual_mastery m WHERE m.item_kind='vocab_pack' AND m.item_id=c.pack_id AND m.mastered=1)
             AND NOT EXISTS (SELECT 1 FROM manual_mastery m WHERE m.item_kind='vocab_word' AND m.item_id=(c.pack_id || ':' || c.target) AND m.mastered=1)
             """ + pack_clause + type_clause + " ORDER BY d.study_date, c.id LIMIT ?", (day,) + filter_params + (new_limit,))
@@ -1682,7 +1800,7 @@ def install_v2(namespace):
         st.session_state["vocab_queue_index"] = 0
         st.session_state["vocab_queue_pack"] = "__all__"
         st.session_state["vocab_queue_mode"] = "mixed"
-        st.session_state["vocab_queue_version"] = 6
+        st.session_state["vocab_queue_version"] = 7
         st.session_state.pop("vocab_result", None)
         st.session_state.pop("vocab_free_retry_card", None)
         st.session_state.pop("vocab_free_retry_previous_answer", None)
@@ -1693,7 +1811,7 @@ def install_v2(namespace):
     namespace["start_vocab_queue"] = start_vocab_queue
 
     def add_new_vocab_cards(count):
-        """Enroll up to count unseen cards, respecting the chosen daily cap."""
+        """Introduce up to count unseen cards before scheduling them for SRS."""
         count = max(1, min(20, int(count)))
         today_key = vocab_local_now().date().isoformat()
         conn = namespace["db"]()
@@ -1703,19 +1821,18 @@ def install_v2(namespace):
                 JOIN v2_vocab_progress v ON v.card_id=c.id
                 WHERE COALESCE(v.reviews,0)=0
                   AND NOT EXISTS (SELECT 1 FROM v2_vocab_daily_selection d WHERE d.card_id=c.id)
+                  AND NOT EXISTS (SELECT 1 FROM v2_vocab_introductions i WHERE i.card_id=c.id)
                   AND NOT EXISTS (SELECT 1 FROM manual_mastery m WHERE m.item_kind='vocab_pack' AND m.item_id=c.pack_id AND m.mastered=1)
                   AND NOT EXISTS (SELECT 1 FROM manual_mastery m WHERE m.item_kind='vocab_word'
                     AND (m.item_id=(c.pack_id || ':' || c.target)
                       OR m.item_id=(c.pack_id || ':' || c.target || ':' || c.part_of_speech || ':' || c.target_translation || ':' || c.base_form))
                     AND m.mastered=1)
                 ORDER BY RANDOM() LIMIT ?""", (count,)).fetchall()
-            before_today = int(conn.execute("SELECT COUNT(*) AS n FROM v2_vocab_daily_selection WHERE study_date=?", (today_key,)).fetchone()["n"])
-            for candidate in candidates:
-                assign_vocab_study_day(conn, candidate["id"])
             conn.commit()
-            after_today = int(conn.execute("SELECT COUNT(*) AS n FROM v2_vocab_daily_selection WHERE study_date=?", (today_key,)).fetchone()["n"])
-            added_today = after_today - before_today
-            return {"added": len(candidates), "today": added_today, "later": len(candidates) - added_today}
+            candidate_ids = [candidate["id"] for candidate in candidates]
+            if candidate_ids:
+                begin_vocab_learning(candidate_ids)
+            return {"added": len(candidate_ids), "today": 0, "later": 0}
         finally:
             conn.close()
 
@@ -1866,6 +1983,10 @@ def install_v2(namespace):
                     f'<b>{escape(str(result["correct_answer"]))}</b></div>',
                     unsafe_allow_html=True,
                 )
+            explanation = str(card.get("explanation", "") or "").strip()
+            if explanation:
+                with st.expander("Meaning and form"):
+                    st.write(explanation)
             if st.button("Continue →", key="v2_vocab_continue", type="primary", use_container_width=True):
                 st.session_state["vocab_queue_index"] = index + 1
                 st.session_state.pop("vocab_result", None)
@@ -1949,12 +2070,14 @@ def install_v2(namespace):
 
 
     def page_vocabulary_review(title="Vocabulary Review", pack_type_filter=None):
-        if st.session_state.get("vocab_queue_version") != 6:
+        if render_vocab_learning_session():
+            return
+        if st.session_state.get("vocab_queue_version") != 7:
             st.session_state.pop("vocab_queue_ids", None)
             st.session_state.pop("vocab_queue_index", None)
             st.session_state.pop("vocab_queue_pack", None)
             st.session_state.pop("vocab_queue_mode", None)
-            st.session_state["vocab_queue_version"] = 6
+            st.session_state["vocab_queue_version"] = 7
         if "vocab_queue_ids" in st.session_state:
             render_vocab_review_session()
             return
@@ -1963,6 +2086,12 @@ def install_v2(namespace):
         if close_col.button("← Dashboard", key="v2_vocab_close_setup"):
             close_vocab_review()
         st.caption("The deck combines due reviews with your selected new words.")
+        studied_flash = st.session_state.pop("v2_vocab_study_flash", None)
+        if studied_flash:
+            if studied_flash["later"]:
+                st.success(f"You studied {studied_flash['count']} new words. {studied_flash['today']} are scheduled for today and {studied_flash['later']} for later days.")
+            else:
+                st.success(f"You studied {studied_flash['count']} new words. They are ready in your study queue for today.")
         today_key = vocab_local_now().date().isoformat()
         selected_today = v2_one("SELECT COUNT(*) AS n FROM v2_vocab_daily_selection WHERE study_date=?", (today_key,))["n"]
         selected_tomorrow = v2_one("SELECT COUNT(*) AS n FROM v2_vocab_daily_selection WHERE study_date=?", ((vocab_local_now().date()+timedelta(days=1)).isoformat(),))["n"]
@@ -1994,13 +2123,8 @@ def install_v2(namespace):
                         cols[1].caption("Scheduled " + m["study_date"])
                     elif int(m["reviews"] or 0)>0:
                         cols[1].caption("Already in SRS")
-                    elif cols[1].button("Add", key="v2_add_existing_"+str(m["id"])):
-                        conn=namespace["db"]()
-                        try:
-                            day=assign_vocab_study_day(conn,m["id"])
-                            conn.commit()
-                        finally: conn.close()
-                        st.session_state["v2_vocab_added_flash"] = day
+                    elif cols[1].button("Study", key="v2_add_existing_"+str(m["id"])):
+                        begin_vocab_learning([m["id"]])
                         st.rerun()
             else:
                 st.info("No matching vocabulary found. Create a new card below.")
@@ -2024,7 +2148,7 @@ def install_v2(namespace):
                     prompt=st.text_input("Korean example with exactly one ___ blank")
                     answer=st.text_input("Answer to fill the blank")
                     translation=st.text_input("English translation of the example")
-                    submitted=st.form_submit_button("Create card and add to study queue")
+                    submitted=st.form_submit_button("Create card and study the word")
                 if submitted:
                     if not all(x.strip() for x in (target,meaning,prompt,answer,translation)) or prompt.count("___")!=1:
                         st.error("Complete the required fields and use exactly one ___ in the Korean example.")
@@ -2036,11 +2160,10 @@ def install_v2(namespace):
                             conn.execute("""INSERT INTO v2_vocab_cards(id,pack_id,card_type,target,part_of_speech,target_translation,prompt,source_sentence,translation,answer,base_form,answer_form,explanation,source_label,source_url)
                                 VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",(cid,"user_manual","manual",target.strip(),pos.strip() or "word",meaning.strip(),prompt.strip(),prompt.replace("___",answer.strip(),1),translation.strip(),answer.strip(),target.strip(),"As used in the example","User-created vocabulary card","User-created card",""))
                             conn.execute("INSERT INTO v2_vocab_progress(card_id) VALUES(?)",(cid,))
-                            assigned_day=assign_vocab_study_day(conn,cid)
                             conn.commit()
                         finally: conn.close()
                         st.session_state["v2_manual_card_open"] = False
-                        st.session_state["v2_vocab_added_flash"] = assigned_day
+                        begin_vocab_learning([cid])
                         st.rerun()
         added_flash=st.session_state.pop("v2_vocab_added_flash",None)
         if added_flash:
@@ -2080,6 +2203,11 @@ def install_v2(namespace):
     def go_vocab_review():
         today_key = vocab_local_now().date().isoformat()
         saved = v2_one("SELECT daily_limit FROM v2_vocab_daily_settings WHERE study_date=?", (today_key,))
+        new_cards = unintroduced_selected_cards(limit=int(saved["daily_limit"]) if saved else 20)
+        if new_cards:
+            begin_vocab_learning(new_cards)
+            st.session_state.pop("vocab_review_pack", None)
+            return
         start_vocab_queue(new_limit=int(saved["daily_limit"]) if saved else 20)
         st.session_state.pop("vocab_review_pack", None)
         st.session_state["nav"] = "Vocabulary Review"

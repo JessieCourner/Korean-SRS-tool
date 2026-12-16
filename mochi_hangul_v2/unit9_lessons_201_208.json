@@ -9,53 +9,53 @@
       "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/lesson-201/",
       "cards": [
         {
-          "prompt": "다 ___ 생각해요",
-          "translation": "I think it will all be over",
+          "prompt": "이 일이 다 ___ 생각해요",
+          "translation": "I think this will all be over.",
           "answer": "끝나리라고",
           "hint": "Base form: 끝나다",
-          "explanation": "~(으)리라고 marks a formal/literary prediction inside a quoted or reported thought. Here it is followed by 생각하다; the main-clause ending, not this embedded form, determines sentence politeness.",
-          "answer_form": "Formal/literary embedded prediction; the following main clause determines the sentence-final speech level.",
-          "source_sentence": "다 끝나리라고 생각해요",
+          "explanation": "끝나다 has a vowel-final stem 끝나-, so attach -리라고: 끝나리라고. This is a formal/literary prediction embedded under 생각해요 (“I think”). The polite speech level comes from the main verb 생각해요.",
+          "answer_form": "Embedded prediction; full sentence is polite 해요 style.",
+          "source_sentence": "이 일이 다 끝나리라고 생각해요.",
           "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/lesson-201/"
         },
         {
-          "prompt": "그가 ___ 생각해요",
-          "translation": "I think he will come",
+          "prompt": "그가 곧 ___ 생각해요",
+          "translation": "I think he will come soon.",
           "answer": "오리라고",
           "hint": "Base form: 오다",
-          "explanation": "~(으)리라고 marks a formal/literary prediction inside a quoted or reported thought. Here it is followed by 생각하다; the main-clause ending, not this embedded form, determines sentence politeness.",
-          "answer_form": "Formal/literary embedded prediction; the following main clause determines the sentence-final speech level.",
-          "source_sentence": "그가 오리라고 생각해요",
+          "explanation": "오다 has a vowel-final stem, so attach -리라고: 오리라고. This predicts a future event inside the thought clause. 생각해요 is the sentence-ending polite form.",
+          "answer_form": "Embedded prediction; full sentence is polite 해요 style.",
+          "source_sentence": "그가 곧 오리라고 생각해요.",
           "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/lesson-201/"
         },
         {
-          "prompt": "그 사람이 ___ 생각해요",
-          "translation": "I think that person will understand",
+          "prompt": "그 사람이 제 설명을 ___ 생각해요",
+          "translation": "I think that person will understand my explanation.",
           "answer": "이해하리라고",
           "hint": "Base form: 이해하다",
-          "explanation": "~(으)리라고 marks a formal/literary prediction inside a quoted or reported thought. Here it is followed by 생각하다; the main-clause ending, not this embedded form, determines sentence politeness.",
-          "answer_form": "Formal/literary embedded prediction; the following main clause determines the sentence-final speech level.",
-          "source_sentence": "그 사람이 이해하리라고 생각해요",
+          "explanation": "이해하다 → 이해하리라고: the -하다 stem takes -리라고. The clause is a formal/literary prediction reported with 생각해요. 제 설명을 marks “my explanation” as the object.",
+          "answer_form": "Embedded prediction; full sentence is polite 해요 style.",
+          "source_sentence": "그 사람이 제 설명을 이해하리라고 생각해요.",
           "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/lesson-201/"
         },
         {
           "prompt": "이 영화가 ___ 생각해요",
-          "translation": "I think this movie will be fun",
+          "translation": "I think this movie will be enjoyable.",
           "answer": "재미있으리라고",
           "hint": "Base form: 재미있다",
-          "explanation": "~(으)리라고 marks a formal/literary prediction inside a quoted or reported thought. Here it is followed by 생각하다; the main-clause ending, not this embedded form, determines sentence politeness.",
-          "answer_form": "Formal/literary embedded prediction; the following main clause determines the sentence-final speech level.",
-          "source_sentence": "이 영화가 재미있으리라고 생각해요",
+          "explanation": "재미있다 has a consonant-final stem 재미있-, so attach -으리라고: 재미있으리라고. It is a formal/literary prediction embedded in 생각해요; the ending -해요 sets the polite level.",
+          "answer_form": "Embedded prediction; full sentence is polite 해요 style.",
+          "source_sentence": "이 영화가 재미있으리라고 생각해요.",
           "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/lesson-201/"
         },
         {
           "prompt": "그 선수가 ___ 생각했어요",
-          "translation": "I thought that athlete would win",
+          "translation": "I thought that athlete would win.",
           "answer": "이기리라고",
           "hint": "Base form: 이기다",
-          "explanation": "~(으)리라고 marks a formal/literary prediction inside a quoted or reported thought. Here it is followed by 생각하다; the main-clause ending, not this embedded form, determines sentence politeness.",
-          "answer_form": "Formal/literary embedded prediction; the following main clause determines the sentence-final speech level.",
-          "source_sentence": "그 선수가 이기리라고 생각했어요",
+          "explanation": "이기다 has a vowel-final stem 이기-, so attach -리라고: 이기리라고. 생각했어요 places the speaker’s prediction in the past. The embedded form itself does not carry the sentence’s politeness level.",
+          "answer_form": "Embedded prediction; full sentence is polite 해요 style.",
+          "source_sentence": "그 선수가 이기리라고 생각했어요.",
           "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/lesson-201/"
         }
       ],
@@ -97,53 +97,53 @@
       "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/lesson-202/",
       "cards": [
         {
-          "prompt": "나눠 ___ 해서 기다렸어요",
-          "translation": "I waited, figuring they would hand it out",
+          "prompt": "누군가 간식을 나눠 ___ 하고 기다렸어요",
+          "translation": "I waited, assuming someone would hand out snacks.",
           "answer": "주려니",
           "hint": "Base form: 주다",
-          "explanation": "~(으)려니 marks an accepted assumption (“figuring that…”). Read it together with the following frame (하고, 해서, 싶다, 생각하다, etc.); the ending of the full sentence determines speech level.",
-          "answer_form": "Embedded assumption; the following clause determines the sentence-final speech level.",
-          "source_sentence": "나눠 주려니 해서 기다렸어요",
+          "explanation": "주다 has a vowel-final stem, so attach -려니: 주려니. With 하고, the form reports an assumption the speaker settled on (“assuming someone would hand them out”). The main clause is past polite.",
+          "answer_form": "Embedded assumption; full sentence is polite 해요 style.",
+          "source_sentence": "누군가 간식을 나눠 주려니 하고 기다렸어요.",
           "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/lesson-202/"
         },
         {
-          "prompt": "사람도 별로 ___ 하고 나룻배를 탔는데 도착해 보니 사람이 많았어요",
-          "translation": "I figured there probably wouldn’t be many people, so I took the ferry, but when I arrived, there were a lot of people",
+          "prompt": "사람도 별로 ___ 하고 나룻배를 탔는데, 도착해 보니 사람이 많았어요",
+          "translation": "I assumed there would not be many people and took the ferry, but there were many when I arrived.",
           "answer": "없으려니",
           "hint": "Base form: 없다",
-          "explanation": "~(으)려니 marks an accepted assumption (“figuring that…”). Read it together with the following frame (하고, 해서, 싶다, 생각하다, etc.); the ending of the full sentence determines speech level.",
-          "answer_form": "Embedded assumption; the following clause determines the sentence-final speech level.",
-          "source_sentence": "사람도 별로 없으려니 하고 나룻배를 탔는데 도착해 보니 사람이 많았어요",
+          "explanation": "없다 has a consonant-final stem, so attach -으려니: 없으려니. 하고 frames the speaker’s settled assumption; the later discovery shows it was mistaken. 별로 commonly accompanies a negative.",
+          "answer_form": "Embedded assumption; full sentence is polite 해요 style.",
+          "source_sentence": "사람도 별로 없으려니 하고 나룻배를 탔는데 도착해 보니 사람이 많았어요.",
           "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/lesson-202/"
         },
         {
-          "prompt": "적이 이미 ___ 하고 기지를 비웠어요",
-          "translation": "We abandoned the base, assuming the enemy had already retreated",
-          "answer": "물러났으려니",
-          "hint": "Base form: 물러나다",
-          "explanation": "~(으)려니 marks an accepted assumption (“figuring that…”). Read it together with the following frame (하고, 해서, 싶다, 생각하다, etc.); the ending of the full sentence determines speech level.",
-          "answer_form": "Embedded assumption; the following clause determines the sentence-final speech level.",
-          "source_sentence": "적이 이미 물러났으려니 하고 기지를 비웠어요",
+          "prompt": "친구가 이미 집에 ___ 하고 전화를 걸었어요",
+          "translation": "I called, assuming my friend had already arrived home.",
+          "answer": "도착했으려니",
+          "hint": "Base form: 도착하다",
+          "explanation": "도착하다 → 도착했으려니: past -았/었 is followed by -으려니 because the resulting stem ends in a consonant. The speaker treats the friend’s arrival as an assumption, not a confirmed fact.",
+          "answer_form": "Embedded assumption; full sentence is polite 해요 style.",
+          "source_sentence": "친구가 이미 집에 도착했으려니 하고 전화를 걸었어요.",
           "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/lesson-202/"
         },
         {
-          "prompt": "설득력이 부족하니 반응이 ___ 싶었어요",
-          "translation": "Since the argument wasn’t persuasive, I figured people would respond coldly",
-          "answer": "냉담해지려니",
-          "hint": "Base form: 냉담해지다",
-          "explanation": "~(으)려니 marks an accepted assumption (“figuring that…”). Read it together with the following frame (하고, 해서, 싶다, 생각하다, etc.); the ending of the full sentence determines speech level.",
-          "answer_form": "Embedded assumption; the following clause determines the sentence-final speech level.",
-          "source_sentence": "설득력이 부족하니 반응이 냉담해지려니 싶었어요",
+          "prompt": "회의가 금방 ___ 했는데 예상보다 오래 걸렸어요",
+          "translation": "I assumed the meeting would end soon, but it took longer than expected.",
+          "answer": "끝나려니",
+          "hint": "Base form: 끝나다",
+          "explanation": "끝나다 has a vowel-final stem, so attach -려니: 끝나려니. Here it is followed by 하다 with the meaning “I assumed/thought it would end.” The later clause contrasts with that expectation.",
+          "answer_form": "Embedded assumption; full sentence is polite 해요 style.",
+          "source_sentence": "회의가 금방 끝나려니 했는데 예상보다 오래 걸렸어요.",
           "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/lesson-202/"
         },
         {
-          "prompt": "전시 상황이라서 군사 활동이 ___ 생각했어요",
-          "translation": "Since it was wartime, I assumed there would be a lot of military activity",
-          "answer": "많으려니",
-          "hint": "Base form: 많다",
-          "explanation": "~(으)려니 marks an accepted assumption (“figuring that…”). Read it together with the following frame (하고, 해서, 싶다, 생각하다, etc.); the ending of the full sentence determines speech level.",
-          "answer_form": "Embedded assumption; the following clause determines the sentence-final speech level.",
-          "source_sentence": "전시 상황이라서 군사 활동이 많으려니 생각했어요",
+          "prompt": "오늘은 ___ 갑자기 손님이 많이 왔어요",
+          "translation": "I thought the day would pass without anything unusual, but suddenly many customers arrived.",
+          "answer": "별일 없이 지나가려니 생각했는데",
+          "hint": "Base form: 지나가다",
+          "explanation": "지나가다 → 지나가려니, with -려니 following the vowel-final stem. 생각했는데 frames this as the speaker’s settled assumption and contrasts it with the unexpected arrival of many customers.",
+          "answer_form": "Embedded assumption; full sentence is polite 해요 style.",
+          "source_sentence": "오늘은 별일 없이 지나가려니 생각했는데 갑자기 손님이 많이 왔어요.",
           "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/lesson-202/"
         }
       ],
@@ -179,122 +179,530 @@
     {
       "unit": 9,
       "lesson_number": 203,
-      "title": "Advanced formal assumption",
-      "pattern": "advanced formal grammar",
-      "explanation": "Practice for the HTSK Lesson 203 focus. The official lesson contains the complete explanation and additional examples.",
+      "title": "Lesson 203: ~겠거니 하다 — settled assumption",
+      "pattern": "~겠거니 하다",
+      "explanation": "~겠거니 하다 expresses a conclusion or assumption the speaker has accepted without checking. It commonly appears with 하다 or 생각하다 and may later prove mistaken.",
       "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/",
-      "cards": [],
-      "source_status": "not_published",
-      "source_title": "Lesson 203 — not published",
-      "source_pattern": "",
-      "meaning": "",
-      "when_to_use": "",
-      "how_to_build": "",
-      "examples": [],
-      "examples_source": "",
-      "source_note": "The official HTSK Unit 9 index currently lists published content for Lessons 201–202 only. This lesson has no published HTSK content yet, so the app does not invent a guide or examples.",
+      "cards": [
+        {
+          "prompt": "담당자가 곧 답장을 보내 ___ 하고 기다렸어요",
+          "answer": "겠거니",
+          "translation": "I waited, assuming the person in charge would reply soon.",
+          "hint": "Base form: 보내다",
+          "explanation": "~겠거니 하고 marks an assumption the speaker accepts without checking: 보내다 → 보내겠거니 (“figuring they would send [a reply]”). It often turns out to be only an assumption. 기다렸어요 is the polite past main clause.",
+          "source_sentence": "담당자가 곧 답장을 보내겠거니 하고 기다렸어요.",
+          "answer_form": "Embedded assumption; full sentence ends in polite 기다렸어요.",
+          "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/"
+        },
+        {
+          "prompt": "회의가 이미 ___ 했는데 아직 진행 중이었어요",
+          "answer": "끝났겠거니",
+          "translation": "I assumed the meeting had already ended, but it was still in progress.",
+          "hint": "Base form: 끝나다",
+          "explanation": "끝나다 → 끝났겠거니: past -았 is followed by -겠거니 to express an assumption about a completed event. 했는데 frames the assumption and contrasts it with the actual situation.",
+          "source_sentence": "회의가 이미 끝났겠거니 했는데 아직 진행 중이었어요.",
+          "answer_form": "Embedded assumption; full sentence ends in polite 진행 중이었어요.",
+          "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/"
+        },
+        {
+          "prompt": "처음 온 손님은 길을 잘 ___ 하고 안내도를 준비했어요",
+          "answer": "모르겠거니",
+          "translation": "I assumed first-time visitors would not know the way well, so I prepared a map.",
+          "hint": "Base form: 모르다",
+          "explanation": "모르다 → 모르겠거니. The pattern -겠거니 하고 presents the speaker’s unconfirmed assumption (“figuring that [they] probably don’t know”). The assumption motivates preparing a map; it is not asserted as fact.",
+          "source_sentence": "처음 온 손님은 길을 잘 모르겠거니 하고 안내도를 준비했어요.",
+          "answer_form": "Embedded assumption; full sentence ends in polite 준비했어요.",
+          "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/"
+        },
+        {
+          "prompt": "그분도 이미 사정을 ___ 하고 자세히 설명하지 않았어요",
+          "answer": "알고 계시겠거니",
+          "translation": "I assumed that person already knew the circumstances, so I did not explain them in detail.",
+          "hint": "Base form: 알고 계시다",
+          "explanation": "알고 계시다 is the honorific form “know.” Adding -겠거니 gives an unconfirmed assumption; 하고 introduces it as the reason the speaker did not explain further. This is the speaker’s inference, not confirmation.",
+          "source_sentence": "그분도 이미 사정을 알고 계시겠거니 하고 자세히 설명하지 않았어요.",
+          "answer_form": "Embedded assumption; full sentence ends in polite 설명하지 않았어요.",
+          "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/"
+        },
+        {
+          "prompt": "주말이라 길이 ___ 했는데 생각보다 한산했어요",
+          "answer": "막히겠거니",
+          "translation": "Since it was the weekend, I assumed the roads would be congested, but they were quieter than expected.",
+          "hint": "Base form: 막히다",
+          "explanation": "막히다 → 막히겠거니. -겠거니 했는데 presents a settled assumption and the later clause shows it was inaccurate. 주말이라 gives the basis for the expectation; 한산하다 means “be quiet/crowded less.”",
+          "source_sentence": "주말이라 길이 막히겠거니 했는데 생각보다 한산했어요.",
+          "answer_form": "Embedded assumption; full sentence ends in polite 한산했어요.",
+          "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/"
+        }
+      ],
+      "source_status": "public_listing",
+      "source_title": "Lesson 203: ~거니",
+      "source_pattern": "~겠거니 하다",
+      "meaning": "~겠거니 하다 expresses a conclusion or assumption the speaker has accepted without checking. It commonly appears with 하다 or 생각하다 and may later prove mistaken.",
+      "when_to_use": "Use it when the speaker has settled on what they believe is probably true, often as the premise for a decision or action.",
+      "how_to_build": "Attach -겠거니 to a predicate stem, then use 하다/생각하다 or another clause to frame it as an assumption: 오다 → 오겠거니; 끝나다 → 끝났겠거니. This is an embedded assumption, not a sentence-final speech level.",
+      "examples": [
+        [
+          "담당자가 곧 답장을 보내겠거니 하고 기다렸어요.",
+          "I waited, assuming the person in charge would reply soon."
+        ],
+        [
+          "회의가 이미 끝났겠거니 했는데 아직 진행 중이었어요.",
+          "I assumed the meeting had already ended, but it was still in progress."
+        ],
+        [
+          "처음 온 손님은 길을 잘 모르겠거니 하고 안내도를 준비했어요.",
+          "I assumed first-time visitors would not know the way well, so I prepared a map."
+        ],
+        [
+          "그분도 이미 사정을 알고 계시겠거니 하고 자세히 설명하지 않았어요.",
+          "I assumed that person already knew the circumstances, so I did not explain them in detail."
+        ]
+      ],
+      "examples_source": "Manually authored examples for this app",
+      "source_note": "HTSK Unit 9 lists the lesson focus as ~거니 and describes its assumption meaning. Examples here are original, manually written practice; the card content is not quoted from an unavailable lesson body.",
       "level": "HTSK Unit 9",
-      "topic": "Advanced formal assumption"
+      "topic": "Lesson 203: ~겠거니 하다 — settled assumption"
     },
     {
       "unit": 9,
       "lesson_number": 204,
-      "title": "Advanced condition and concession",
-      "pattern": "advanced concession",
-      "explanation": "Practice for the HTSK Lesson 204 focus. The official lesson contains the complete explanation and additional examples.",
-      "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/",
-      "cards": [],
-      "source_status": "not_published",
-      "source_title": "Lesson 204 — not published",
-      "source_pattern": "",
-      "meaning": "",
-      "when_to_use": "",
-      "how_to_build": "",
-      "examples": [],
-      "examples_source": "",
-      "source_note": "The official HTSK Unit 9 index currently lists published content for Lessons 201–202 only. This lesson has no published HTSK content yet, so the app does not invent a guide or examples.",
+      "title": "Lesson 204: ~(으)나마 — although limited",
+      "pattern": "~(으)나마",
+      "explanation": "-(으)나마 acknowledges that something is small, late, weak, or insufficient while still treating it as worthwhile.",
+      "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/lesson-204/",
+      "cards": [
+        {
+          "prompt": "___ 도움이 되었으면 좋겠습니다",
+          "answer": "작으나마",
+          "translation": "I hope it will be of some help, however small.",
+          "hint": "Base form: 작다",
+          "explanation": "With the adjective 작다, add -으나마 to the consonant-final stem: 작으나마 (“although small / even if only a little”). This is an ending attached to a predicate, unlike the noun particle ~(이)나마 in the earlier lesson.",
+          "source_sentence": "작으나마 도움이 되었으면 좋겠습니다.",
+          "answer_form": "Predicate ending -(으)나마; main sentence uses formal deferential -겠습니다.",
+          "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/lesson-204/"
+        },
+        {
+          "prompt": "___ 생일 축하를 전해요",
+          "answer": "늦으나마",
+          "translation": "Although belated, I’m sending you birthday wishes.",
+          "hint": "Base form: 늦다",
+          "explanation": "늦다 + -으나마 → 늦으나마. The ending acknowledges that the greeting is late while still presenting it as worthwhile. 전해요 is a polite present form.",
+          "source_sentence": "늦으나마 생일 축하를 전해요.",
+          "answer_form": "Predicate ending -(으)나마; main sentence is polite 해요 style.",
+          "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/lesson-204/"
+        },
+        {
+          "prompt": "___ 참고 자료를 보내 드립니다",
+          "answer": "부족하나마",
+          "translation": "Although limited, I am sending you some reference materials.",
+          "hint": "Base form: 부족하다",
+          "explanation": "부족하다 ends in a vowel sound before the ending, so attach -나마: 부족하나마. It means “although insufficient / as limited as it may be.” 보내 드립니다 is a formal humble expression.",
+          "source_sentence": "부족하나마 참고 자료를 보내 드립니다.",
+          "answer_form": "Predicate ending -(으)나마; main sentence uses formal deferential -드립니다.",
+          "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/lesson-204/"
+        },
+        {
+          "prompt": "___ 함께 일할 수 있어 기뻤어요",
+          "answer": "짧으나마",
+          "translation": "Although our time working together was brief, I was glad we could work together.",
+          "hint": "Base form: 짧다",
+          "explanation": "짧다 + -으나마 → 짧으나마. The form concedes that the time was short while affirming that it still mattered. 함께 일할 수 있어 gives the reason for being glad.",
+          "source_sentence": "짧으나마 함께 일할 수 있어 기뻤어요.",
+          "answer_form": "Predicate ending -(으)나마; main sentence is polite 해요 style.",
+          "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/lesson-204/"
+        },
+        {
+          "prompt": "___ 후원을 이어 가겠습니다",
+          "answer": "미약하나마",
+          "translation": "Although modest, I will continue my support.",
+          "hint": "Base form: 미약하다",
+          "explanation": "미약하다 + -나마 → 미약하나마. It means “even if only modestly,” acknowledging limited support while affirming its value. 이어 가겠습니다 is a formal intention to continue.",
+          "source_sentence": "미약하나마 후원을 이어 가겠습니다.",
+          "answer_form": "Predicate ending -(으)나마; main sentence uses formal deferential -겠습니다.",
+          "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/lesson-204/"
+        }
+      ],
+      "source_status": "protected",
+      "source_title": "Lesson 204: ~(으)나마",
+      "source_pattern": "~(으)나마",
+      "meaning": "-(으)나마 acknowledges that something is small, late, weak, or insufficient while still treating it as worthwhile.",
+      "when_to_use": "Use it to concede a limitation while affirming the value of the action or thing. It differs from the noun particle ~(이)나마 (“at least [a noun]”).",
+      "how_to_build": "Attach -으나마 to a consonant-final predicate stem and -나마 after a vowel-final stem: 작다 → 작으나마; 부족하다 → 부족하나마. It has a formal/written or considerate tone.",
+      "examples": [
+        [
+          "작으나마 도움이 되었으면 좋겠습니다.",
+          "I hope it will be of some help, however small."
+        ],
+        [
+          "늦으나마 생일 축하를 전해요.",
+          "Although belated, I’m sending you birthday wishes."
+        ],
+        [
+          "부족하나마 참고 자료를 보내 드립니다.",
+          "Although limited, I am sending you some reference materials."
+        ],
+        [
+          "짧으나마 함께 일할 수 있어 기뻤어요.",
+          "Although our time working together was brief, I was glad we could work together."
+        ]
+      ],
+      "examples_source": "Manually authored examples for this app",
+      "source_note": "The HTSK lesson heading and unit description identify ~(으)나마, but the lesson body is access restricted. These cards are original manually written examples based on the standard grammar form.",
       "level": "HTSK Unit 9",
-      "topic": "Advanced condition and concession"
+      "topic": "Lesson 204: ~(으)나마 — although limited"
     },
     {
       "unit": 9,
       "lesson_number": 205,
-      "title": "Formal purpose with ~고자",
-      "pattern": "~고자",
-      "explanation": "Practice for the HTSK Lesson 205 focus. The official lesson contains the complete explanation and additional examples.",
-      "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/",
-      "cards": [],
-      "source_status": "not_published",
-      "source_title": "Lesson 205 — not published",
-      "source_pattern": "",
-      "meaning": "",
-      "when_to_use": "",
-      "how_to_build": "",
-      "examples": [],
-      "examples_source": "",
-      "source_note": "The official HTSK Unit 9 index currently lists published content for Lessons 201–202 only. This lesson has no published HTSK content yet, so the app does not invent a guide or examples.",
+      "title": "Lesson 205: ~마저 — even, on top of that",
+      "pattern": "~마저",
+      "explanation": "~마저 is a particle attached to nouns that highlights an unexpected, significant, or final additional case, often adding disappointment or emotional weight.",
+      "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/lesson-205/",
+      "cards": [
+        {
+          "prompt": "마지막 버스___ 놓쳐서 택시를 탔어요",
+          "answer": "마저",
+          "translation": "I missed even the last bus, so I took a taxi.",
+          "hint": "Base form: 버스 + 마저",
+          "explanation": "~마저 attaches directly to a noun and means “even/on top of everything else.” It often marks an unexpected or especially significant additional case. 놓쳐서 gives the reason for taking a taxi.",
+          "source_sentence": "마지막 버스마저 놓쳐서 택시를 탔어요.",
+          "answer_form": "Polite 해요 style: 탔어요.",
+          "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/lesson-205/"
+        },
+        {
+          "prompt": "정전으로 휴대전화 배터리___ 다 닳았어요",
+          "answer": "마저",
+          "translation": "Because of the power outage, even my phone battery ran out.",
+          "hint": "Base form: 배터리 + 마저",
+          "explanation": "~마저 attaches to 배터리 and emphasizes that this additional, important resource was also affected. 정전으로 marks the cause; 다 닳다 means “run down completely.”",
+          "source_sentence": "정전으로 휴대전화 배터리마저 다 닳았어요.",
+          "answer_form": "Polite 해요 style: 닳았어요.",
+          "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/lesson-205/"
+        },
+        {
+          "prompt": "비가 오는데 우산___ 없었어요",
+          "answer": "마저",
+          "translation": "It was raining, and on top of that I did not even have an umbrella.",
+          "hint": "Base form: 우산 + 마저",
+          "explanation": "우산마저 means “even an umbrella,” presenting it as an additional lack that makes the situation worse. -는데 gives the background (“it was raining”).",
+          "source_sentence": "비가 오는데 우산마저 없었어요.",
+          "answer_form": "Polite 해요 style: 없었어요.",
+          "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/lesson-205/"
+        },
+        {
+          "prompt": "바쁜 와중에 동료___ 휴가를 내서 일이 더 많아졌어요",
+          "answer": "마저",
+          "translation": "On top of an already busy period, even a coworker took leave, so there was more work.",
+          "hint": "Base form: 동료 + 마저",
+          "explanation": "~마저 attaches to 동료 and suggests this was an unexpected additional factor. 휴가를 내다 means “take/request leave.” The following clause explains the consequence.",
+          "source_sentence": "바쁜 와중에 동료마저 휴가를 내서 일이 더 많아졌어요.",
+          "answer_form": "Polite 해요 style: 많아졌어요.",
+          "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/lesson-205/"
+        },
+        {
+          "prompt": "신뢰하던 친구___ 떠나서 더 외로웠어요",
+          "answer": "마저",
+          "translation": "Even the friend I trusted left, so I felt lonelier.",
+          "hint": "Base form: 친구 + 마저",
+          "explanation": "친구마저 emphasizes that even a trusted friend was included among those who left. 신뢰하던 modifies 친구 (“the friend I used to trust”); the particle conveys emotional weight beyond neutral addition.",
+          "source_sentence": "신뢰하던 친구마저 떠나서 더 외로웠어요.",
+          "answer_form": "Polite 해요 style: 외로웠어요.",
+          "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/lesson-205/"
+        }
+      ],
+      "source_status": "published",
+      "source_title": "Lesson 205: ~마저",
+      "source_pattern": "~마저",
+      "meaning": "~마저 is a particle attached to nouns that highlights an unexpected, significant, or final additional case, often adding disappointment or emotional weight.",
+      "when_to_use": "Use it when an item that might have been expected to remain unaffected is included too. It can overlap with ~도 and ~조차, but is often more emotionally weighted than neutral ~도.",
+      "how_to_build": "Attach ~마저 directly to a noun: 친구마저, 희망마저. It does not change according to whether the noun ends in a vowel or consonant.",
+      "examples": [
+        [
+          "마지막 버스마저 놓쳐서 택시를 탔어요.",
+          "I missed even the last bus, so I took a taxi."
+        ],
+        [
+          "정전으로 휴대전화 배터리마저 다 닳았어요.",
+          "Because of the power outage, even my phone battery ran out."
+        ],
+        [
+          "비가 오는데 우산마저 없었어요.",
+          "It was raining, and on top of that I did not even have an umbrella."
+        ],
+        [
+          "바쁜 와중에 동료마저 휴가를 내서 일이 더 많아졌어요.",
+          "On top of an already busy period, even a coworker took leave, so there was more work."
+        ]
+      ],
+      "examples_source": "Manually authored examples for this app",
+      "source_note": "The HTSK lesson body is published; these cards are original manually written practice examples, not copied source sentences.",
       "level": "HTSK Unit 9",
-      "topic": "Formal purpose with ~고자"
+      "topic": "Lesson 205: ~마저 — even, on top of that"
     },
     {
       "unit": 9,
       "lesson_number": 206,
-      "title": "Unexpected contrast (advanced)",
-      "pattern": "advanced contrast",
-      "explanation": "Practice for the HTSK Lesson 206 focus. The official lesson contains the complete explanation and additional examples.",
-      "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/",
-      "cards": [],
-      "source_status": "not_published",
-      "source_title": "Lesson 206 — not published",
-      "source_pattern": "",
-      "meaning": "",
-      "when_to_use": "",
-      "how_to_build": "",
-      "examples": [],
-      "examples_source": "",
-      "source_note": "The official HTSK Unit 9 index currently lists published content for Lessons 201–202 only. This lesson has no published HTSK content yet, so the app does not invent a guide or examples.",
+      "title": "Lesson 206: ~ㄴ/은/는/던 모양 — inference from appearances",
+      "pattern": "~모양",
+      "explanation": "~모양이다 expresses an inference based on visible, audible, or otherwise available evidence; it means “it seems/looks as though.”",
+      "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/lesson-206/",
+      "cards": [
+        {
+          "prompt": "불이 켜져 있는 걸 보니 사무실에 아직 사람이 ___",
+          "answer": "있는 모양이에요",
+          "translation": "Seeing that the lights are on, it seems someone is still in the office.",
+          "hint": "Base form: 있다",
+          "explanation": "~모양이다 expresses an inference from evidence. 있다 is a descriptive predicate; its present modifier is 있는 before 모양. 불이 켜져 있는 걸 보니 gives the evidence, so the speaker presents this as a conclusion rather than a known fact.",
+          "source_sentence": "불이 켜져 있는 걸 보니 사무실에 아직 사람이 있는 모양이에요.",
+          "answer_form": "Polite 해요 style: 모양이에요.",
+          "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/lesson-206/"
+        },
+        {
+          "prompt": "바닥이 젖어 있네요. 밤사이에 비가 ___",
+          "answer": "온 모양이에요",
+          "translation": "The floor is wet. It seems to have rained overnight.",
+          "hint": "Base form: 오다",
+          "explanation": "For a completed action inferred from evidence, use the past modifier: 오다 → 온 모양이에요. The wet floor is the evidence. ~모양이다 means “it seems/looks as though,” and does not state certainty.",
+          "source_sentence": "바닥이 젖어 있네요. 밤사이에 비가 온 모양이에요.",
+          "answer_form": "Polite 해요 style: 모양이에요.",
+          "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/lesson-206/"
+        },
+        {
+          "prompt": "밖에서 아이들 목소리가 들리는 걸 보니 마당에서 ___",
+          "answer": "놀고 있는 모양이에요",
+          "translation": "Hearing children’s voices outside, it seems they are playing in the yard.",
+          "hint": "Base form: 놀다",
+          "explanation": "For an action in progress, use -는 모양이다; 놀다 + -고 있다 becomes 놀고 있는 모양이에요. The sounds are the evidence for the inference. 마당에서 marks where they are playing.",
+          "source_sentence": "밖에서 아이들 목소리가 들리는 걸 보니 마당에서 놀고 있는 모양이에요.",
+          "answer_form": "Polite 해요 style: 모양이에요.",
+          "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/lesson-206/"
+        },
+        {
+          "prompt": "원고와 메모가 펼쳐져 있네요. 이 방에서 ___",
+          "answer": "글을 쓰던 모양이에요",
+          "translation": "The manuscript and notes are spread out. It looks like someone was writing in this room.",
+          "hint": "Base form: 쓰다",
+          "explanation": "-던 모양이다 presents an inference about a past ongoing or repeated activity: 쓰다 → 쓰던 모양이에요. The manuscript and notes provide clues. Compare present activity 쓰는 모양 and completed activity 쓴 모양.",
+          "source_sentence": "원고와 메모가 펼쳐져 있네요. 이 방에서 글을 쓰던 모양이에요.",
+          "answer_form": "Polite 해요 style: 모양이에요.",
+          "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/lesson-206/"
+        },
+        {
+          "prompt": "도착 예정 시간이 지났는데 연락이 없는 걸 보니 기차가 ___",
+          "answer": "늦은 모양이에요",
+          "translation": "The scheduled arrival time has passed and there is no message, so it seems the train is late.",
+          "hint": "Base form: 늦다",
+          "explanation": "늦다 is descriptive here; use the adjective modifier -(으)ㄴ before 모양: 늦다 → 늦은 모양이에요. The missed scheduled time and lack of an update are evidence for the inference, not proof.",
+          "source_sentence": "도착 예정 시간이 지났는데 연락이 없는 걸 보니 기차가 늦은 모양이에요.",
+          "answer_form": "Polite 해요 style: 모양이에요.",
+          "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/lesson-206/"
+        }
+      ],
+      "source_status": "protected",
+      "source_title": "Lesson 206: ~ㄴ/은/는/던 모양",
+      "source_pattern": "~모양",
+      "meaning": "~모양이다 expresses an inference based on visible, audible, or otherwise available evidence; it means “it seems/looks as though.”",
+      "when_to_use": "Use it when the speaker infers a situation without claiming certainty. Choose the modifier according to whether the predicate is a present action, descriptive predicate, completed event, or remembered past ongoing/repeated activity.",
+      "how_to_build": "Action verb present: -는 모양; adjective/descriptive present: -(으)ㄴ 모양; completed action: -(으)ㄴ 모양; remembered past ongoing/repeated action: -던 모양; noun: 인 모양.",
+      "examples": [
+        [
+          "불이 켜져 있는 걸 보니 사무실에 아직 사람이 있는 모양이에요.",
+          "Seeing that the lights are on, it seems someone is still in the office."
+        ],
+        [
+          "바닥이 젖어 있네요. 밤사이에 비가 온 모양이에요.",
+          "The floor is wet. It seems to have rained overnight."
+        ],
+        [
+          "밖에서 아이들 목소리가 들리는 걸 보니 마당에서 놀고 있는 모양이에요.",
+          "Hearing children’s voices outside, it seems they are playing in the yard."
+        ],
+        [
+          "원고와 메모가 펼쳐져 있네요. 이 방에서 글을 쓰던 모양이에요.",
+          "The manuscript and notes are spread out. It looks like someone was writing in this room."
+        ]
+      ],
+      "examples_source": "Manually authored examples for this app",
+      "source_note": "The HTSK page heading identifies the ~모양 forms, but the lesson body is access restricted. These cards are original, manually written practice using the standard forms.",
       "level": "HTSK Unit 9",
-      "topic": "Unexpected contrast (advanced)"
+      "topic": "Lesson 206: ~ㄴ/은/는/던 모양 — inference from appearances"
     },
     {
       "unit": 9,
       "lesson_number": 207,
-      "title": "Contrasting situations",
+      "title": "Lesson 207: ~는가 하면 — contrasting or adding aspects",
       "pattern": "~는가 하면",
-      "explanation": "Practice for the HTSK Lesson 207 focus. The official lesson contains the complete explanation and additional examples.",
+      "explanation": "~는가 하면 links contrasting or complementary examples, often describing different aspects of one subject or contrasting members of a group.",
       "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/",
-      "cards": [],
-      "source_status": "not_published",
-      "source_title": "Lesson 207 — not published",
-      "source_pattern": "",
-      "meaning": "",
-      "when_to_use": "",
-      "how_to_build": "",
-      "examples": [],
-      "examples_source": "",
-      "source_note": "The official HTSK Unit 9 index currently lists published content for Lessons 201–202 only. This lesson has no published HTSK content yet, so the app does not invent a guide or examples.",
+      "cards": [
+        {
+          "prompt": "그는 낮에는 사무실에서 ___ 저녁에는 야간 대학에서 공부해요",
+          "answer": "일하는가 하면",
+          "translation": "He works in an office during the day, while also studying at night university in the evening.",
+          "hint": "Base form: 일하다",
+          "explanation": "~는가 하면 links contrasting or additional aspects of the same subject. With an action verb, use -는가 하면: 일하다 → 일하는가 하면. 낮에는 and 저녁에는 set up the contrast.",
+          "source_sentence": "그는 낮에는 사무실에서 일하는가 하면 저녁에는 야간 대학에서 공부해요.",
+          "answer_form": "Polite 해요 style: 공부해요.",
+          "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/"
+        },
+        {
+          "prompt": "그 가게는 빵을 ___ 직접 커피도 내려요",
+          "answer": "파는가 하면",
+          "translation": "The shop sells bread and also brews its own coffee.",
+          "hint": "Base form: 팔다",
+          "explanation": "팔다 has ㄹ deletion before -는: 팔- + 는가 하면 → 파는가 하면. The construction adds another relevant feature of the same shop. 직접 means “in-house/by itself.”",
+          "source_sentence": "그 가게는 빵을 파는가 하면 직접 커피도 내려요.",
+          "answer_form": "Polite 해요 style: 내려요.",
+          "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/"
+        },
+        {
+          "prompt": "이 지역은 겨울에는 눈이 많이 ___ 여름에는 비가 잦아요",
+          "answer": "오는가 하면",
+          "translation": "In this area, it snows heavily in winter, while rain is frequent in summer.",
+          "hint": "Base form: 오다",
+          "explanation": "오다 → 오는가 하면. This connector presents a related contrast between seasonal conditions; 겨울에는 and 여름에는 explicitly mark the two settings.",
+          "source_sentence": "이 지역은 겨울에는 눈이 많이 오는가 하면 여름에는 비가 잦아요.",
+          "answer_form": "Polite 해요 style: 잦아요.",
+          "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/"
+        },
+        {
+          "prompt": "어떤 학생은 질문을 적극적으로 ___ 어떤 학생은 먼저 듣고 정리해요",
+          "answer": "하는가 하면",
+          "translation": "Some students ask questions actively, while others listen first and organize their thoughts.",
+          "hint": "Base form: 하다",
+          "explanation": "하다 → 하는가 하면. Repeating 어떤 학생은 introduces contrasting examples within a group (“some … while others …”). 적극적으로 modifies 질문을 하다.",
+          "source_sentence": "어떤 학생은 질문을 적극적으로 하는가 하면 어떤 학생은 먼저 듣고 정리해요.",
+          "answer_form": "Polite 해요 style: 정리해요.",
+          "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/"
+        },
+        {
+          "prompt": "그 책은 설명이 ___ 예문도 풍부해요",
+          "answer": "자세한가 하면",
+          "translation": "The book has detailed explanations, and its examples are abundant as well.",
+          "hint": "Base form: 자세하다",
+          "explanation": "With an adjective, use -(으)ㄴ가 하면: 자세하다 → 자세한가 하면. The construction adds a second feature of the book; 예문도 marks examples as an additional point.",
+          "source_sentence": "그 책은 설명이 자세한가 하면 예문도 풍부해요.",
+          "answer_form": "Polite 해요 style: 풍부해요.",
+          "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/"
+        }
+      ],
+      "source_status": "original_practice",
+      "source_title": "Original lesson practice",
+      "source_pattern": "~는가 하면",
+      "meaning": "~는가 하면 links contrasting or complementary examples, often describing different aspects of one subject or contrasting members of a group.",
+      "when_to_use": "Use it to present one fact and then add a related contrast or example, often with paired time/place markers or 어떤 … 어떤 ….",
+      "how_to_build": "Action verbs generally use -는가 하면; descriptive predicates use -(으)ㄴ가 하면. It is more common in written or formal explanatory language than casual conversation. Original practice examples; no published HTSK lesson text was available for this lesson number.",
+      "examples": [
+        [
+          "그는 낮에는 사무실에서 일하는가 하면 저녁에는 야간 대학에서 공부해요.",
+          "He works in an office during the day, while also studying at night university in the evening."
+        ],
+        [
+          "그 가게는 빵을 파는가 하면 직접 커피도 내려요.",
+          "The shop sells bread and also brews its own coffee."
+        ],
+        [
+          "이 지역은 겨울에는 눈이 많이 오는가 하면 여름에는 비가 잦아요.",
+          "In this area, it snows heavily in winter, while rain is frequent in summer."
+        ],
+        [
+          "어떤 학생은 질문을 적극적으로 하는가 하면 어떤 학생은 먼저 듣고 정리해요.",
+          "Some students ask questions actively, while others listen first and organize their thoughts."
+        ]
+      ],
+      "examples_source": "Manually authored examples for this app",
+      "source_note": "Original lesson practice, manually written for the app. No published HTSK lesson body for this lesson number was available during review.",
       "level": "HTSK Unit 9",
-      "topic": "Contrasting situations"
+      "topic": "Lesson 207: ~는가 하면 — contrasting or adding aspects"
     },
     {
       "unit": 9,
       "lesson_number": 208,
-      "title": "Even / as far as with ~마저",
+      "title": "Lesson 208: Nuance review — ~마저",
       "pattern": "~마저",
-      "explanation": "Practice for the HTSK Lesson 208 focus. The official lesson contains the complete explanation and additional examples.",
+      "explanation": "This advanced review revisits ~마저 and distinguishes its emotionally significant “even/on top of that” sense from neutral ~도 and often extreme-emphasis ~조차.",
       "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/",
-      "cards": [],
-      "source_status": "not_published",
-      "source_title": "Lesson 208 — not published",
-      "source_pattern": "",
-      "meaning": "",
-      "when_to_use": "",
-      "how_to_build": "",
-      "examples": [],
-      "examples_source": "",
-      "source_note": "The official HTSK Unit 9 index currently lists published content for Lessons 201–202 only. This lesson has no published HTSK content yet, so the app does not invent a guide or examples.",
+      "cards": [
+        {
+          "prompt": "마지막 남은 희망___ 사라져 버렸어요",
+          "answer": "마저",
+          "translation": "Even the last remaining hope disappeared.",
+          "hint": "Base form: 희망 + 마저",
+          "explanation": "~마저 attaches to a noun and presents it as an additional, often final or emotionally important item affected. 희망마저 therefore carries more emotional weight than neutral 희망도. 사라져 버렸어요 adds a sense of regrettable completion.",
+          "source_sentence": "마지막 남은 희망마저 사라져 버렸어요.",
+          "answer_form": "Polite 해요 style: 사라져 버렸어요.",
+          "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/"
+        },
+        {
+          "prompt": "평소에 꼼꼼하던 동료___ 이번에는 중요한 날짜를 놓쳤어요",
+          "answer": "마저",
+          "translation": "Even my usually meticulous coworker missed an important date this time.",
+          "hint": "Base form: 동료 + 마저",
+          "explanation": "~마저 marks the coworker as an unexpected additional case: even someone normally meticulous missed the date. 평소에 꼼꼼하던 modifies 동료; 이번에는 contrasts this occasion with the usual pattern.",
+          "source_sentence": "평소에 꼼꼼하던 동료마저 이번에는 중요한 날짜를 놓쳤어요.",
+          "answer_form": "Polite 해요 style: 놓쳤어요.",
+          "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/"
+        },
+        {
+          "prompt": "지원자가 많아 업무가 밀렸고, 참고 자료___ 제때 도착하지 않았어요",
+          "answer": "마저",
+          "translation": "There were many applicants and work had piled up; on top of that, even the reference materials did not arrive in time.",
+          "hint": "Base form: 참고 자료 + 마저",
+          "explanation": "~마저 attaches to 참고 자료 and adds another setback to the already difficult situation. 제때 means “in time.” This use is emotionally weighted; plain 자료도 would simply add information.",
+          "source_sentence": "지원자가 많아 업무가 밀렸고 참고 자료마저 제때 도착하지 않았어요.",
+          "answer_form": "Polite 해요 style: 도착하지 않았어요.",
+          "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/"
+        },
+        {
+          "prompt": "서류뿐 아니라 여권___ 찾을 수 없어서 출국을 미뤘어요",
+          "answer": "마저",
+          "translation": "I could not find not only the documents but even my passport, so I postponed departure.",
+          "hint": "Base form: 여권 + 마저",
+          "explanation": "~마저 emphasizes the passport as an especially important additional item that could not be found. 뿐 아니라 already means “not only”; 마저 intensifies the unexpected extra problem. 출국 means “departure from a country.”",
+          "source_sentence": "서류뿐 아니라 여권마저 찾을 수 없어서 출국을 미뤘어요.",
+          "answer_form": "Polite 해요 style: 미뤘어요.",
+          "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/"
+        },
+        {
+          "prompt": "힘든 하루였는데 믿었던 친구___ 약속을 취소했어요",
+          "answer": "마저",
+          "translation": "It had been a difficult day, and even the friend I trusted cancelled our plans.",
+          "hint": "Base form: 친구 + 마저",
+          "explanation": "친구마저 includes the trusted friend among those adding to the difficulty, conveying disappointment. ~마저 differs from neutral ~도 by highlighting an unexpected or significant additional case. 믿었던 modifies 친구 as “the friend I trusted.”",
+          "source_sentence": "힘든 하루였는데 믿었던 친구마저 약속을 취소했어요.",
+          "answer_form": "Polite 해요 style: 취소했어요.",
+          "source_url": "https://www.howtostudykorean.com/unit-9/lessons-201-208/"
+        }
+      ],
+      "source_status": "original_practice",
+      "source_title": "Original lesson practice",
+      "source_pattern": "~마저",
+      "meaning": "This advanced review revisits ~마저 and distinguishes its emotionally significant “even/on top of that” sense from neutral ~도 and often extreme-emphasis ~조차.",
+      "when_to_use": "Use it to recognize how the included noun is framed: an extra significant setback or final affected item, rather than a neutral addition.",
+      "how_to_build": "Attach ~마저 directly to a noun. Compare the sentence with ~도 (neutral addition) and ~조차 (emphasis on an extreme or surprising case). Original review practice; no published HTSK lesson text was available for this lesson number.",
+      "examples": [
+        [
+          "마지막 남은 희망마저 사라져 버렸어요.",
+          "Even the last remaining hope disappeared."
+        ],
+        [
+          "평소에 꼼꼼하던 동료마저 이번에는 중요한 날짜를 놓쳤어요.",
+          "Even my usually meticulous coworker missed an important date this time."
+        ],
+        [
+          "지원자가 많아 업무가 밀렸고 참고 자료마저 제때 도착하지 않았어요.",
+          "There were many applicants and work had piled up; on top of that, even the reference materials did not arrive in time."
+        ],
+        [
+          "서류뿐 아니라 여권마저 찾을 수 없어서 출국을 미뤘어요.",
+          "I could not find not only the documents but even my passport, so I postponed departure."
+        ]
+      ],
+      "examples_source": "Manually authored examples for this app",
+      "source_note": "Original advanced review practice, manually written for the app, consolidating the nuance of ~마저 and contrasting it with ~도 and ~조차.",
       "level": "HTSK Unit 9",
-      "topic": "Even / as far as with ~마저"
+      "topic": "Lesson 208: Nuance review — ~마저"
     }
   ]
 }

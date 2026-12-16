@@ -47,7 +47,7 @@
         },
         {
           "prompt": "ㅂ + ㅏ + ㅂ = ___",
-          "translation": "Write “bab” as one syllable block.",
+          "translation": "Write “bap” as one syllable block.",
           "answer": "밥",
           "hint": "Base form: 밥",
           "explanation": "Learn the Korean alphabet, syllable blocks, consonants, vowels and the combinations needed to read Korean words.",
@@ -203,7 +203,7 @@
           "answer": "학교에",
           "hint": "Base form: 학교",
           "explanation": "Learn the subject particles 이/가 and use 있다 to express existence, location and possession.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "학교에 있어요."
         },
         {
@@ -212,7 +212,7 @@
           "answer": "책이",
           "hint": "Base form: 책",
           "explanation": "Learn the subject particles 이/가 and use 있다 to express existence, location and possession.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "책이 있어요."
         },
         {
@@ -230,7 +230,7 @@
           "answer": "안에",
           "hint": "Base form: 안",
           "explanation": "Learn the subject particles 이/가 and use 있다 to express existence, location and possession.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "가방 안에 책이 있어요."
         },
         {
@@ -297,7 +297,7 @@
           "answer": "한국 음식",
           "hint": "Base form: 한국",
           "explanation": "Learn to make sentences with adjectives and verbs, express possession with 의, and distinguish 좋다 from 좋아하다.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "한국 음식은 맛있어요.",
           "source_kind": "contextualized practice adapted from the lesson",
           "source_original_sentence": "저는 한국의 음식을 좋아해요",
@@ -377,15 +377,16 @@
           "answer": "재미있는",
           "hint": "Base form: 재미있다",
           "explanation": "Learn how adjectives modify nouns and how to use the particle 도 (“also/too”).",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence."
         },
         {
-          "prompt": "___ 학생도 왔어요.",
-          "translation": "That student also came.",
+          "prompt": "___ 왔어요.",
+          "translation": "I came too.",
           "answer": "저도",
           "hint": "Base form: 저",
-          "explanation": "Learn how adjectives modify nouns and how to use the particle 도 (“also/too”).",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "explanation": "저 is the polite form of 나 (“I”). Attach 도 directly to the noun or pronoun it emphasizes: 저 + 도 → 저도 (“I too”).",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
+          "source_sentence": "저도 왔어요."
         },
         {
           "prompt": "___ 음식",
@@ -393,7 +394,7 @@
           "answer": "맛있는",
           "hint": "Base form: 맛있다",
           "explanation": "Learn how adjectives modify nouns and how to use the particle 도 (“also/too”).",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence."
         },
         {
           "prompt": "___ 사람을 만났어요.",
@@ -401,7 +402,7 @@
           "answer": "친절한",
           "hint": "Base form: 친절하다",
           "explanation": "Learn how adjectives modify nouns and how to use the particle 도 (“also/too”).",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence."
         },
         {
           "prompt": "저도 한국어를 ___",
@@ -558,7 +559,7 @@
           "answer": "저는",
           "hint": "Base form: 저",
           "explanation": "Learn polite and casual conjugation and choose the Korean word for “I” according to the level of respect.",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence."
         },
         {
           "prompt": "오늘은 날씨가 ___",
@@ -961,7 +962,7 @@
           "answer": "두 시",
           "hint": "Base form: 시",
           "explanation": "Learn the two Korean number systems, counters and how to tell the time.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "지금 두 시예요."
         },
         {
@@ -979,7 +980,7 @@
           "answer": "세 명이",
           "hint": "Base form: 세",
           "explanation": "Learn the two Korean number systems, counters and how to tell the time.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "사람 세 명이 왔어요."
         },
         {
@@ -988,7 +989,7 @@
           "answer": "열두 시",
           "hint": "Base form: 시",
           "explanation": "Learn the two Korean number systems, counters and how to tell the time.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "지금 열두 시예요."
         }
       ],
@@ -1037,7 +1038,7 @@
           "answer": "두 시간 동안",
           "hint": "Base form: 시간",
           "explanation": "Use common time expressions to say how long something lasted and when it happened.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "두 시간 동안 공부했어요."
         },
         {
@@ -1046,7 +1047,7 @@
           "answer": "전에",
           "hint": "Base form: 전",
           "explanation": "Use common time expressions to say how long something lasted and when it happened.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "3년 전에 한국에 왔어요."
         },
         {
@@ -1055,7 +1056,7 @@
           "answer": "수업 후에",
           "hint": "Base form: 후",
           "explanation": "Use common time expressions to say how long something lasted and when it happened.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "수업 후에 만나요."
         },
         {
@@ -1064,7 +1065,7 @@
           "answer": "한 달 동안",
           "hint": "Base form: 달",
           "explanation": "Use common time expressions to say how long something lasted and when it happened.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "한 달 동안 한국어를 공부했어요."
         },
         {
@@ -1073,7 +1074,7 @@
           "answer": "점심 후에",
           "hint": "Base form: 후",
           "explanation": "Use common time expressions to say how long something lasted and when it happened.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "점심 후에 전화할게요."
         }
       ],
@@ -1122,7 +1123,7 @@
           "answer": "친구들과 같이",
           "hint": "Base form: 친구",
           "explanation": "Learn frequently used particles for plural meaning, limitation, place, starting point, endpoint and direction.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "친구들과 같이 갔어요."
         },
         {
@@ -1131,7 +1132,7 @@
           "answer": "주말만",
           "hint": "Base form: 주말",
           "explanation": "Learn frequently used particles for plural meaning, limitation, place, starting point, endpoint and direction.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "주말만 쉬어요."
         },
         {
@@ -1140,7 +1141,7 @@
           "answer": "집에서",
           "hint": "Base form: 집",
           "explanation": "Learn frequently used particles for plural meaning, limitation, place, starting point, endpoint and direction.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "집에서 학교까지 걸어요."
         },
         {
@@ -1149,7 +1150,7 @@
           "answer": "친구들과 영화를",
           "hint": "Base form: 친구",
           "explanation": "Learn frequently used particles for plural meaning, limitation, place, starting point, endpoint and direction.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "친구들과 영화를 봤어요."
         },
         {
@@ -1158,7 +1159,7 @@
           "answer": "서울에서",
           "hint": "Base form: 서울",
           "explanation": "Learn frequently used particles for plural meaning, limitation, place, starting point, endpoint and direction.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "서울에서 부산까지 갔어요."
         }
       ],
@@ -1207,7 +1208,7 @@
           "answer": "친구하고",
           "hint": "Base form: 친구",
           "explanation": "Learn ways to express and/with, to/from a person, for and about.",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence."
         },
         {
           "prompt": "___ 질문했어요.",
@@ -1215,7 +1216,7 @@
           "answer": "선생님에게",
           "hint": "Base form: 선생님",
           "explanation": "Learn ways to express and/with, to/from a person, for and about.",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence."
         },
         {
           "prompt": "___ 선물을 샀어요.",
@@ -1223,7 +1224,7 @@
           "answer": "가족을 위해",
           "hint": "Base form: 가족",
           "explanation": "Learn ways to express and/with, to/from a person, for and about.",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence."
         },
         {
           "prompt": "___ 이야기했어요.",
@@ -1231,7 +1232,7 @@
           "answer": "동생하고",
           "hint": "Base form: 동생",
           "explanation": "Learn ways to express and/with, to/from a person, for and about.",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence."
         },
         {
           "prompt": "___ 편지를 보냈어요.",
@@ -1239,7 +1240,7 @@
           "answer": "친구에게",
           "hint": "Base form: 친구",
           "explanation": "Learn ways to express and/with, to/from a person, for and about.",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence."
         }
       ],
       "level": "HTSK Unit 1",
@@ -1457,7 +1458,7 @@
           "answer": "한국적인",
           "hint": "Base form: 한국적이다",
           "explanation": "Learn how 적 and 스럽다 attach to words and change their meaning.",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence."
         },
         {
           "prompt": "___ 사람",
@@ -1465,7 +1466,7 @@
           "answer": "사랑스러운",
           "hint": "Base form: 사랑스럽다",
           "explanation": "Learn how 적 and 스럽다 attach to words and change their meaning.",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence."
         },
         {
           "prompt": "___ 환경",
@@ -1473,7 +1474,7 @@
           "answer": "자연적인",
           "hint": "Base form: 자연적이다",
           "explanation": "Learn how 적 and 스럽다 attach to words and change their meaning.",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence."
         },
         {
           "prompt": "___ 차이",
@@ -1481,7 +1482,7 @@
           "answer": "문화적인",
           "hint": "Base form: 문화적이다",
           "explanation": "Learn how 적 and 스럽다 attach to words and change their meaning.",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence."
         },
         {
           "prompt": "___ 분위기",
@@ -1489,7 +1490,7 @@
           "answer": "자연스러운",
           "hint": "Base form: 자연스럽다",
           "explanation": "Learn how 적 and 스럽다 attach to words and change their meaning.",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence."
         }
       ],
       "level": "HTSK Unit 1",
@@ -1537,7 +1538,7 @@
           "answer": "밥을 먹고",
           "hint": "Base form: 먹다",
           "explanation": "Use 고 to connect ideas and use 고 싶다 to express a desire to do something.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "밥을 먹고 공부했어요."
         },
         {
@@ -1555,7 +1556,7 @@
           "answer": "읽고",
           "hint": "Base form: 읽다",
           "explanation": "Use 고 to connect ideas and use 고 싶다 to express a desire to do something.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "책을 읽고 음악을 들었어요."
         },
         {
@@ -1564,7 +1565,7 @@
           "answer": "아침을 먹고",
           "hint": "Base form: 먹다",
           "explanation": "Use 고 to connect ideas and use 고 싶다 to express a desire to do something.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "아침을 먹고 학교에 갔어요."
         },
         {
@@ -1704,7 +1705,7 @@
           "answer": "영어보다",
           "hint": "Base form: 영어",
           "explanation": "Make comparative and superlative sentences and understand the common word 더.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "한국어가 영어보다 어려워요."
         },
         {
@@ -1713,7 +1714,7 @@
           "answer": "어제보다",
           "hint": "Base form: 어제",
           "explanation": "Make comparative and superlative sentences and understand the common word 더.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "오늘은 어제보다 더워요."
         },
         {
@@ -1731,7 +1732,7 @@
           "answer": "가방보다",
           "hint": "Base form: 가방",
           "explanation": "Make comparative and superlative sentences and understand the common word 더.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "이 가방은 저 가방보다 비싸요."
         },
         {
@@ -1877,7 +1878,7 @@
           "answer": "누구를",
           "hint": "Base form: 누구",
           "explanation": "Form questions without question words and use common words.",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence."
         },
         {
           "prompt": "___ 먹었어요?",
@@ -1885,7 +1886,7 @@
           "answer": "뭐를",
           "hint": "Base form: 뭐",
           "explanation": "Form questions without question words and use common words.",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence."
         },
         {
           "prompt": "___ 와요?",
@@ -1893,7 +1894,7 @@
           "answer": "왜",
           "hint": "Base form: 왜",
           "explanation": "Form questions without question words and use common words.",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence."
         },
         {
           "prompt": "___ 학교에 갔어요?",
@@ -1901,7 +1902,7 @@
           "answer": "언제",
           "hint": "Base form: 언제",
           "explanation": "Form questions without question words and use common words.",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence."
         },
         {
           "prompt": "___ 살아요?",
@@ -1909,7 +1910,7 @@
           "answer": "어디에",
           "hint": "Base form: 어디",
           "explanation": "Form questions without question words and use common words.",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence."
         }
       ],
       "level": "HTSK Unit 1",
@@ -1957,7 +1958,7 @@
           "answer": "어떻게",
           "hint": "Base form: 어떻게",
           "explanation": "Ask questions with how, which and how many.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "한국어를 어떻게 공부해요?"
         },
         {
@@ -1966,7 +1967,7 @@
           "answer": "어느",
           "hint": "Base form: 어느",
           "explanation": "Ask questions with how, which and how many.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "어느 책이 좋아요?",
           "source_kind": "contextualized practice adapted from the lesson"
         },
@@ -1976,7 +1977,7 @@
           "answer": "몇 개",
           "hint": "Base form: 몇",
           "explanation": "Ask questions with how, which and how many.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "사과를 몇 개 샀어요?"
         },
         {
@@ -1985,7 +1986,7 @@
           "answer": "몇",
           "hint": "Base form: 몇",
           "explanation": "Ask questions with how, which and how many.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "몇 명의 사람이 왔어요?",
           "source_kind": "contextualized practice adapted from the lesson"
         },
@@ -1995,7 +1996,7 @@
           "answer": "어느",
           "hint": "Base form: 어느",
           "explanation": "Ask questions with how, which and how many.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "어느 영화를 좋아해요?",
           "source_kind": "contextualized practice adapted from the lesson"
         }
@@ -2056,7 +2057,7 @@
           "answer": "어떤",
           "hint": "Base form: 어떻다",
           "explanation": "Use the ㅎ irregular with colors and with 이렇다, 그렇다 and 저렇다.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "이건 어떤 색이에요?",
           "source_kind": "contextualized practice adapted from the lesson"
         },
@@ -2066,7 +2067,7 @@
           "answer": "어떤",
           "hint": "Base form: 어떻다",
           "explanation": "Use the ㅎ irregular with colors and with 이렇다, 그렇다 and 저렇다.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "그분은 어떤 사람입니까?",
           "source_kind": "contextualized practice adapted from the lesson"
         },
@@ -2086,7 +2087,7 @@
           "answer": "어떤",
           "hint": "Base form: 어떻다",
           "explanation": "Use the ㅎ irregular with colors and with 이렇다, 그렇다 and 저렇다.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "이 물건은 어떤 모양이에요?",
           "source_kind": "contextualized practice adapted from the lesson"
         }
@@ -2137,7 +2138,7 @@
           "answer": "후",
           "hint": "Base form: 후",
           "explanation": "Use time words meaning before, after, since and within, and learn indefinite expressions.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "수업 후에 복습해요."
         },
         {
@@ -2146,7 +2147,7 @@
           "answer": "누구든지",
           "hint": "Base form: 누구",
           "explanation": "Use time words meaning before, after, since and within, and learn indefinite expressions.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "누구든지 올 수 있어요."
         },
         {
@@ -2155,7 +2156,7 @@
           "answer": "한 시간 이내",
           "hint": "Base form: 이내",
           "explanation": "Use time words meaning before, after, since and within, and learn indefinite expressions.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "한 시간 이내에 끝나요."
         },
         {
@@ -2164,7 +2165,7 @@
           "answer": "전에",
           "hint": "Base form: 전",
           "explanation": "Use time words meaning before, after, since and within, and learn indefinite expressions.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "회의 전에 도착했어요."
         },
         {
@@ -2173,7 +2174,7 @@
           "answer": "한 달 이내",
           "hint": "Base form: 이내",
           "explanation": "Use time words meaning before, after, since and within, and learn indefinite expressions.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "한 달 이내에 끝낼 거예요."
         }
       ],

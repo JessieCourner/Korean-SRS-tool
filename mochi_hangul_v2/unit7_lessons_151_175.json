@@ -10,12 +10,12 @@
       "cards": [
         {
           "prompt": "소방관이 호스로 불이 난 차에 ___ 물을 뿌렸다",
-          "translation": "The firefighter sprayed water on the car that was on fire",
-          "answer": "쏴쏴",
+          "translation": "The firefighter sprayed a strong stream of water onto the burning car.",
+          "answer": "쏴아",
           "hint": "Base form: 쏴쏴",
           "explanation": "Korean onomatopoeia imitates sounds, including the vivid sound words introduced in this lesson.\n\nUse sound-symbolic words to make descriptions, narratives and actions more vivid and expressive.\n\nLearn each sound word with the action or sound it describes; reduplication and final particles follow the examples on the official page.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
-          "source_sentence": "소방관이 호스로 불이 난 차에 쏴쏴 물을 뿌렸다",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
+          "source_sentence": "소방관이 호스로 불이 난 차에 쏴아 물을 뿌렸다",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-151-158/lesson-151/"
         },
         {
@@ -24,7 +24,7 @@
           "answer": "툭",
           "hint": "Base form: 툭",
           "explanation": "Korean onomatopoeia imitates sounds, including the vivid sound words introduced in this lesson.\n\nUse sound-symbolic words to make descriptions, narratives and actions more vivid and expressive.\n\nLearn each sound word with the action or sound it describes; reduplication and final particles follow the examples on the official page.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "길을 가다가 모르는 사람이 어깨를 툭 치고 가서 기분이 안 좋았다",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-151-158/lesson-151/"
         },
@@ -34,7 +34,7 @@
           "answer": "뚝딱뚝딱",
           "hint": "Base form: 뚝딱뚝딱",
           "explanation": "Korean onomatopoeia imitates sounds, including the vivid sound words introduced in this lesson.\n\nUse sound-symbolic words to make descriptions, narratives and actions more vivid and expressive.\n\nLearn each sound word with the action or sound it describes; reduplication and final particles follow the examples on the official page.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "우리 아가가 장난감 망치로 물건을 뚝딱뚝딱 고치는 게 좋아요",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-151-158/lesson-151/"
         },
@@ -44,7 +44,7 @@
           "answer": "와르르",
           "hint": "Base form: 와르르",
           "explanation": "Korean onomatopoeia imitates sounds, including the vivid sound words introduced in this lesson.\n\nUse sound-symbolic words to make descriptions, narratives and actions more vivid and expressive.\n\nLearn each sound word with the action or sound it describes; reduplication and final particles follow the examples on the official page.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "동전을 담은 봉지가 찢어지면서 동전이 와르르 바닥에 쏟아졌다",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-151-158/lesson-151/"
         },
@@ -54,7 +54,7 @@
           "answer": "뽀드득",
           "hint": "Base form: 뽀드득",
           "explanation": "Korean onomatopoeia imitates sounds, including the vivid sound words introduced in this lesson.\n\nUse sound-symbolic words to make descriptions, narratives and actions more vivid and expressive.\n\nLearn each sound word with the action or sound it describes; reduplication and final particles follow the examples on the official page.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "외출 후 손을 비누를 이용해 뽀드득 씻어야 질병을 예방할 수 있다",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-151-158/lesson-151/"
         }
@@ -97,13 +97,13 @@
       "source_url": "https://www.howtostudykorean.com/unit-7/lessons-151-158/lesson-152/",
       "cards": [
         {
-          "prompt": "이 카페에 오면 가을 분위기가 ___ 풍겨서 올 때마다 책을 읽고 싶어져요",
-          "translation": "When I come to the cafe I feel the atmosphere of fall every time so I want to read books",
-          "answer": "물씬물씬",
+          "prompt": "이 카페에 오면 가을 분위기가 ___ 올 때마다 책을 읽고 싶어져요",
+          "translation": "This café has a strong autumn atmosphere, so I feel like reading whenever I come here.",
+          "answer": "물씬 풍겨서",
           "hint": "Base form: 물씬물씬",
           "explanation": "Korean mimetic words describe manner, movement, appearance or a state rather than a literal sound.\n\nUse them to add vivid detail about how an action happens or what a scene looks and feels like.\n\nTreat each mimetic expression as vocabulary; use the repeated or modified form and the particles shown by HTSK.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
-          "source_sentence": "이 카페에 오면 가을 분위기가 물씬물씬 풍겨서 올 때마다 책을 읽고 싶어져요",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
+          "source_sentence": "이 카페에 오면 가을 분위기가 물씬 풍겨서 올 때마다 책을 읽고 싶어져요",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-151-158/lesson-152/"
         },
         {
@@ -112,7 +112,7 @@
           "answer": "낄낄",
           "hint": "Base form: 낄낄",
           "explanation": "Korean mimetic words describe manner, movement, appearance or a state rather than a literal sound.\n\nUse them to add vivid detail about how an action happens or what a scene looks and feels like.\n\nTreat each mimetic expression as vocabulary; use the repeated or modified form and the particles shown by HTSK.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "친구들이 내가 동물 흉내를 내는 것을 보고 낄낄 웃었어요",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-151-158/lesson-152/"
         },
@@ -122,7 +122,7 @@
           "answer": "반들반들",
           "hint": "Base form: 반들반들",
           "explanation": "Korean mimetic words describe manner, movement, appearance or a state rather than a literal sound.\n\nUse them to add vivid detail about how an action happens or what a scene looks and feels like.\n\nTreat each mimetic expression as vocabulary; use the repeated or modified form and the particles shown by HTSK.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "좋은 쌀로 갓 지은 밥은 반들반들 윤기가 나요",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-151-158/lesson-152/"
         },
@@ -132,7 +132,7 @@
           "answer": "살랑살랑",
           "hint": "Base form: 살랑살랑",
           "explanation": "Korean mimetic words describe manner, movement, appearance or a state rather than a literal sound.\n\nUse them to add vivid detail about how an action happens or what a scene looks and feels like.\n\nTreat each mimetic expression as vocabulary; use the repeated or modified form and the particles shown by HTSK.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "강아지는 저를 보자마자 꼬리를 살랑살랑 흔들었어요",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-151-158/lesson-152/"
         },
@@ -142,7 +142,7 @@
           "answer": "꾸벅꾸벅",
           "hint": "Base form: 꾸벅꾸벅",
           "explanation": "Korean mimetic words describe manner, movement, appearance or a state rather than a literal sound.\n\nUse them to add vivid detail about how an action happens or what a scene looks and feels like.\n\nTreat each mimetic expression as vocabulary; use the repeated or modified form and the particles shown by HTSK.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "전철에서 책을 읽으면서 꾸벅꾸벅 졸았어요",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-151-158/lesson-152/"
         }
@@ -190,7 +190,7 @@
           "answer": "웃기려니까",
           "hint": "Base form: 웃기다",
           "explanation": "~려 expresses an intention or purpose, often a shortened or literary form related to trying or intending to do something.\n\nUse it when describing an aim or an action someone is about to attempt.\n\nAttach ~려 to a verb stem and complete the construction with the following verb or noun phrase described in HTSK.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "사람들을 웃기려니까 농담을 준비했어요",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-151-158/lesson-153/"
         },
@@ -200,7 +200,7 @@
           "answer": "방재하려니까",
           "hint": "Base form: 방재하다",
           "explanation": "~려 expresses an intention or purpose, often a shortened or literary form related to trying or intending to do something.\n\nUse it when describing an aim or an action someone is about to attempt.\n\nAttach ~려 to a verb stem and complete the construction with the following verb or noun phrase described in HTSK.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "홍수를 방재하려니까 지진의 위험이 높아졌어요",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-151-158/lesson-153/"
         },
@@ -210,7 +210,7 @@
           "answer": "두드리려니까",
           "hint": "Base form: 두드리다",
           "explanation": "~려 expresses an intention or purpose, often a shortened or literary form related to trying or intending to do something.\n\nUse it when describing an aim or an action someone is about to attempt.\n\nAttach ~려 to a verb stem and complete the construction with the following verb or noun phrase described in HTSK.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "문을 두드리려니까 갑자기 손이 떨려서 못 했어요",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-151-158/lesson-153/"
         },
@@ -220,7 +220,7 @@
           "answer": "정화하려니까",
           "hint": "Base form: 정화하다",
           "explanation": "~려 expresses an intention or purpose, often a shortened or literary form related to trying or intending to do something.\n\nUse it when describing an aim or an action someone is about to attempt.\n\nAttach ~려 to a verb stem and complete the construction with the following verb or noun phrase described in HTSK.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "물을 정화하려니까 정수기가 고장 났어요",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-151-158/lesson-153/"
         },
@@ -230,7 +230,7 @@
           "answer": "만들려니까",
           "hint": "Base form: 만들다",
           "explanation": "~려 expresses an intention or purpose, often a shortened or literary form related to trying or intending to do something.\n\nUse it when describing an aim or an action someone is about to attempt.\n\nAttach ~려 to a verb stem and complete the construction with the following verb or noun phrase described in HTSK.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "정화수를 만들려니까 정화기가 없네요",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-151-158/lesson-153/"
         }
@@ -278,7 +278,7 @@
           "answer": "말하려다가",
           "hint": "Base form: 말하다",
           "explanation": "~려다가 connects an intention or action that was about to happen with a different result or interruption.\n\nUse it when someone intended to do one thing but changed course or was stopped.\n\nAttach ~려다가 to the verb stem and put the changed action or outcome in the following clause.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "상냥하게 말하려다가 화를 내고 말았어요",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-151-158/lesson-154/"
         },
@@ -288,7 +288,7 @@
           "answer": "찍으려다가",
           "hint": "Base form: 찍다",
           "explanation": "~려다가 connects an intention or action that was about to happen with a different result or interruption.\n\nUse it when someone intended to do one thing but changed course or was stopped.\n\nAttach ~려다가 to the verb stem and put the changed action or outcome in the following clause.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "사진을 선명하게 찍으려다가 카메라를 떨어뜨렸어요",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-151-158/lesson-154/"
         },
@@ -298,7 +298,7 @@
           "answer": "하려다가",
           "hint": "Base form: 하다",
           "explanation": "~려다가 connects an intention or action that was about to happen with a different result or interruption.\n\nUse it when someone intended to do one thing but changed course or was stopped.\n\nAttach ~려다가 to the verb stem and put the changed action or outcome in the following clause.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "여중에서 강연을 하려다가 일정이 변경되어 여고로 갔어요",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-151-158/lesson-154/"
         },
@@ -308,7 +308,7 @@
           "answer": "만나려다가",
           "hint": "Base form: 만나다",
           "explanation": "~려다가 connects an intention or action that was about to happen with a different result or interruption.\n\nUse it when someone intended to do one thing but changed course or was stopped.\n\nAttach ~려다가 to the verb stem and put the changed action or outcome in the following clause.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "이 책의 저술자를 만나려다가 시간이 안 맞아서 못 만났어요",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-151-158/lesson-154/"
         },
@@ -318,7 +318,7 @@
           "answer": "투입하려다가",
           "hint": "Base form: 투입하다",
           "explanation": "~려다가 connects an intention or action that was about to happen with a different result or interruption.\n\nUse it when someone intended to do one thing but changed course or was stopped.\n\nAttach ~려다가 to the verb stem and put the changed action or outcome in the following clause.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "동전을 자판기에 투입하려다가 기계가 고장 난 것을 알았어요",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-151-158/lesson-154/"
         }
@@ -358,7 +358,7 @@
           "answer": "참석하려는",
           "hint": "Base form: 참석하다",
           "explanation": "~려는 and ~려던 describe an intention or an action that someone was trying or planning to do.\n\nUse ~려는 for an active current intention and ~려던 for a past or interrupted intention.\n\nAttach the present or past modifier after ~려 before the noun, usually 것, 사람 or 참, following the source forms.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "정규 수업에 참석하려는 학생들이 줄을 섰어요",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-151-158/lesson-155/"
         },
@@ -368,7 +368,7 @@
           "answer": "취업하려는",
           "hint": "Base form: 취업하다",
           "explanation": "~려는 and ~려던 describe an intention or an action that someone was trying or planning to do.\n\nUse ~려는 for an active current intention and ~려던 for a past or interrupted intention.\n\nAttach the present or past modifier after ~려 before the noun, usually 것, 사람 or 참, following the source forms.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "정규직으로 취업하려는 사람들이 많아서 경쟁이 치열해요",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-151-158/lesson-155/"
         },
@@ -378,7 +378,7 @@
           "answer": "전환하려는",
           "hint": "Base form: 전환하다",
           "explanation": "~려는 and ~려던 describe an intention or an action that someone was trying or planning to do.\n\nUse ~려는 for an active current intention and ~려던 for a past or interrupted intention.\n\nAttach the present or past modifier after ~려 before the noun, usually 것, 사람 or 참, following the source forms.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "회사에서 비정규직에서 정규직으로 모든 직원들을 전환하려는 움직임이 있어요",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-151-158/lesson-155/"
         },
@@ -388,7 +388,7 @@
           "answer": "걸려는",
           "hint": "Base form: 걸다",
           "explanation": "~려는 and ~려던 describe an intention or an action that someone was trying or planning to do.\n\nUse ~려는 for an active current intention and ~려던 for a past or interrupted intention.\n\nAttach the present or past modifier after ~려 before the noun, usually 것, 사람 or 참, following the source forms.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "현수막을 걸려는 사람들이 이른 아침부터 준비하고 있어요",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-151-158/lesson-155/"
         },
@@ -398,7 +398,7 @@
           "answer": "세척하려는",
           "hint": "Base form: 세척하다",
           "explanation": "~려는 and ~려던 describe an intention or an action that someone was trying or planning to do.\n\nUse ~려는 for an active current intention and ~려던 for a past or interrupted intention.\n\nAttach the present or past modifier after ~려 before the noun, usually 것, 사람 or 참, following the source forms.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence.",
           "source_sentence": "과일을 세척하려는 엄마가 부엌에서 바빠요",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-151-158/lesson-155/"
         }
@@ -464,7 +464,7 @@
           "explanation": "Use 참에 for an event that interrupts an action about to begin.",
           "source_sentence": "창공을 바라보려는 참에 비행기가 지나갔어요",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-151-158/lesson-156/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence."
         },
         {
           "prompt": "___ 새로운 프로젝트 제안을 받았어요",
@@ -474,7 +474,7 @@
           "explanation": "Use 참에 for an event that interrupts an action about to begin.",
           "source_sentence": "은퇴하려는 참에 새로운 프로젝트 제안을 받았어요",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-151-158/lesson-156/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence."
         },
         {
           "prompt": "스티커를 ___ 종이가 찢어졌어요",
@@ -484,7 +484,7 @@
           "explanation": "Use 참에 for an event that interrupts an action about to begin.",
           "source_sentence": "스티커를 떼려는 참에 종이가 찢어졌어요",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-151-158/lesson-156/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Non-final connective or embedded form; sentence-level politeness is determined by the ending later in the sentence."
         }
       ],
       "source_status": "published",
@@ -526,53 +526,53 @@
       "cards": [
         {
           "prompt": "통신이 ___ 지원 팀에 연락하세요",
-          "translation": "In cases where communication is not smooth, contact the support team",
+          "translation": "If communication isn’t working properly, contact the support team.",
           "answer": "원활하지 않은 경우",
           "hint": "Base form: 경우",
-          "explanation": "경우 means a case, situation or circumstance. It is a noun that lets Korean single out the situation being discussed.\n\nUse 경우 when you want to say ‘in the case of…’, ‘when…’ or ‘if…’, especially when describing a specific situation rather than simply naming a time.\n\nPut a noun before 경우 with 의, or put an adjective or verb modifier before it: 한국의 경우, 불안한 경우, 비가 오는 경우. Add particles such as 에는 when the sentence needs them.",
-          "source_sentence": "통신이 원활하지 않은 경우 지원 팀에 연락하세요",
+          "explanation": "경우 is a noun meaning “case” or “situation.” Here it follows the adjective modifier 원활하지 않은 (“not working smoothly”) to identify the circumstance in which the instruction applies. The sentence ends in 연락하세요, a polite command.",
+          "source_sentence": "통신이 원활하지 않은 경우 지원 팀에 연락하세요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-151-158/lesson-157/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Polite request/command (해요체: -세요/-주세요)."
         },
         {
-          "prompt": "정서장애를 앓고 있는 ___ 정기적인 치료와 가족의 지원이 회복에 큰 도움이 됩니다.",
-          "translation": "In cases of patients suffering from emotional disorders, regular therapy and family support greatly aid recovery",
-          "answer": "환자의 경우",
-          "hint": "Base form: 경우",
-          "explanation": "경우 means a case, situation or circumstance. It is a noun that lets Korean single out the situation being discussed.\n\nUse 경우 when you want to say ‘in the case of…’, ‘when…’ or ‘if…’, especially when describing a specific situation rather than simply naming a time.\n\nPut a noun before 경우 with 의, or put an adjective or verb modifier before it: 한국의 경우, 불안한 경우, 비가 오는 경우. Add particles such as 에는 when the sentence needs them.",
-          "source_sentence": "정서장애를 앓고 있는 환자의 경우 정기적인 치료와 가족의 지원이 회복에 큰 도움이 됩니다.",
+          "prompt": "처음 방문하는 ___ 접수처에서 신분증을 보여 주세요",
+          "translation": "First-time visitors should show ID at reception.",
+          "answer": "사람의 경우",
+          "hint": "Base form: 사람",
+          "explanation": "A noun can precede 경우 with 의: 사람의 경우 means “in the case of a person/people.” 처음 방문하는 modifies 사람 (“a person visiting for the first time”). The polite request is shown by 보여 주세요.",
+          "source_sentence": "처음 방문하는 사람의 경우 접수처에서 신분증을 보여 주세요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-151-158/lesson-157/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Polite request (해요체: -주세요)."
         },
         {
-          "prompt": "중증 ___ 보호자가 옷을 벗겨줘야 하는 상황이 자주 발생합니다.",
-          "translation": "In the case of severely disabled individuals, situations often arise where a caregiver needs to help them take off their clothes",
-          "answer": "장애인의 경우",
-          "hint": "Base form: 경우",
-          "explanation": "경우 means a case, situation or circumstance. It is a noun that lets Korean single out the situation being discussed.\n\nUse 경우 when you want to say ‘in the case of…’, ‘when…’ or ‘if…’, especially when describing a specific situation rather than simply naming a time.\n\nPut a noun before 경우 with 의, or put an adjective or verb modifier before it: 한국의 경우, 불안한 경우, 비가 오는 경우. Add particles such as 에는 when the sentence needs them.",
-          "source_sentence": "중증 장애인의 경우 보호자가 옷을 벗겨줘야 하는 상황이 자주 발생합니다.",
+          "prompt": "비가 많이 ___ 행사는 실내에서 진행됩니다",
+          "translation": "If it rains heavily, the event will be held indoors.",
+          "answer": "오는 경우",
+          "hint": "Base form: 오다",
+          "explanation": "For an action, place the verb in the present modifier form before 경우: 오다 → 오는 경우 (“in the case that it rains”). The main clause states what will happen in that circumstance.",
+          "source_sentence": "비가 많이 오는 경우 행사는 실내에서 진행됩니다.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-151-158/lesson-157/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Formal deferential speech (하십시오체/합니다체)."
         },
         {
-          "prompt": "전쟁 ___ 적군에 의해 발가벗겨진 채 심문을 받을 때도 있습니다.",
-          "translation": "In the case of war prisoners, there are times when they are stripped of their clothes and interrogated by the enemy",
-          "answer": "포로의 경우",
-          "hint": "Base form: 경우",
-          "explanation": "경우 means a case, situation or circumstance. It is a noun that lets Korean single out the situation being discussed.\n\nUse 경우 when you want to say ‘in the case of…’, ‘when…’ or ‘if…’, especially when describing a specific situation rather than simply naming a time.\n\nPut a noun before 경우 with 의, or put an adjective or verb modifier before it: 한국의 경우, 불안한 경우, 비가 오는 경우. Add particles such as 에는 when the sentence needs them.",
-          "source_sentence": "전쟁 포로의 경우 적군에 의해 발가벗겨진 채 심문을 받을 때도 있습니다.",
+          "prompt": "___ 안내 데스크에 문의해 주세요",
+          "translation": "For lost items, please contact the information desk.",
+          "answer": "분실물의 경우",
+          "hint": "Base form: 분실물",
+          "explanation": "A noun is linked to 경우 with 의: 분실물의 경우 means “in the case of lost property” or, naturally here, “for lost items.” 문의해 주세요 is a polite request to ask/contact.",
+          "source_sentence": "분실물의 경우 안내 데스크에 문의해 주세요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-151-158/lesson-157/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Polite request (해요체: -주세요)."
         },
         {
-          "prompt": "그 사건과 ___ 비슷한 사례를 찾아 보세요",
-          "translation": "In those types of cases, you should look for a similar case",
+          "prompt": "그 사건과 ___ 비슷한 사례를 찾아보세요",
+          "translation": "In a case like that one, look for similar examples.",
           "answer": "같은 경우에는",
-          "hint": "Base form: 경우",
-          "explanation": "경우 means a case, situation or circumstance. It is a noun that lets Korean single out the situation being discussed.\n\nUse 경우 when you want to say ‘in the case of…’, ‘when…’ or ‘if…’, especially when describing a specific situation rather than simply naming a time.\n\nPut a noun before 경우 with 의, or put an adjective or verb modifier before it: 한국의 경우, 불안한 경우, 비가 오는 경우. Add particles such as 에는 when the sentence needs them.",
-          "source_sentence": "그 사건과 같은 경우에는 비슷한 사례를 찾아 보세요",
+          "hint": "Base form: 같다",
+          "explanation": "같은 modifies 경우 and means “the same/similar kind of case.” The topic marker 는 in 경우에는 frames the situation. 찾아보다 (“look for”) is conventionally written without a space in this sense; 찾아보세요 is a polite suggestion.",
+          "source_sentence": "그 사건과 같은 경우에는 비슷한 사례를 찾아보세요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-151-158/lesson-157/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Polite suggestion/command (해요체: -세요)."
         }
       ],
       "source_status": "published",
@@ -583,20 +583,20 @@
       "how_to_build": "Put a noun before 경우 with 의, or put an adjective or verb modifier before it: 한국의 경우, 불안한 경우, 비가 오는 경우. Add particles such as 에는 when the sentence needs them.",
       "examples": [
         [
-          "애기 옷을 벗길 경우 조심해야 돼요",
-          "When taking off a baby's clothes, you need to be careful"
+          "통신이 원활하지 않은 경우 지원 팀에 연락하세요.",
+          "If communication isn’t working properly, contact the support team."
         ],
         [
-          "한국의 경우 물가가 매년 조금씩 오르고 있습니다",
-          "In the case of Korea, prices rise a little every year"
+          "처음 방문하는 사람의 경우 접수처에서 신분증을 보여 주세요.",
+          "First-time visitors should show ID at reception."
         ],
         [
-          "정서가 불안한 경우에는 전문 상담사의 도움을 받는 것이 좋습니다",
-          "If your emotions are unstable, it is good to get help from a professional counselor"
+          "비가 많이 오는 경우 행사는 실내에서 진행됩니다.",
+          "If it rains heavily, the event will be held indoors."
         ],
         [
-          "시계 내부의 기어가 정확히 맞물리지 않은 경우 시간이 정확하게 맞지 않을 수 있습니다",
-          "If the gears inside a clock do not mesh correctly, the time may not be accurate"
+          "분실물의 경우 안내 데스크에 문의해 주세요.",
+          "For lost items, please contact the information desk."
         ]
       ],
       "examples_source": "HTSK Lesson 157 page",
@@ -614,53 +614,53 @@
       "cards": [
         {
           "prompt": "육식 ___ 식사를 하려다가 건강을 위해 채식을 시작했어요",
-          "translation": "I was going to have a meat-based diet, but I started eating vegetables",
+          "translation": "I was going to eat a meat-heavy diet, but I switched to vegetarian meals for my health.",
           "answer": "위주의",
           "hint": "Base form: 위주",
-          "explanation": "위주로 means mainly, primarily or with a focus on.\n\nUse it when describing the main focus or organizing principle of a class, activity, service or collection.\n\nAttach 위주로 to the noun that forms the main focus, then add the predicate describing how something is organized or conducted.",
-          "source_sentence": "육식 위주의 식사를 하려다가 건강을 위해 채식을 시작했어요",
+          "explanation": "위주 means “focus” or “ 중심”; 위주의 before a noun means “centered mainly on.” Thus 육식 위주의 modifies 식사 (“a meat-centered diet”). 하려다가 marks an intended action that changed course.",
+          "source_sentence": "육식 위주의 식사를 하려다가 건강을 위해 채식을 시작했어요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-151-158/lesson-158/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Polite conversational speech (해요체)."
         },
         {
           "prompt": "이번 경연대회는 ___ 평가돼요",
-          "translation": "This competition will be evaluated primarily on creativity",
+          "translation": "This competition is judged mainly on creativity.",
           "answer": "창의성 위주로",
-          "hint": "Base form: 창의성",
-          "explanation": "위주로 means mainly, primarily or with a focus on.\n\nUse it when describing the main focus or organizing principle of a class, activity, service or collection.\n\nAttach 위주로 to the noun that forms the main focus, then add the predicate describing how something is organized or conducted.",
-          "source_sentence": "이번 경연대회는 창의성 위주로 평가돼요",
+          "hint": "Base form: 위주",
+          "explanation": "Place a noun before 위주로 to say that something is done mainly with that focus: 창의성 위주로 (“mainly on creativity”). 평가돼요 is the polite passive form of 평가하다, “to evaluate.”",
+          "source_sentence": "이번 경연대회는 창의성 위주로 평가돼요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-151-158/lesson-158/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Polite conversational speech (해요체)."
         },
         {
-          "prompt": "이 도시는 흔히 ___ 경제가 돌아가며 다양한 관광 명소가 있어요",
-          "translation": "This city’s economy commonly revolves around tourists, with various attractions available",
+          "prompt": "이 도시는 ___ 경제가 돌아가며 다양한 관광 명소가 있어요",
+          "translation": "This city’s economy is geared mainly toward tourists, and it has a variety of attractions.",
           "answer": "관광객 위주로",
-          "hint": "Base form: 관광객",
-          "explanation": "위주로 means mainly, primarily or with a focus on.\n\nUse it when describing the main focus or organizing principle of a class, activity, service or collection.\n\nAttach 위주로 to the noun that forms the main focus, then add the predicate describing how something is organized or conducted.",
-          "source_sentence": "이 도시는 흔히 관광객 위주로 경제가 돌아가며 다양한 관광 명소가 있어요",
+          "hint": "Base form: 위주",
+          "explanation": "관광객 위주로 means “with tourists as the main focus.” It modifies how the economy operates; 돌아가다 here means “to run/operate.” The connective -며 links this clause to the following one.",
+          "source_sentence": "이 도시는 관광객 위주로 경제가 돌아가며 다양한 관광 명소가 있어요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-151-158/lesson-158/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Polite conversational speech (해요체)."
         },
         {
-          "prompt": "무거운 물건을 들어올리는 작업은 ___ 진행되어야 해요",
-          "translation": "The task of lifting heavy objects should be conducted primarily with safety in mind",
+          "prompt": "무거운 물건을 들어 올릴 때는 ___ 작업해야 해요",
+          "translation": "When lifting heavy objects, make safety the priority in the work.",
           "answer": "안전 위주로",
-          "hint": "Base form: 안전",
-          "explanation": "위주로 means mainly, primarily or with a focus on.\n\nUse it when describing the main focus or organizing principle of a class, activity, service or collection.\n\nAttach 위주로 to the noun that forms the main focus, then add the predicate describing how something is organized or conducted.",
-          "source_sentence": "무거운 물건을 들어올리는 작업은 안전 위주로 진행되어야 해요",
+          "hint": "Base form: 위주",
+          "explanation": "안전 위주로 means “with safety as the main focus.” The time clause 들어 올릴 때는 means “when lifting,” and 작업해야 해요 expresses that one should work/perform the task that way.",
+          "source_sentence": "무거운 물건을 들어 올릴 때는 안전 위주로 작업해야 해요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-151-158/lesson-158/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Polite conversational speech (해요체)."
         },
         {
           "prompt": "시험에서는 빈칸 채우기 ___ 공부하는 것이 중요해요",
-          "translation": "In exams, it is important to study primarily focusing on fill-in-the-blank questions",
+          "translation": "For exams, it is important to study mainly with fill-in-the-blank questions.",
           "answer": "문제 위주로",
-          "hint": "Base form: 문제",
-          "explanation": "위주로 means mainly, primarily or with a focus on.\n\nUse it when describing the main focus or organizing principle of a class, activity, service or collection.\n\nAttach 위주로 to the noun that forms the main focus, then add the predicate describing how something is organized or conducted.",
-          "source_sentence": "시험에서는 빈칸 채우기 문제 위주로 공부하는 것이 중요해요",
+          "hint": "Base form: 위주",
+          "explanation": "문제 위주로 means “mainly focusing on problems/questions.” 빈칸 채우기 modifies 문제. The clause 공부하는 것이 중요해요 means “studying is important.”",
+          "source_sentence": "시험에서는 빈칸 채우기 문제 위주로 공부하는 것이 중요해요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-151-158/lesson-158/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Polite conversational speech (해요체)."
         }
       ],
       "source_status": "published",
@@ -671,16 +671,20 @@
       "how_to_build": "Attach 위주로 to the noun that forms the main focus, then add the predicate describing how something is organized or conducted.",
       "examples": [
         [
-          "당분간은 온라인 수업 위주로 학교가 운영될 예정이에요",
-          "For the moment, the school will operate mainly with online classes"
+          "육식 위주의 식사를 하려다가 건강을 위해 채식을 시작했어요.",
+          "I was going to eat a meat-heavy diet, but I switched to vegetarian meals for my health."
         ],
         [
-          "이 책은 과학적 의문 위주로 내용이 구성되어 있어요",
-          "This book is structured mainly around scientific questions"
+          "이번 경연대회는 창의성 위주로 평가돼요.",
+          "This competition is judged mainly on creativity."
         ],
         [
-          "이 시험은 빈칸 채우기 위주의 문제로 구성되어 있어 어휘력이 중요해요",
-          "This exam mainly consists of fill-in-the-blank questions, so vocabulary is important"
+          "이 도시는 관광객 위주로 경제가 돌아가며 다양한 관광 명소가 있어요.",
+          "This city’s economy is geared mainly toward tourists, and it has a variety of attractions."
+        ],
+        [
+          "무거운 물건을 들어 올릴 때는 안전 위주로 작업해야 해요.",
+          "When lifting heavy objects, make safety the priority in the work."
         ]
       ],
       "examples_source": "HTSK Lesson 158 page",
@@ -698,52 +702,52 @@
       "cards": [
         {
           "prompt": "저는 그것을 직접 ___",
-          "translation": "I haven’t directly experienced that",
+          "translation": "I haven’t experienced it firsthand.",
           "answer": "체험치 못했어요",
           "hint": "Base form: 체험하다",
-          "explanation": "~치 않다 is an abbreviated spoken form related to ~하지 않다 and a shortened negative expression.\n\nUse it in colloquial speech when a negative form is shortened, while recognizing the register.\n\nUse the contracted form attached to the relevant verb or adjective as shown in HTSK; do not treat 치 as a general negative suffix for every word.",
+          "explanation": "체험치 못했어요 is a contracted, somewhat formal/literary form of 체험하지 못했어요 (“could not/did not experience”). The contraction -치 않다/-치 못하다 is associated with 하다 predicates; in ordinary conversation, the uncontracted form is more common.",
           "answer_form": "Polite conversational speech (해요체).",
-          "source_sentence": "저는 그것을 직접 체험치 못했어요",
+          "source_sentence": "저는 그것을 직접 체험치 못했어요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-159-166/lesson-159/"
         },
         {
-          "prompt": "그 사람이 수억 원이 있으니 생계를 ___ 돼요",
-          "translation": "Since that person has hundreds of millions of won, they don’t need to worry about their livelihood",
+          "prompt": "저축을 충분히 해 두었으니 당분간 생활비를 ___",
+          "translation": "I’ve saved enough, so I don’t need to worry about living expenses for a while.",
           "answer": "걱정치 않아도",
           "hint": "Base form: 걱정하다",
-          "explanation": "~치 않다 is an abbreviated spoken form related to ~하지 않다 and a shortened negative expression.\n\nUse it in colloquial speech when a negative form is shortened, while recognizing the register.\n\nUse the contracted form attached to the relevant verb or adjective as shown in HTSK; do not treat 치 as a general negative suffix for every word.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
-          "source_sentence": "그 사람이 수억 원이 있으니 생계를 걱정치 않아도 돼요",
+          "explanation": "걱정치 않아도 is a contracted form of 걱정하지 않아도, “even if [I] do not worry.” With 돼요 it means “do not need to.” 걱정하다 is a 하다 verb; the contraction is formal or literary compared with 걱정하지 않아도.",
+          "answer_form": "Polite conversational speech (해요체).",
+          "source_sentence": "저축을 충분히 해 두었으니 당분간 생활비를 걱정치 않아도 돼요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-159-166/lesson-159/"
         },
         {
-          "prompt": "약초를 이용해 약을 만드는 게 ___ 경우도 있으니 전문가의 조언을 들어야 해요",
-          "translation": "Since making medicine with herbs is sometimes not simple, you should listen to an expert’s advice",
+          "prompt": "계약 조건이 ___ 경우에는 담당자에게 문의하세요",
+          "translation": "If the contract terms are not straightforward, contact the person in charge.",
           "answer": "단순치 않은",
           "hint": "Base form: 단순하다",
-          "explanation": "~치 않다 is an abbreviated spoken form related to ~하지 않다 and a shortened negative expression.\n\nUse it in colloquial speech when a negative form is shortened, while recognizing the register.\n\nUse the contracted form attached to the relevant verb or adjective as shown in HTSK; do not treat 치 as a general negative suffix for every word.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
-          "source_sentence": "약초를 이용해 약을 만드는 게 단순치 않은 경우도 있으니 전문가의 조언을 들어야 해요",
+          "explanation": "단순치 않은 contracts 단순하지 않은 (“not simple/straightforward”): 단순하다 → 단순하지 않은 → 단순치 않은. The adjective modifier precedes 경우, and 경우에는 marks the circumstance. This contracted style is more formal than the full form.",
+          "answer_form": "Polite request/command (해요체: -세요).",
+          "source_sentence": "계약 조건이 단순치 않은 경우에는 담당자에게 문의하세요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-159-166/lesson-159/"
         },
         {
-          "prompt": "시험을 ___ 대학교를 정시로 들어가야 되겠어요",
-          "translation": "I couldn’t pass the test, so I’ll have to apply to the university through regular admission",
-          "answer": "합격지 못해서",
+          "prompt": "수시 모집에 ___ 정시로 대학에 지원해야겠어요",
+          "translation": "Since I wasn’t accepted through early admissions, I’ll have to apply to university through regular admissions.",
+          "answer": "합격치 못해서",
           "hint": "Base form: 합격하다",
-          "explanation": "~치 않다 is an abbreviated spoken form related to ~하지 않다 and a shortened negative expression.\n\nUse it in colloquial speech when a negative form is shortened, while recognizing the register.\n\nUse the contracted form attached to the relevant verb or adjective as shown in HTSK; do not treat 치 as a general negative suffix for every word.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
-          "source_sentence": "시험을 합격지 못해서 대학교를 정시로 들어가야 되겠어요",
+          "explanation": "합격하다 takes 에 for the program or selection one is accepted into: 수시 모집에 합격하다. 합격치 못해서 is a contracted form of 합격하지 못해서 (“because I was not accepted”). In everyday speech, the full form is more usual.",
+          "answer_form": "Polite conversational speech (해요체).",
+          "source_sentence": "수시 모집에 합격치 못해서 정시로 대학에 지원해야겠어요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-159-166/lesson-159/"
         },
         {
-          "prompt": "학생은 발표 준비가 ___ 자신만만하지 못한 태도를 보였어요",
-          "translation": "The student’s presentation preparation wasn’t perfect, so he showed a lack of confidence",
-          "answer": "완벽지 않아",
+          "prompt": "학생은 발표 준비가 ___ 자신감 없는 태도를 보였어요",
+          "translation": "The student seemed less confident because the presentation was not fully prepared.",
+          "answer": "완벽치 않아",
           "hint": "Base form: 완벽하다",
-          "explanation": "~치 않다 is an abbreviated spoken form related to ~하지 않다 and a shortened negative expression.\n\nUse it in colloquial speech when a negative form is shortened, while recognizing the register.\n\nUse the contracted form attached to the relevant verb or adjective as shown in HTSK; do not treat 치 as a general negative suffix for every word.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
-          "source_sentence": "학생은 발표 준비가 완벽지 않아 자신만만하지 못한 태도를 보였어요",
+          "explanation": "완벽치 않아 contracts 완벽하지 않아 (“not perfect/complete”): 완벽하다 → 완벽하지 않아 → 완벽치 않아. The connective -아 gives the reason for the student’s lack of confidence. This contracted form is formal or literary.",
+          "answer_form": "Polite conversational speech (해요체).",
+          "source_sentence": "학생은 발표 준비가 완벽치 않아 자신감 없는 태도를 보였어요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-159-166/lesson-159/"
         }
       ],
@@ -755,20 +759,20 @@
       "how_to_build": "Use the contracted form attached to the relevant verb or adjective as shown in HTSK; do not treat 치 as a general negative suffix for every word.",
       "examples": [
         [
-          "고기가 굳어 버릴 까봐 냉동치 않았어요",
-          "I didn’t freeze the meat because I was worried it might harden"
+          "저는 그것을 직접 체험치 못했어요.",
+          "I haven’t experienced it firsthand."
         ],
         [
-          "그런 까닭에 우리가 애기를 접종치 않았어요",
-          "For that reason, we didn’t vaccinate the baby"
+          "저축을 충분히 해 두었으니 당분간 생활비를 걱정치 않아도 돼요.",
+          "I’ve saved enough, so I don’t need to worry about living expenses for a while."
         ],
         [
-          "직원들이 결근치 않도록 회사에서 좋은 분위기를 만드는 것이 좋아요",
-          "It’s good for the company to create a positive atmosphere so that employees don’t miss work"
+          "계약 조건이 단순치 않은 경우에는 담당자에게 문의하세요.",
+          "If the contract terms are not straightforward, contact the person in charge."
         ],
         [
-          "제가 그 현상을 관찰치 못해 연구 결과가 부정확해졌어요",
-          "I couldn’t observe the phenomenon, so the research results became inaccurate"
+          "수시 모집에 합격치 못해서 정시로 대학에 지원해야겠어요.",
+          "Since I wasn’t accepted through early admissions, I’ll have to apply to university through regular admissions."
         ]
       ],
       "examples_source": "HTSK Lesson 159 page",
@@ -785,53 +789,53 @@
       "source_url": "https://www.howtostudykorean.com/unit-7/lessons-159-166/lesson-160/",
       "cards": [
         {
-          "prompt": "입속에 뭐가 ___ 묻는 아이가 있었어요",
-          "translation": "There was a kid asking what’s inside my mouth",
+          "prompt": "아이들이 상자 안에 뭐가 ___ 물어봤어요",
+          "translation": "The children asked what was inside the box.",
           "answer": "있느냐고",
           "hint": "Base form: 있다",
-          "explanation": "~느냐 is a plain or formal question form used inside complex questions and quoted constructions.\n\nUse it when embedding or presenting a question about an action, state or reason in advanced Korean.\n\nAttach the appropriate form of 느냐 to the predicate and combine it with particles or quotation endings according to the source patterns.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
-          "source_sentence": "입속에 뭐가 있느냐고 묻는 아이가 있었어요",
+          "explanation": "있느냐고 embeds the question 뭐가 있느냐 (“what is there/inside?”) with the reporting verb 물어보다 (“ask”). With 있다, the embedded question form is 있느냐고. The ending 물어봤어요 is polite past tense.",
+          "answer_form": "Polite conversational speech (해요체).",
+          "source_sentence": "아이들이 상자 안에 뭐가 있느냐고 물어봤어요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-159-166/lesson-160/"
         },
         {
-          "prompt": "얘가 어디 ___ 물어봤어요",
-          "translation": "They asked where this kid was going",
+          "prompt": "친구가 제가 어디에 ___ 물어봤어요",
+          "translation": "My friend asked where I was going.",
           "answer": "가느냐고",
           "hint": "Base form: 가다",
-          "explanation": "~느냐 is a plain or formal question form used inside complex questions and quoted constructions.\n\nUse it when embedding or presenting a question about an action, state or reason in advanced Korean.\n\nAttach the appropriate form of 느냐 to the predicate and combine it with particles or quotation endings according to the source patterns.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
-          "source_sentence": "얘가 어디 가느냐고 물어봤어요",
+          "explanation": "가느냐고 embeds the question 어디에 가느냐 (“where [someone] is going”) before 물어봤어요. For an action verb, attach -느냐고 to the stem: 가다 → 가느냐고. 제가 identifies the speaker as the person whose destination was asked about.",
+          "answer_form": "Polite conversational speech (해요체).",
+          "source_sentence": "친구가 제가 어디에 가느냐고 물어봤어요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-159-166/lesson-160/"
         },
         {
-          "prompt": "그들이 모두 ___ 모두가 관심있어하는 주제예요",
-          "translation": "The topic of whether they will all reconcile is something everyone is interested in",
-          "answer": "화해하느냐는",
+          "prompt": "그들이 모두 ___ 모두가 관심 있어요",
+          "translation": "Everyone is interested in whether they will all reconcile.",
+          "answer": "화해하느냐는 점에",
           "hint": "Base form: 화해하다",
-          "explanation": "~느냐 is a plain or formal question form used inside complex questions and quoted constructions.\n\nUse it when embedding or presenting a question about an action, state or reason in advanced Korean.\n\nAttach the appropriate form of 느냐 to the predicate and combine it with particles or quotation endings according to the source patterns.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
-          "source_sentence": "그들이 모두 화해하느냐는 모두가 관심있어하는 주제예요",
+          "explanation": "화해하느냐 embeds the question “whether they reconcile”; 는 lets it modify 점 (“the matter/point”). 에 marks that point as the object of 관심 있다 (“be interested in”). This is an embedded question, not a confirmation-seeking ending.",
+          "answer_form": "Polite conversational speech (해요체).",
+          "source_sentence": "그들이 모두 화해하느냐는 점에 모두가 관심 있어요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-159-166/lesson-160/"
         },
         {
-          "prompt": "이 약물이 효과적으로 ___ 치료의 성공 여부를 좌우해요",
-          "translation": "Whether this medicine acts effectively will determine the success of the treatment",
+          "prompt": "이 방법이 효과적으로 ___ 프로젝트의 성공 여부를 좌우해요",
+          "translation": "Whether this method works effectively will determine the project’s success.",
           "answer": "작용하느냐가",
           "hint": "Base form: 작용하다",
-          "explanation": "~느냐 is a plain or formal question form used inside complex questions and quoted constructions.\n\nUse it when embedding or presenting a question about an action, state or reason in advanced Korean.\n\nAttach the appropriate form of 느냐 to the predicate and combine it with particles or quotation endings according to the source patterns.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
-          "source_sentence": "이 약물이 효과적으로 작용하느냐가 치료의 성공 여부를 좌우해요",
+          "explanation": "작용하느냐 embeds the question “whether/how the method works.” The subject marker 가 marks this whole embedded question as the subject of 좌우해요 (“determines/affects”). For a 하다 verb, the embedded question form is 하느냐.",
+          "answer_form": "Polite conversational speech (해요체).",
+          "source_sentence": "이 방법이 효과적으로 작용하느냐가 프로젝트의 성공 여부를 좌우해요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-159-166/lesson-160/"
         },
         {
           "prompt": "그가 언제 ___ 궁금해하는 사람이 많아요",
-          "translation": "Many people are curious about when he will retire",
+          "translation": "Many people are curious about when he will retire.",
           "answer": "퇴임하느냐를",
           "hint": "Base form: 퇴임하다",
-          "explanation": "~느냐 is a plain or formal question form used inside complex questions and quoted constructions.\n\nUse it when embedding or presenting a question about an action, state or reason in advanced Korean.\n\nAttach the appropriate form of 느냐 to the predicate and combine it with particles or quotation endings according to the source patterns.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
-          "source_sentence": "그가 언제 퇴임하느냐를 궁금해하는 사람이 많아요",
+          "explanation": "퇴임하느냐 embeds the question 언제 퇴임하느냐 (“when he retires/will retire”). The object marker 를 marks that question as the object of 궁금해하다 (“wonder/be curious about”). 퇴임하다 → 퇴임하느냐.",
+          "answer_form": "Polite conversational speech (해요체).",
+          "source_sentence": "그가 언제 퇴임하느냐를 궁금해하는 사람이 많아요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-159-166/lesson-160/"
         }
       ],
@@ -843,20 +847,20 @@
       "how_to_build": "Attach the appropriate form of 느냐 to the predicate and combine it with particles or quotation endings according to the source patterns.",
       "examples": [
         [
-          "물기가 아직 남아 있느냐 없느냐가 문제예요",
-          "The issue is whether there are still droplets left or not"
+          "아이들이 상자 안에 뭐가 있느냐고 물어봤어요.",
+          "The children asked what was inside the box."
         ],
         [
-          "그 몸짓에 의미가 있느냐 없느냐를 확인해 봐야 해요",
-          "We need to check whether that gesture has meaning or not"
+          "친구가 제가 어디에 가느냐고 물어봤어요.",
+          "My friend asked where I was going."
         ],
         [
-          "이 박자가 맞느냐 틀리느냐가 중요해요",
-          "Whether this beat is right or wrong is important"
+          "그들이 모두 화해하느냐는 점에 모두가 관심 있어요.",
+          "Everyone is interested in whether they will all reconcile."
         ],
         [
-          "이놈이 정말 악하냐 아니냐를 판단하기 어려워요",
-          "It’s hard to judge whether this guy is truly evil or not"
+          "이 방법이 효과적으로 작용하느냐가 프로젝트의 성공 여부를 좌우해요.",
+          "Whether this method works effectively will determine the project’s success."
         ]
       ],
       "examples_source": "HTSK Lesson 160 page",
@@ -873,54 +877,54 @@
       "source_url": "https://www.howtostudykorean.com/unit-7/lessons-159-166/lesson-161/",
       "cards": [
         {
-          "prompt": "쇠가 ___ 문제는 산업에서 매우 중요해요",
-          "translation": "The issue of whether iron corrodes is very important in the industry",
+          "prompt": "쇠가 ___ 문제는 재료 선택에서 중요해요",
+          "translation": "Whether iron corrodes is an important consideration when choosing a material.",
           "answer": "부식되느냐는",
           "hint": "Base form: 부식되다",
-          "explanation": "~느냐는 turns a question clause into a noun-modifying expression: the question of whether or what someone does.\n\nUse it before nouns such as question, discussion, rumor or judgment when the content of the question is being described.\n\nAttach ~느냐는 to the question clause, then add the noun it modifies; follow the verb, adjective and tense forms shown by HTSK.",
-          "source_sentence": "쇠가 부식되느냐는 문제는 산업에서 매우 중요해요",
+          "explanation": "부식되느냐 embeds “whether it corrodes”; adding 는 makes that embedded question modify 문제 (“the question/issue of whether…”). 부식되다 is a passive/intransitive verb (“to corrode”). The sentence means this issue matters in material selection.",
+          "source_sentence": "쇠가 부식되느냐는 문제는 재료 선택에서 중요해요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-159-166/lesson-161/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Polite conversational speech (해요체)."
         },
         {
-          "prompt": "괴물이 정말 ___ 의문이 아직도 풀리지 않았어요",
-          "translation": "The question of whether the monster truly exists has not yet been answered",
+          "prompt": "외계 생명체가 실제로 ___ 의문은 아직 풀리지 않았어요",
+          "translation": "The question of whether extraterrestrial life exists has not yet been answered.",
           "answer": "존재하느냐는",
           "hint": "Base form: 존재하다",
-          "explanation": "~느냐는 turns a question clause into a noun-modifying expression: the question of whether or what someone does.\n\nUse it before nouns such as question, discussion, rumor or judgment when the content of the question is being described.\n\nAttach ~느냐는 to the question clause, then add the noun it modifies; follow the verb, adjective and tense forms shown by HTSK.",
-          "source_sentence": "괴물이 정말 존재하느냐는 의문이 아직도 풀리지 않았어요",
+          "explanation": "존재하느냐 embeds the question “whether it exists.” The following 는 turns the question into a modifier of 의문 (“question/doubt”): 존재하느냐는 의문. 풀리지 않았어요 means “has not been resolved.”",
+          "source_sentence": "외계 생명체가 실제로 존재하느냐는 의문은 아직 풀리지 않았어요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-159-166/lesson-161/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Polite conversational speech (해요체)."
         },
         {
-          "prompt": "악마가 정말 ___ 이야기가 사람들 사이에서 퍼졌어요",
-          "translation": "The story of whether the devil truly exists spread among people",
-          "answer": "존재하느냐는",
-          "hint": "Base form: 존재하다",
-          "explanation": "~느냐는 turns a question clause into a noun-modifying expression: the question of whether or what someone does.\n\nUse it before nouns such as question, discussion, rumor or judgment when the content of the question is being described.\n\nAttach ~느냐는 to the question clause, then add the noun it modifies; follow the verb, adjective and tense forms shown by HTSK.",
-          "source_sentence": "악마가 정말 존재하느냐는 이야기가 사람들 사이에서 퍼졌어요",
+          "prompt": "그 소문이 사실이냐는 ___ 아직 확인되지 않았어요",
+          "translation": "The question of whether that rumor is true has not yet been settled.",
+          "answer": "질문은",
+          "hint": "Base form: 사실이다",
+          "explanation": "사실이냐 embeds a question based on the noun predicate 사실이다 (“to be true”); the ending -냐 is used in this plain embedded question. 는 makes it modify 질문: “the question of whether the rumor is true.” 확인되지 않았어요 is a polite passive meaning “has not been confirmed/settled.”",
+          "source_sentence": "그 소문이 사실이냐는 질문은 아직 확인되지 않았어요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-159-166/lesson-161/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Polite conversational speech (해요체)."
         },
         {
-          "prompt": "국수가 제대로 ___ 평가가 요리 대회에서 중요한 기준이었어요",
-          "translation": "The evaluation of whether the noodles were properly cooked was an important standard in the cooking contest",
-          "answer": "익었느냐는",
+          "prompt": "국수가 제대로 ___ 요리 대회에서 중요한 평가 기준이었어요",
+          "translation": "Whether the noodles were cooked properly was an important judging criterion in the cooking contest.",
+          "answer": "익었느냐는 점이",
           "hint": "Base form: 익다",
-          "explanation": "~느냐는 turns a question clause into a noun-modifying expression: the question of whether or what someone does.\n\nUse it before nouns such as question, discussion, rumor or judgment when the content of the question is being described.\n\nAttach ~느냐는 to the question clause, then add the noun it modifies; follow the verb, adjective and tense forms shown by HTSK.",
-          "source_sentence": "국수가 제대로 익었느냐는 평가가 요리 대회에서 중요한 기준이었어요",
+          "explanation": "익다 → 익었느냐, the past embedded question “whether it was cooked.” 는 makes the question modify 점 (“the point/matter”), and 이 marks that point as the subject of the sentence. 평가 기준 means “judging criterion.”",
+          "source_sentence": "국수가 제대로 익었느냐는 점이 요리 대회에서 중요한 평가 기준이었어요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-159-166/lesson-161/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Polite conversational speech (해요체)."
         },
         {
-          "prompt": "이 관습이 언제부터 ___ 논쟁이 많아요",
-          "translation": "There is a lot of debate about when this custom started",
-          "answer": "시작되었느냐는",
+          "prompt": "이 관습이 언제부터 ___ 학자들 사이에 논쟁이 있어요",
+          "translation": "Scholars debate when this custom began.",
+          "answer": "시작되었느냐는 문제를 두고",
           "hint": "Base form: 시작되다",
-          "explanation": "~느냐는 turns a question clause into a noun-modifying expression: the question of whether or what someone does.\n\nUse it before nouns such as question, discussion, rumor or judgment when the content of the question is being described.\n\nAttach ~느냐는 to the question clause, then add the noun it modifies; follow the verb, adjective and tense forms shown by HTSK.",
-          "source_sentence": "이 관습이 언제부터 시작되었느냐는 논쟁이 많아요",
+          "explanation": "시작되다 → 시작되었느냐, an embedded past question (“when it began”). 는 makes this question modify 문제 (“question/issue”); 문제를 두고 means “with regard to the issue.” This gives a complete, natural noun-modifying construction.",
+          "source_sentence": "이 관습이 언제부터 시작되었느냐는 문제를 두고 학자들 사이에 논쟁이 있어요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-159-166/lesson-161/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Polite conversational speech (해요체)."
         }
       ],
       "source_status": "published",
@@ -931,20 +935,20 @@
       "how_to_build": "Attach ~느냐는 to the question clause, then add the noun it modifies; follow the verb, adjective and tense forms shown by HTSK.",
       "examples": [
         [
-          "우리가 이번 프로젝트를 제시간에 끝낼 수 있느냐는 질문이 제기되었어요",
-          "The question of whether we can finish this project has been raised"
+          "쇠가 부식되느냐는 문제는 재료 선택에서 중요해요.",
+          "Whether iron corrodes is an important consideration when choosing a material."
         ],
         [
-          "우리가 이 문제를 해결 할 수 있느냐는 논의가 필요해요",
-          "Discussion is needed about whether we can solve this problem"
+          "외계 생명체가 실제로 존재하느냐는 의문은 아직 풀리지 않았어요.",
+          "The question of whether extraterrestrial life exists has not yet been answered."
         ],
         [
-          "그녀가 정말 청순하느냐는 소문 때문에 온 동네가 떠들썩했어요",
-          "The rumor about whether she is really innocent/pure made the whole neighborhood noisy"
+          "그 소문이 사실이냐는 질문은 아직 확인되지 않았어요.",
+          "The question of whether that rumor is true has not yet been settled."
         ],
         [
-          "이 규칙이 공정하느냐는 판단을 내리기 어려워요",
-          "It’s hard to judge whether this rule is fair"
+          "국수가 제대로 익었느냐는 점이 요리 대회에서 중요한 평가 기준이었어요.",
+          "Whether the noodles were cooked properly was an important judging criterion in the cooking contest."
         ]
       ],
       "examples_source": "HTSK Lesson 161 page",
@@ -961,54 +965,54 @@
       "source_url": "https://www.howtostudykorean.com/unit-7/lessons-159-166/lesson-162/",
       "cards": [
         {
-          "prompt": "우리가 내일 언제 ___ 달라질 수 있어요",
-          "translation": "It could be different depending on when we go tomorrow",
-          "answer": "가느냐에 따라서",
-          "hint": "Base form: 가다",
-          "explanation": "~느냐에 따라서 means depending on whether or how a situation is, with the result varying accordingly.\n\nUse it when a result changes according to an answer, choice or condition expressed as a question clause.\n\nAttach ~느냐에 따라(서) to the question clause, then state the result or difference in the main clause.",
-          "source_sentence": "우리가 내일 언제 가느냐에 따라서 달라질 수 있어요",
+          "prompt": "우리가 내일 몇 시에 ___ 일정이 달라질 수 있어요",
+          "translation": "The schedule may change depending on what time we leave tomorrow.",
+          "answer": "출발하느냐에 따라서",
+          "hint": "Base form: 출발하다",
+          "explanation": "출발하느냐 embeds “what time we depart”; 에 따라서 means “depending on.” The whole embedded question is the condition that affects 일정. 출발하다 → 출발하느냐.",
+          "source_sentence": "우리가 내일 몇 시에 출발하느냐에 따라서 일정이 달라질 수 있어요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-159-166/lesson-162/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Polite conversational speech (해요체)."
         },
         {
-          "prompt": "우리가 내일 언제 ___ 달려 있어요",
-          "translation": "When we go tomorrow is still hanging in the balance",
-          "answer": "가느냐에 따라서",
-          "hint": "Base form: 가다",
-          "explanation": "~느냐에 따라서 means depending on whether or how a situation is, with the result varying accordingly.\n\nUse it when a result changes according to an answer, choice or condition expressed as a question clause.\n\nAttach ~느냐에 따라(서) to the question clause, then state the result or difference in the main clause.",
-          "source_sentence": "우리가 내일 언제 가느냐에 따라서 달려 있어요",
+          "prompt": "회의를 몇 시에 ___ 참석할 수 있는 사람이 달라져요",
+          "translation": "The people who can attend will vary depending on what time the meeting starts.",
+          "answer": "시작하느냐에 따라서",
+          "hint": "Base form: 시작하다",
+          "explanation": "시작하느냐 embeds the question “what time it starts.” With 에 따라서, it means “depending on when it starts.” 참석할 수 있는 사람 means “people who can attend.”",
+          "source_sentence": "회의를 몇 시에 시작하느냐에 따라서 참석할 수 있는 사람이 달라져요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-159-166/lesson-162/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Polite conversational speech (해요체)."
         },
         {
-          "prompt": "얼마나 ___ 미래가 결정돼요",
-          "translation": "Depending on how much you save up, your future could be decided",
+          "prompt": "얼마나 ___ 목표를 달성하는 시기가 달라질 수 있어요",
+          "translation": "How soon you reach your goal may vary depending on how much you save.",
           "answer": "저축하느냐에 따라서",
           "hint": "Base form: 저축하다",
-          "explanation": "~느냐에 따라서 means depending on whether or how a situation is, with the result varying accordingly.\n\nUse it when a result changes according to an answer, choice or condition expressed as a question clause.\n\nAttach ~느냐에 따라(서) to the question clause, then state the result or difference in the main clause.",
-          "source_sentence": "얼마나 저축하느냐에 따라서 미래가 결정돼요",
+          "explanation": "얼마나 저축하느냐 is an embedded question “how much one saves.” 에 따라서 marks it as the factor the outcome depends on. 목표를 달성하는 시기 means “the time at which the goal is reached.”",
+          "source_sentence": "얼마나 저축하느냐에 따라서 목표를 달성하는 시기가 달라질 수 있어요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-159-166/lesson-162/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Polite conversational speech (해요체)."
         },
         {
-          "prompt": "열심히 ___ 미래가 결정돼요",
-          "translation": "Depending on if you study hard, your future could be decided",
-          "answer": "공부하느냐에 따라서",
-          "hint": "Base form: 공부하다",
-          "explanation": "~느냐에 따라서 means depending on whether or how a situation is, with the result varying accordingly.\n\nUse it when a result changes according to an answer, choice or condition expressed as a question clause.\n\nAttach ~느냐에 따라(서) to the question clause, then state the result or difference in the main clause.",
-          "source_sentence": "열심히 공부하느냐에 따라서 미래가 결정돼요",
+          "prompt": "매일 얼마나 ___ 실력이 달라질 수 있어요",
+          "translation": "Your skill can vary depending on how much you practice each day.",
+          "answer": "연습하느냐에 따라서",
+          "hint": "Base form: 연습하다",
+          "explanation": "연습하느냐 embeds “how much one practices”; 에 따라서 means “depending on.” The main clause uses 달라질 수 있어요 (“can vary”), avoiding a claim that one factor alone determines a person’s future.",
+          "source_sentence": "매일 얼마나 연습하느냐에 따라서 실력이 달라질 수 있어요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-159-166/lesson-162/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Polite conversational speech (해요체)."
         },
         {
-          "prompt": "대학에 ___ 나의 미래가 달려 있어요",
-          "translation": "Depending on if you go to University or not, your future is hanging in the balance",
+          "prompt": "대학에 ___ 지원할 장학금 종류가 달라질 수 있어요",
+          "translation": "The scholarships you can apply for may differ depending on whether you attend university.",
           "answer": "가느냐 안 가느냐에 따라서",
           "hint": "Base form: 가다",
-          "explanation": "~느냐에 따라서 means depending on whether or how a situation is, with the result varying accordingly.\n\nUse it when a result changes according to an answer, choice or condition expressed as a question clause.\n\nAttach ~느냐에 따라(서) to the question clause, then state the result or difference in the main clause.",
-          "source_sentence": "대학에 가느냐 안 가느냐에 따라서 나의 미래가 달려 있어요",
+          "explanation": "가느냐 안 가느냐 presents two alternatives: “whether one goes or does not go.” 에 따라서 means “depending on.” 가다 → 가느냐; the negative alternative is 안 가느냐.",
+          "source_sentence": "대학에 가느냐 안 가느냐에 따라서 지원할 장학금 종류가 달라질 수 있어요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-159-166/lesson-162/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Polite conversational speech (해요체)."
         }
       ],
       "source_status": "published",
@@ -1019,20 +1023,20 @@
       "how_to_build": "Attach ~느냐에 따라(서) to the question clause, then state the result or difference in the main clause.",
       "examples": [
         [
-          "예선에서 얼마나 잘 하느냐에 따라서 본선에 진출할 수 있을지가 결정돼요",
-          "Whether you advance to the finals depends on how well you do in the preliminaries"
+          "우리가 내일 몇 시에 출발하느냐에 따라서 일정이 달라질 수 있어요.",
+          "The schedule may change depending on what time we leave tomorrow."
         ],
         [
-          "동물이 얼마나 심한 학대를 받았느냐에 따라서 회복 시간이 달라져요",
-          "The recovery time depends on how severe the animal’s abuse was"
+          "회의를 몇 시에 시작하느냐에 따라서 참석할 수 있는 사람이 달라져요.",
+          "The people who can attend will vary depending on what time the meeting starts."
         ],
         [
-          "집세를 얼마나 비싸게 받느냐에 따라서 세입자들의 이탈 여부가 결정돼요",
-          "Whether tenants leave or not depends on how expensive the rent is"
+          "얼마나 저축하느냐에 따라서 목표를 달성하는 시기가 달라질 수 있어요.",
+          "How soon you reach your goal may vary depending on how much you save."
         ],
         [
-          "동업자가 얼마나 신뢰할 만하느냐에 따라서 사업의 성패가 좌우돼요",
-          "The success or failure of the business depends on how trustworthy your business partner is"
+          "매일 얼마나 연습하느냐에 따라서 실력이 달라질 수 있어요.",
+          "Your skill can vary depending on how much you practice each day."
         ]
       ],
       "examples_source": "HTSK Lesson 162 page",
@@ -1050,53 +1054,53 @@
       "cards": [
         {
           "prompt": "이게 좋은 ___",
-          "translation": "This is a good example, you know",
+          "translation": "This is a good example, you know.",
           "answer": "예라는 말이지",
           "hint": "Base form: 예",
-          "explanation": "말이다 at the end of a sentence repeats, stresses or checks what has already been said. Depending on the quoted clause, it can mean ‘what I’m saying is…’ or ‘you mean…?’.\n\nUse it in conversational speech to emphasize a statement, clarify what someone meant or check an interpretation. HTSK notes that a forceful tone can sound rude, so intonation matters.\n\nPut the appropriate modifier or quoted form before 말이다: ~다는 말이야, ~(이)라는 말이야, ~느냐는 말이야, ~(으)라는 말이야 or ~자는 말이야. Use the informal endings shown in the lesson, such as 말이야 and 말이지.",
-          "source_sentence": "이게 좋은 예라는 말이지",
+          "explanation": "예라는 말이지 expands 예라고 하는 말이지 and emphasizes or checks the statement “this is a good example.” 예 ends in a vowel, so the noun predicate uses -(이)라는 말이다; in this expression, 예라는 is natural. 말이지 is an intimate/plain ending, so this is not a polite form.",
+          "source_sentence": "이게 좋은 예라는 말이지.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-159-166/lesson-163/",
-          "answer_form": "Non-polite conversational or plain ending (not 해요체)."
+          "answer_form": "Plain intimate conversational ending (-지)."
         },
         {
           "prompt": "내 소원은 그 사람과 다시 만나게 되는 ___",
-          "translation": "What I’m saying is, my wish is to meet that person again",
+          "translation": "What I’m saying is that my wish is to meet that person again.",
           "answer": "거란 말이야",
-          "hint": "Base form: 말",
-          "explanation": "말이다 at the end of a sentence repeats, stresses or checks what has already been said. Depending on the quoted clause, it can mean ‘what I’m saying is…’ or ‘you mean…?’.\n\nUse it in conversational speech to emphasize a statement, clarify what someone meant or check an interpretation. HTSK notes that a forceful tone can sound rude, so intonation matters.\n\nPut the appropriate modifier or quoted form before 말이다: ~다는 말이야, ~(이)라는 말이야, ~느냐는 말이야, ~(으)라는 말이야 or ~자는 말이야. Use the informal endings shown in the lesson, such as 말이야 and 말이지.",
-          "source_sentence": "내 소원은 그 사람과 다시 만나게 되는 거란 말이야",
+          "hint": "Base form: 것",
+          "explanation": "거란 is a contraction of 것이라는: 되는 것이라는 말이야 (“what I mean is that it becomes/means…”). The form restates or emphasizes the content of 내 소원. 말이야 is intimate/plain speech.",
+          "source_sentence": "내 소원은 그 사람과 다시 만나게 되는 거란 말이야.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-159-166/lesson-163/",
-          "answer_form": "Non-polite conversational or plain ending (not 해요체)."
+          "answer_form": "Plain intimate conversational ending (-야)."
         },
         {
           "prompt": "그 사람은 정말 ___",
-          "translation": "What I’m saying is, that person is really intelligent",
+          "translation": "What I’m saying is that the person is really intelligent.",
           "answer": "지적이라는 말이야",
           "hint": "Base form: 지적이다",
-          "explanation": "말이다 at the end of a sentence repeats, stresses or checks what has already been said. Depending on the quoted clause, it can mean ‘what I’m saying is…’ or ‘you mean…?’.\n\nUse it in conversational speech to emphasize a statement, clarify what someone meant or check an interpretation. HTSK notes that a forceful tone can sound rude, so intonation matters.\n\nPut the appropriate modifier or quoted form before 말이다: ~다는 말이야, ~(이)라는 말이야, ~느냐는 말이야, ~(으)라는 말이야 or ~자는 말이야. Use the informal endings shown in the lesson, such as 말이야 and 말이지.",
-          "source_sentence": "그 사람은 정말 지적이라는 말이야",
+          "explanation": "지적이다 is a noun-like adjective ending in 이다; 지적이라는 말이야 expands 지적이라고 하는 말이야 and stresses the assertion. This plain ending is used with someone close or when speaking to oneself, not as polite address.",
+          "source_sentence": "그 사람은 정말 지적이라는 말이야.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-159-166/lesson-163/",
-          "answer_form": "Non-polite conversational or plain ending (not 해요체)."
+          "answer_form": "Plain intimate conversational ending (-야)."
         },
         {
           "prompt": "이건 우리가 공동으로 만든 ___",
-          "translation": "What I mean is, this is something we made together",
+          "translation": "What I mean is that this is a work we made together.",
           "answer": "합작품이라는 말이야",
           "hint": "Base form: 합작품",
-          "explanation": "말이다 at the end of a sentence repeats, stresses or checks what has already been said. Depending on the quoted clause, it can mean ‘what I’m saying is…’ or ‘you mean…?’.\n\nUse it in conversational speech to emphasize a statement, clarify what someone meant or check an interpretation. HTSK notes that a forceful tone can sound rude, so intonation matters.\n\nPut the appropriate modifier or quoted form before 말이다: ~다는 말이야, ~(이)라는 말이야, ~느냐는 말이야, ~(으)라는 말이야 or ~자는 말이야. Use the informal endings shown in the lesson, such as 말이야 and 말이지.",
-          "source_sentence": "이건 우리가 공동으로 만든 합작품이라는 말이야",
+          "explanation": "합작품 is a noun, so attach -(이)라는 말이야 to emphasize or clarify the identification: 합작품이라는 말이야. 공동으로 만든 modifies 합작품 (“made jointly”). The ending is plain/intimate.",
+          "source_sentence": "이건 우리가 공동으로 만든 합작품이라는 말이야.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-159-166/lesson-163/",
-          "answer_form": "Non-polite conversational or plain ending (not 해요체)."
+          "answer_form": "Plain intimate conversational ending (-야)."
         },
         {
           "prompt": "이런 공동체에서 서로 돕는 건 ___",
-          "translation": "What I’m saying is, it’s natural to help each other in this community",
+          "translation": "What I’m saying is that helping one another in a community like this is only natural.",
           "answer": "당연한 거란 말이야",
           "hint": "Base form: 당연하다",
-          "explanation": "말이다 at the end of a sentence repeats, stresses or checks what has already been said. Depending on the quoted clause, it can mean ‘what I’m saying is…’ or ‘you mean…?’.\n\nUse it in conversational speech to emphasize a statement, clarify what someone meant or check an interpretation. HTSK notes that a forceful tone can sound rude, so intonation matters.\n\nPut the appropriate modifier or quoted form before 말이다: ~다는 말이야, ~(이)라는 말이야, ~느냐는 말이야, ~(으)라는 말이야 or ~자는 말이야. Use the informal endings shown in the lesson, such as 말이야 and 말이지.",
-          "source_sentence": "이런 공동체에서 서로 돕는 건 당연한 거란 말이야",
+          "explanation": "거란 contracts 것이라는. 당연한 거란 말이야 emphasizes the speaker’s judgement that mutual help is natural/expected. 서로 돕는 건 is the topic “as for helping one another”; the ending is plain/intimate.",
+          "source_sentence": "이런 공동체에서 서로 돕는 건 당연한 거란 말이야.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-159-166/lesson-163/",
-          "answer_form": "Non-polite conversational or plain ending (not 해요체)."
+          "answer_form": "Plain intimate conversational ending (-야)."
         }
       ],
       "source_status": "published",
@@ -1107,20 +1111,20 @@
       "how_to_build": "Put the appropriate modifier or quoted form before 말이다: ~다는 말이야, ~(이)라는 말이야, ~느냐는 말이야, ~(으)라는 말이야 or ~자는 말이야. Use the informal endings shown in the lesson, such as 말이야 and 말이지.",
       "examples": [
         [
-          "빨리 결정하고 행동하라는 말이야",
-          "I’m telling you to decide quickly and take action"
+          "이게 좋은 예라는 말이지.",
+          "This is a good example, you know."
         ],
         [
-          "그냥 내가 시키는 대로 하라는 말이야",
-          "I’m telling you to just do as I say"
+          "내 소원은 그 사람과 다시 만나게 되는 거란 말이야.",
+          "What I’m saying is that my wish is to meet that person again."
         ],
         [
-          "그러니까 네 말은 지금 당장 가자는 말이야?",
-          "So you’re saying we should go right now?"
+          "그 사람은 정말 지적이라는 말이야.",
+          "What I’m saying is that the person is really intelligent."
         ],
         [
-          "결국 우리한테 일을 다 떠넘기자는 말이야?",
-          "So you’re saying we should take on all the work?"
+          "이건 우리가 공동으로 만든 합작품이라는 말이야.",
+          "What I mean is that this is a work we made together."
         ]
       ],
       "examples_source": "HTSK Lesson 163 page",
@@ -1138,53 +1142,53 @@
       "cards": [
         {
           "prompt": "경제도 어렵고 월급도 오르지 않아서 요즘 살맛이 나려면 좀 더 안정된 직장이 ___",
-          "translation": "The economy is bad, and my salary isn’t increasing, so for life to feel worthwhile, I need a more stable job, you know!",
+          "translation": "With the economy struggling and my salary not rising, it’s hard to enjoy life without a more stable job.",
           "answer": "있어야 말이지",
           "hint": "Base form: 있다",
-          "explanation": "~아/어야 말이지 expresses that something has to happen, while adding the speaker’s frustration that this should be obvious. It is often rendered as ‘...has to happen, you know!’.\n\nUse it when a necessary condition is missing or needs to be stressed, especially when the speaker is annoyed that they even have to point out this obvious requirement.\n\nAttach ~아야 or ~어야 to a verb or adjective stem, then add 말이지: 하다 → 해야 말이지, 좋다 → 좋아야 말이지. The ending is usually conversational and can follow a longer context.",
-          "source_sentence": "경제도 어렵고 월급도 오르지 않아서 요즘 살맛이 나려면 좀 더 안정된 직장이 있어야 말이지",
+          "explanation": "있어야 말이지 is a colloquial, emphatic expression conveying complaint or frustration: “if only there were / there has to be…” A prerequisite is stated with -아/어야 before 말이지. Here the speaker complains that a stable job is needed.",
+          "source_sentence": "경제도 어렵고 월급도 오르지 않아서 요즘 살맛이 나려면 좀 더 안정된 직장이 있어야 말이지.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-159-166/lesson-164/",
-          "answer_form": "Non-polite conversational or plain ending (not 해요체)."
+          "answer_form": "Colloquial, non-polite emphatic ending (~말이지)."
         },
         {
-          "prompt": "경찰이 용의자의 소재를 확인하지 못해서 수색을 진행하려고 해도 단서가 더 ___",
-          "translation": "The police haven’t confirmed the suspect’s whereabouts, so even if they wanted to continue the search, they need more clues, you know!",
+          "prompt": "경찰이 용의자의 소재를 확인하지 못해서 수색을 계속하려고 해도 단서가 더 ___",
+          "translation": "The police cannot continue the search without more clues, since they have not confirmed the suspect’s whereabouts.",
           "answer": "있어야 말이지",
           "hint": "Base form: 있다",
-          "explanation": "~아/어야 말이지 expresses that something has to happen, while adding the speaker’s frustration that this should be obvious. It is often rendered as ‘...has to happen, you know!’.\n\nUse it when a necessary condition is missing or needs to be stressed, especially when the speaker is annoyed that they even have to point out this obvious requirement.\n\nAttach ~아야 or ~어야 to a verb or adjective stem, then add 말이지: 하다 → 해야 말이지, 좋다 → 좋아야 말이지. The ending is usually conversational and can follow a longer context.",
-          "source_sentence": "경찰이 용의자의 소재를 확인하지 못해서 수색을 진행하려고 해도 단서가 더 있어야 말이지",
+          "explanation": "있어야 말이지 expresses frustration that more clues are a necessary prerequisite. 확인하지 못해서 gives the reason (“because they could not confirm”), while 계속하려고 해도 means “even if they try to continue.” The ending carries a complaining tone.",
+          "source_sentence": "경찰이 용의자의 소재를 확인하지 못해서 수색을 계속하려고 해도 단서가 더 있어야 말이지.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-159-166/lesson-164/",
-          "answer_form": "Non-polite conversational or plain ending (not 해요체)."
+          "answer_form": "Colloquial, non-polite emphatic ending (~말이지)."
         },
         {
-          "prompt": "예전엔 이 바다에서 다양한 어종을 볼 수 있었는데, 남획이 너무 심해서 지금이라도 보호 대책이 ___",
-          "translation": "There used to be a variety of fish species in this sea, but overfishing has become too severe, so now we need conservation measures, you know!",
+          "prompt": "예전엔 이 바다에서 다양한 어종을 볼 수 있었는데 남획이 너무 심해서 지금이라도 보호 대책이 ___",
+          "translation": "There used to be many kinds of fish in this sea, but overfishing has become so severe that conservation measures need to be put in place.",
           "answer": "마련되어야 말이지",
           "hint": "Base form: 마련되다",
-          "explanation": "~아/어야 말이지 expresses that something has to happen, while adding the speaker’s frustration that this should be obvious. It is often rendered as ‘...has to happen, you know!’.\n\nUse it when a necessary condition is missing or needs to be stressed, especially when the speaker is annoyed that they even have to point out this obvious requirement.\n\nAttach ~아야 or ~어야 to a verb or adjective stem, then add 말이지: 하다 → 해야 말이지, 좋다 → 좋아야 말이지. The ending is usually conversational and can follow a longer context.",
-          "source_sentence": "예전엔 이 바다에서 다양한 어종을 볼 수 있었는데, 남획이 너무 심해서 지금이라도 보호 대책이 마련되어야 말이지",
+          "explanation": "마련되어야 말이지 combines 마련되다 (“be put in place”) with -어야, expressing a necessary condition, followed by 말이지 for frustrated emphasis. The passive/intransitive 마련되다 agrees with the subject 보호 대책.",
+          "source_sentence": "예전엔 이 바다에서 다양한 어종을 볼 수 있었는데 남획이 너무 심해서 지금이라도 보호 대책이 마련되어야 말이지.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-159-166/lesson-164/",
-          "answer_form": "Non-polite conversational or plain ending (not 해요체)."
+          "answer_form": "Colloquial, non-polite emphatic ending (~말이지)."
         },
         {
-          "prompt": "이번 태풍으로 동해안의 피해가 심각한데 복구하려고 해도 정부의 지원이 빨리 ___",
-          "translation": "The typhoon caused severe damage to the East Sea coast, and even if recovery were to happen, government support needs to come quickly, you know!",
+          "prompt": "이번 태풍으로 동해안의 피해가 심각한데 복구를 위해 정부의 지원이 빨리 ___",
+          "translation": "The typhoon caused serious damage to the east coast; government support needs to arrive quickly for recovery to proceed.",
           "answer": "와야 말이지",
           "hint": "Base form: 오다",
-          "explanation": "~아/어야 말이지 expresses that something has to happen, while adding the speaker’s frustration that this should be obvious. It is often rendered as ‘...has to happen, you know!’.\n\nUse it when a necessary condition is missing or needs to be stressed, especially when the speaker is annoyed that they even have to point out this obvious requirement.\n\nAttach ~아야 or ~어야 to a verb or adjective stem, then add 말이지: 하다 → 해야 말이지, 좋다 → 좋아야 말이지. The ending is usually conversational and can follow a longer context.",
-          "source_sentence": "이번 태풍으로 동해안의 피해가 심각한데 복구하려고 해도 정부의 지원이 빨리 와야 말이지",
+          "explanation": "와야 말이지 expresses an emphatic necessity: government support has to arrive. 오다 becomes 와야 before 말이지. 피해가 심각한데 provides the situation that motivates the complaint.",
+          "source_sentence": "이번 태풍으로 동해안의 피해가 심각한데 복구를 위해 정부의 지원이 빨리 와야 말이지.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-159-166/lesson-164/",
-          "answer_form": "Non-polite conversational or plain ending (not 해요체)."
+          "answer_form": "Colloquial, non-polite emphatic ending (~말이지)."
         },
         {
-          "prompt": "그렇게 ___",
-          "translation": "Of course, that’s the way it has to be done",
-          "answer": "해야 말이지",
-          "hint": "Base form: 하다",
-          "explanation": "~아/어야 말이지 expresses that something has to happen, while adding the speaker’s frustration that this should be obvious. It is often rendered as ‘...has to happen, you know!’.\n\nUse it when a necessary condition is missing or needs to be stressed, especially when the speaker is annoyed that they even have to point out this obvious requirement.\n\nAttach ~아야 or ~어야 to a verb or adjective stem, then add 말이지: 하다 → 해야 말이지, 좋다 → 좋아야 말이지. The ending is usually conversational and can follow a longer context.",
-          "source_sentence": "그렇게 해야 말이지",
+          "prompt": "___, 갑자기 시작하면 일이 제대로 되겠어요?",
+          "translation": "We need to prepare in advance, you know—how can things go properly if we start all of a sudden?",
+          "answer": "미리 준비를 해 둬야 말이지",
+          "hint": "Base form: 준비하다",
+          "explanation": "해 둬야 말이지 is a contracted form of 해 두어야 말이지: “one has to prepare in advance, you know.” The expression conveys insistence or mild frustration about a necessary prerequisite. The rhetorical question explains why preparation is needed. The ending -어요 is polite, but 말이지 itself is plain and conversational, so the full sentence remains informal in tone.",
+          "source_sentence": "미리 준비를 해 둬야 말이지, 갑자기 시작하면 일이 제대로 되겠어요?",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-159-166/lesson-164/",
-          "answer_form": "Non-polite conversational or plain ending (not 해요체)."
+          "answer_form": "Colloquial, non-polite emphatic ending (~말이지)."
         }
       ],
       "source_status": "published",
@@ -1195,20 +1199,20 @@
       "how_to_build": "Attach ~아야 or ~어야 to a verb or adjective stem, then add 말이지: 하다 → 해야 말이지, 좋다 → 좋아야 말이지. The ending is usually conversational and can follow a longer context.",
       "examples": [
         [
-          "도심 한복판에서 또 폭동이 발생했대. 사람들이 불안하지 않으려면 경찰이 빨리 진압해야 말이지",
-          "Another riot broke out in the middle of the city. If people aren’t going to feel anxious, the police need to control it quickly, you know!"
+          "경제도 어렵고 월급도 오르지 않아서 요즘 살맛이 나려면 좀 더 안정된 직장이 있어야 말이지.",
+          "With the economy struggling and my salary not rising, it’s hard to enjoy life without a more stable job."
         ],
         [
-          "날씨가 너무 더운데 근처 개울에서 발이라도 담그려면 물이 깨끗해야 말이지",
-          "It’s so hot today, and I’d love to dip my feet in the brook, but the water needs to be clean, you know!"
+          "경찰이 용의자의 소재를 확인하지 못해서 수색을 계속하려고 해도 단서가 더 있어야 말이지.",
+          "The police cannot continue the search without more clues, since they have not confirmed the suspect’s whereabouts."
         ],
         [
-          "여름 휴가로 동해에 가고 싶은데 바닷물이 맑아야 말이지",
-          "I want to go to the East Sea for summer vacation, but the water needs to be clear, you know!"
+          "예전엔 이 바다에서 다양한 어종을 볼 수 있었는데 남획이 너무 심해서 지금이라도 보호 대책이 마련되어야 말이지.",
+          "There used to be many kinds of fish in this sea, but overfishing has become so severe that conservation measures need to be put in place."
         ],
         [
-          "지붕 수리를 하려면 높은 곳에 올라가야 하는데 튼튼한 사다리가 있어야 말이지",
-          "I need to climb up high to fix the roof, but I need a sturdy ladder, you know!"
+          "이번 태풍으로 동해안의 피해가 심각한데 복구를 위해 정부의 지원이 빨리 와야 말이지.",
+          "The typhoon caused serious damage to the east coast; government support needs to arrive quickly for recovery to proceed."
         ]
       ],
       "examples_source": "HTSK Lesson 164 page",
@@ -1225,54 +1229,54 @@
       "source_url": "https://www.howtostudykorean.com/unit-7/lessons-159-166/lesson-165/",
       "cards": [
         {
-          "prompt": "반박을 정확히 ___ 아니었으면 논리에서 밀릴 뻔했어",
-          "translation": "It’s a good thing I refuted it accurately; otherwise, I might have lost in the argument",
-          "answer": "했으니 말이지",
-          "hint": "Base form: 하다",
-          "explanation": "~(으)니 말이지 and ~기에 말이지 mark a fortunate reason: the first clause explains what prevented or avoided a bad result, with a feeling of relief.\n\nUse them when something happened or was accomplished and, because of it, an unwanted event did not happen. The following clause often describes the hypothetical result that was avoided.\n\nAttach ~(으)니 or ~기에 to the verb or adjective clause, then add 말이지: 챙겼으니 말이지, 깊기에 말이지. A following clause commonly uses 안 그랬으면, ~았/었을 거야 or ~ㄹ/을 뻔했어.",
-          "source_sentence": "반박을 정확히 했으니 말이지 아니었으면 논리에서 밀릴 뻔했어",
+          "prompt": "자료를 미리 꼼꼼히 ___ 발표 중에 당황하지 않았어요",
+          "translation": "It’s a good thing I reviewed the materials carefully in advance; I didn’t get flustered during the presentation.",
+          "answer": "검토했으니 말이지",
+          "hint": "Base form: 검토하다",
+          "explanation": "검토했으니 말이지 gives the reason for relief: “it’s fortunate that [I] reviewed [them].” 검토하다 + -았으니 forms a past reason clause; 말이지 adds conversational emphasis. The following clause gives the favorable result.",
+          "source_sentence": "자료를 미리 꼼꼼히 검토했으니 말이지 발표 중에 당황하지 않았어요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-159-166/lesson-165/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Polite conversational speech (해요체)."
         },
         {
-          "prompt": "반박할 논리가 ___ 상대방이 더 이상 반론하지 못했어",
-          "translation": "It’s a good thing my refutation was clear; otherwise, the opponent wouldn’t have backed down",
-          "answer": "분명했기에 말이지",
-          "hint": "Base form: 분명하다",
-          "explanation": "~(으)니 말이지 and ~기에 말이지 mark a fortunate reason: the first clause explains what prevented or avoided a bad result, with a feeling of relief.\n\nUse them when something happened or was accomplished and, because of it, an unwanted event did not happen. The following clause often describes the hypothetical result that was avoided.\n\nAttach ~(으)니 or ~기에 to the verb or adjective clause, then add 말이지: 챙겼으니 말이지, 깊기에 말이지. A following clause commonly uses 안 그랬으면, ~았/었을 거야 or ~ㄹ/을 뻔했어.",
-          "source_sentence": "반박할 논리가 분명했기에 말이지 상대방이 더 이상 반론하지 못했어",
+          "prompt": "예약을 미리 해 두었___, 안 그랬으면 자리가 없을 뻔했어요",
+          "translation": "It’s a good thing I made the reservation in advance; otherwise, we might not have gotten a seat.",
+          "answer": "으니 말이지",
+          "hint": "Base form: 해 두다",
+          "explanation": "해 두다 means to do something in advance and leave it ready. 두었으니 gives the reason for relief, and 말이지 adds emphatic conversational emphasis. 안 그랬으면 introduces the counterfactual result: without the reservation, there might not have been a seat.",
+          "source_sentence": "예약을 미리 해 두었으니 말이지, 안 그랬으면 자리가 없을 뻔했어요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-159-166/lesson-165/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Polite conversational speech (해요체)."
         },
         {
-          "prompt": "사냥을 신중하게 ___ 한 마리도 못 잡을 뻔했어",
-          "translation": "It’s a good thing we hunted carefully; otherwise, we might not have caught anything",
-          "answer": "했으니 말이지",
-          "hint": "Base form: 하다",
-          "explanation": "~(으)니 말이지 and ~기에 말이지 mark a fortunate reason: the first clause explains what prevented or avoided a bad result, with a feeling of relief.\n\nUse them when something happened or was accomplished and, because of it, an unwanted event did not happen. The following clause often describes the hypothetical result that was avoided.\n\nAttach ~(으)니 or ~기에 to the verb or adjective clause, then add 말이지: 챙겼으니 말이지, 깊기에 말이지. A following clause commonly uses 안 그랬으면, ~았/었을 거야 or ~ㄹ/을 뻔했어.",
-          "source_sentence": "사냥을 신중하게 했으니 말이지 한 마리도 못 잡을 뻔했어",
+          "prompt": "길을 미리 확인해 ___, 안 그랬으면 약속 시간에 늦을 뻔했어요",
+          "translation": "It’s a good thing I checked the route in advance; otherwise, I might have been late.",
+          "answer": "두었으니 말이지",
+          "hint": "Base form: 확인해 두다",
+          "explanation": "확인해 두다 means to check in advance and leave the information ready. 두었으니 말이지 expresses relief about having done so; 안 그랬으면 introduces the possible bad outcome. 늦을 뻔했어요 means “almost was late.”",
+          "source_sentence": "길을 미리 확인해 두었으니 말이지, 안 그랬으면 약속 시간에 늦을 뻔했어요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-159-166/lesson-165/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Polite conversational speech (해요체)."
         },
         {
-          "prompt": "우리가 사냥을 성공적으로 ___ 먹을 것이 충분했어",
-          "translation": "It’s a good thing we hunted successfully; otherwise, we wouldn’t have had enough to eat",
-          "answer": "했기에 말이지",
-          "hint": "Base form: 하다",
-          "explanation": "~(으)니 말이지 and ~기에 말이지 mark a fortunate reason: the first clause explains what prevented or avoided a bad result, with a feeling of relief.\n\nUse them when something happened or was accomplished and, because of it, an unwanted event did not happen. The following clause often describes the hypothetical result that was avoided.\n\nAttach ~(으)니 or ~기에 to the verb or adjective clause, then add 말이지: 챙겼으니 말이지, 깊기에 말이지. A following clause commonly uses 안 그랬으면, ~았/었을 거야 or ~ㄹ/을 뻔했어.",
-          "source_sentence": "우리가 사냥을 성공적으로 했기에 말이지 먹을 것이 충분했어",
+          "prompt": "파일을 다른 곳에도 저장해 ___ 컴퓨터가 고장 났을 때 자료를 복구할 수 있었어요",
+          "translation": "I was able to recover the files when the computer broke because I had saved a copy elsewhere.",
+          "answer": "두었기에 말이지",
+          "hint": "Base form: 저장해 두다",
+          "explanation": "저장해 두다 means “save in advance/keep saved.” 두었기에 말이지 emphasizes this as the fortunate reason the files could be recovered. The temporal clause 고장 났을 때 means “when the computer broke.”",
+          "source_sentence": "파일을 다른 곳에도 저장해 두었기에 말이지 컴퓨터가 고장 났을 때 자료를 복구할 수 있었어요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-159-166/lesson-165/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Polite conversational speech (해요체)."
         },
         {
-          "prompt": "유해한 물질을 ___ 이 식물을 안전하게 키울 수 있었어",
-          "translation": "It’s a good thing this plant doesn’t secrete harmful substances; otherwise, we wouldn’t be able to grow it safely",
-          "answer": "분비하지 않기에 말이지",
+          "prompt": "이 식물은 독성 물질을 ___ 집에서 안심하고 키울 수 있어요",
+          "translation": "Since this plant doesn’t secrete toxic substances, I can grow it at home without worry.",
+          "answer": "분비하지 않으니 말이지",
           "hint": "Base form: 분비하다",
-          "explanation": "~(으)니 말이지 and ~기에 말이지 mark a fortunate reason: the first clause explains what prevented or avoided a bad result, with a feeling of relief.\n\nUse them when something happened or was accomplished and, because of it, an unwanted event did not happen. The following clause often describes the hypothetical result that was avoided.\n\nAttach ~(으)니 or ~기에 to the verb or adjective clause, then add 말이지: 챙겼으니 말이지, 깊기에 말이지. A following clause commonly uses 안 그랬으면, ~았/었을 거야 or ~ㄹ/을 뻔했어.",
-          "source_sentence": "유해한 물질을 분비하지 않기에 말이지 이 식물을 안전하게 키울 수 있었어",
+          "explanation": "분비하지 않으니 states the reason “since it does not secrete.” 말이지 adds emphasis or relief. 안심하고 means “with peace of mind,” and 키우다 means “grow/raise.”",
+          "source_sentence": "이 식물은 독성 물질을 분비하지 않으니 말이지 집에서 안심하고 키울 수 있어요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-159-166/lesson-165/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Polite conversational speech (해요체)."
         }
       ],
       "source_status": "published",
@@ -1283,20 +1287,20 @@
       "how_to_build": "Attach ~(으)니 or ~기에 to the verb or adjective clause, then add 말이지: 챙겼으니 말이지, 깊기에 말이지. A following clause commonly uses 안 그랬으면, ~았/었을 거야 or ~ㄹ/을 뻔했어.",
       "examples": [
         [
-          "책을 챙겼으니 말이지 안 그랬으면 심심했을 거야",
-          "It’s a good thing I brought my book; if I hadn’t, I would have been bored."
+          "자료를 미리 꼼꼼히 검토했으니 말이지 발표 중에 당황하지 않았어요.",
+          "It’s a good thing I reviewed the materials carefully in advance; I didn’t get flustered during the presentation."
         ],
         [
-          "강물이 얕으니 말이지, 안 그랬으면 수영하다가 큰일 날 뻔했어",
-          "It’s a good thing the river was shallow; otherwise, I would have been in big trouble while swimming."
+          "예약을 미리 해 두었으니 말이지, 안 그랬으면 자리가 없을 뻔했어요.",
+          "It’s a good thing I made the reservation in advance; otherwise, we might not have gotten a seat."
         ],
         [
-          "발걸음을 조심스럽게 걸었으니 말이지 하마터면 미끄러질 뻔했어",
-          "It’s a good thing I stepped carefully; otherwise, I nearly slipped."
+          "길을 미리 확인해 두었으니 말이지, 안 그랬으면 약속 시간에 늦을 뻔했어요.",
+          "It’s a good thing I checked the route in advance; otherwise, I might have been late."
         ],
         [
-          "그가 희생했기에 말이지 우리가 살아남을 수 있었어",
-          "It’s a good thing he sacrificed himself; otherwise, we wouldn’t have survived."
+          "파일을 다른 곳에도 저장해 두었기에 말이지 컴퓨터가 고장 났을 때 자료를 복구할 수 있었어요.",
+          "I was able to recover the files when the computer broke because I had saved a copy elsewhere."
         ]
       ],
       "examples_source": "HTSK Lesson 165 page",
@@ -1314,53 +1318,53 @@
       "cards": [
         {
           "prompt": "___ 국가 간의 평화를 유지하는 핵심 요소예요",
-          "translation": "Diplomacy is truly the key to maintaining peace between nations",
+          "translation": "Diplomacy, above all, is a key to maintaining peace between countries.",
           "answer": "외교야말로",
           "hint": "Base form: 외교",
-          "explanation": "Use the emphatic form to single out the most representative or important example.",
-          "source_sentence": "외교야말로 국가 간의 평화를 유지하는 핵심 요소예요",
+          "explanation": "외교 ends in a vowel, so attach 야말로. ~(이)야말로 singles out something as the especially fitting or exemplary case: “diplomacy in particular.”",
+          "source_sentence": "외교야말로 국가 간의 평화를 유지하는 핵심 요소예요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-159-166/lesson-166/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Polite conversational speech (해요체)."
         },
         {
-          "prompt": "___ 기업의 성공을 위해 필수적인 인재예요",
-          "translation": "Analysts are truly essential talents for a company's success",
-          "answer": "분석가야말로",
-          "hint": "Base form: 분석가",
-          "explanation": "Use the emphatic form to single out the most representative example.",
-          "source_sentence": "분석가야말로 기업의 성공을 위해 필수적인 인재예요",
+          "prompt": "___ 기업의 의사결정에 중요한 역할을 해요",
+          "translation": "Accurate analysis in particular plays an important role in a company’s decision-making.",
+          "answer": "정확한 분석이야말로",
+          "hint": "Base form: 분석",
+          "explanation": "분석 ends in a consonant, so attach 이야말로. The phrase emphasizes that accurate analysis is especially important. 의사결정 means “decision-making.”",
+          "source_sentence": "정확한 분석이야말로 기업의 의사결정에 중요한 역할을 해요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-159-166/lesson-166/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Polite conversational speech (해요체)."
         },
         {
-          "prompt": "정부는 ___ 신중하게 다루어져야 한다고 강조했어요",
-          "translation": "The government emphasized that diplomacy is what must be handled carefully",
-          "answer": "외교야말로",
-          "hint": "Base form: 외교",
-          "explanation": "Use the emphatic form to stress the central subject.",
-          "source_sentence": "정부는 외교야말로 신중하게 다루어져야 한다고 강조했어요",
+          "prompt": "정부는 ___ 신중하게 다루어야 한다고 강조했어요",
+          "translation": "The government emphasized that personal information in particular must be handled carefully.",
+          "answer": "개인 정보야말로",
+          "hint": "Base form: 개인 정보",
+          "explanation": "정보 ends in a vowel, so use 야말로. This particle emphasizes 개인 정보 as the thing requiring special care. The embedded clause ends in 다루어야 한다 (“must be handled”); the sentence-ending verb is 강조했어요 (“emphasized”).",
+          "source_sentence": "정부는 개인 정보야말로 신중하게 다루어야 한다고 강조했어요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-159-166/lesson-166/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Polite conversational speech (해요체)."
         },
         {
           "prompt": "___ 작가의 진솔한 생각이 담긴 문학 형식이에요",
-          "translation": "Essays are truly a literary form containing an author's sincere thoughts",
+          "translation": "An essay, in particular, is a literary form that contains the author’s sincere thoughts.",
           "answer": "수필이야말로",
           "hint": "Base form: 수필",
-          "explanation": "Use the emphatic form to stress the defining example.",
-          "source_sentence": "수필이야말로 작가의 진솔한 생각이 담긴 문학 형식이에요",
+          "explanation": "수필 ends in a consonant, so attach 이야말로. The construction emphatically presents the essay as a particularly apt example. 작가의 진솔한 생각이 담긴 modifies 문학 형식.",
+          "source_sentence": "수필이야말로 작가의 진솔한 생각이 담긴 문학 형식이에요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-159-166/lesson-166/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Polite conversational speech (해요체)."
         },
         {
-          "prompt": "___ 극복하기 어려운 감정이에요",
-          "translation": "A sense of guilt is truly a difficult emotion to overcome",
+          "prompt": "___ 쉽게 털어놓기 어려운 감정이에요",
+          "translation": "Guilt in particular is an emotion that can be difficult to talk about openly.",
           "answer": "죄책감이야말로",
           "hint": "Base form: 죄책감",
-          "explanation": "Use the emphatic form to stress the defining example.",
-          "source_sentence": "죄책감이야말로 극복하기 어려운 감정이에요",
+          "explanation": "죄책감 ends in a consonant, so attach 이야말로. It emphasizes guilt as a particularly apt example of a feeling that is difficult to disclose. 털어놓다 means “confide/reveal openly.”",
+          "source_sentence": "죄책감이야말로 쉽게 털어놓기 어려운 감정이에요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-159-166/lesson-166/",
-          "answer_form": "Not specified here; the blank is followed by sentence text"
+          "answer_form": "Polite conversational speech (해요체)."
         }
       ],
       "source_status": "published",
@@ -1371,20 +1375,20 @@
       "how_to_build": "Attach 야말로 after a vowel noun and 이야말로 after a consonant noun.",
       "examples": [
         [
-          "기술의 발달이야말로 사회 변화를 이끌어요",
-          "The development of technology is truly what drives social change"
+          "외교야말로 국가 간의 평화를 유지하는 핵심 요소예요.",
+          "Diplomacy, above all, is a key to maintaining peace between countries."
         ],
         [
-          "저는 슬픔이야말로 극복해야 해요",
-          "My sadness is truly what I must overcome"
+          "정확한 분석이야말로 기업의 의사결정에 중요한 역할을 해요.",
+          "Accurate analysis in particular plays an important role in a company’s decision-making."
         ],
         [
-          "몸짓이야말로 말보다 더 강한 메시지를 전달할 수 있어요",
-          "Gestures can convey a stronger message than words"
+          "정부는 개인 정보야말로 신중하게 다루어야 한다고 강조했어요.",
+          "The government emphasized that personal information in particular must be handled carefully."
         ],
         [
-          "손길이야말로 어려움에 처한 사람들에게 가장 큰 위로가 돼요",
-          "A helping hand is truly the greatest comfort for those in difficulty"
+          "수필이야말로 작가의 진솔한 생각이 담긴 문학 형식이에요.",
+          "An essay, in particular, is a literary form that contains the author’s sincere thoughts."
         ]
       ],
       "examples_source": "HTSK Lesson 166 page",
@@ -1402,52 +1406,52 @@
       "cards": [
         {
           "prompt": "건강을 위해 ___ 고민 중이에요",
-          "translation": "I’m debating whether to quit drinking for my health or not",
-          "answer": "금주할까 말까",
-          "hint": "Base form: 금주하다",
-          "explanation": "~ㄹ/을까 말까 means whether to do something or not and expresses indecision.\n\nUse it when considering two options: doing an action and not doing it.\n\nAttach ~ㄹ까 after a vowel or ㄹ stem and ~을까 after another consonant, then add 말까.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
-          "source_sentence": "건강을 위해 금주할까 말까 고민 중이에요",
+          "translation": "I’m deciding whether or not to stop drinking for my health.",
+          "answer": "술을 끊을까 말까",
+          "hint": "Base form: 술을 끊다",
+          "explanation": "끊을까 말까 pairs two alternatives: “whether to stop or not.” 끊다 has a ㄹ-final future/intention form before 까: 끊을까. 고민 중이에요 means “am thinking it over.”",
+          "answer_form": "Polite conversational speech (해요체).",
+          "source_sentence": "건강을 위해 술을 끊을까 말까 고민 중이에요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-167/"
         },
         {
-          "prompt": "일을 ___ 아직 고민 중이에요",
-          "translation": "I’m still debating whether to finish the work or not",
+          "prompt": "오늘 안에 일을 ___ 아직 고민 중이에요",
+          "translation": "I’m still deciding whether to finish the work today.",
           "answer": "마무리할까 말까",
           "hint": "Base form: 마무리하다",
-          "explanation": "~ㄹ/을까 말까 means whether to do something or not and expresses indecision.\n\nUse it when considering two options: doing an action and not doing it.\n\nAttach ~ㄹ까 after a vowel or ㄹ stem and ~을까 after another consonant, then add 말까.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
-          "source_sentence": "일을 마무리할까 말까 아직 고민 중이에요",
+          "explanation": "마무리할까 말까 expresses uncertainty between doing and not doing the action. 마무리하다 → 마무리할까. 오늘 안에 means “by the end of today.”",
+          "answer_form": "Polite conversational speech (해요체).",
+          "source_sentence": "오늘 안에 일을 마무리할까 말까 아직 고민 중이에요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-167/"
         },
         {
-          "prompt": "색다른 머리 스타일로 ___ 고민 중이에요",
-          "translation": "I’m debating whether to change my hairstyle to something different or not",
+          "prompt": "머리 모양을 좀 색다르게 ___ 고민 중이에요",
+          "translation": "I’m deciding whether to change my hairstyle to something a little different.",
           "answer": "바꿀까 말까",
           "hint": "Base form: 바꾸다",
-          "explanation": "~ㄹ/을까 말까 means whether to do something or not and expresses indecision.\n\nUse it when considering two options: doing an action and not doing it.\n\nAttach ~ㄹ까 after a vowel or ㄹ stem and ~을까 after another consonant, then add 말까.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
-          "source_sentence": "색다른 머리 스타일로 바꿀까 말까 고민 중이에요",
+          "explanation": "바꾸다 → 바꿀까, the prospective form used before 까. Repeating 말까 gives the alternative “or not”; 고민 중이에요 states that the speaker is weighing the decision.",
+          "answer_form": "Polite conversational speech (해요체).",
+          "source_sentence": "머리 모양을 좀 색다르게 바꿀까 말까 고민 중이에요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-167/"
         },
         {
           "prompt": "이곳은 정말 신비로운데 사진을 ___ 고민 중이에요",
-          "translation": "This place is really mysterious, so I’m debating whether to take a picture or not",
+          "translation": "This place is fascinating, and I’m deciding whether to take a photo.",
           "answer": "찍을까 말까",
           "hint": "Base form: 찍다",
-          "explanation": "~ㄹ/을까 말까 means whether to do something or not and expresses indecision.\n\nUse it when considering two options: doing an action and not doing it.\n\nAttach ~ㄹ까 after a vowel or ㄹ stem and ~을까 after another consonant, then add 말까.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
-          "source_sentence": "이곳은 정말 신비로운데 사진을 찍을까 말까 고민 중이에요",
+          "explanation": "찍다 → 찍을까 before 까 because ㄹ is added to the verb stem; 말까 supplies the “or not” alternative. The ending -는데 sets up the background or contrast.",
+          "answer_form": "Polite conversational speech (해요체).",
+          "source_sentence": "이곳은 정말 신비로운데 사진을 찍을까 말까 고민 중이에요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-167/"
         },
         {
-          "prompt": "별로 사이가 안 좋은 친구의 송별회에 ___ 고민 중이에요",
-          "translation": "I am debating whether I will go to the party of the friend that I’m not very close with",
+          "prompt": "별로 친하지 않은 친구의 송별회에 ___ 아직 고민 중이에요",
+          "translation": "I’m still deciding whether to go to the farewell party for a friend I’m not very close to.",
           "answer": "갈까 말까",
           "hint": "Base form: 가다",
-          "explanation": "~ㄹ/을까 말까 means whether to do something or not and expresses indecision.\n\nUse it when considering two options: doing an action and not doing it.\n\nAttach ~ㄹ까 after a vowel or ㄹ stem and ~을까 after another consonant, then add 말까.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
-          "source_sentence": "별로 사이가 안 좋은 친구의 송별회에 갈까 말까 고민 중이에요",
+          "explanation": "가다 → 갈까; 갈까 말까 means “whether to go or not.” 별로 친하지 않은 친구 means “a friend I’m not particularly close to,” and 송별회 is a farewell gathering.",
+          "answer_form": "Polite conversational speech (해요체).",
+          "source_sentence": "별로 친하지 않은 친구의 송별회에 갈까 말까 아직 고민 중이에요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-167/"
         }
       ],
@@ -1459,20 +1463,20 @@
       "how_to_build": "Attach ~ㄹ까 after a vowel or ㄹ stem and ~을까 after another consonant, then add 말까.",
       "examples": [
         [
-          "뜨거운 음식을 먹으면 식도가 아플 것 같은데 먹을까 말까 고민돼요",
-          "My esophagus might hurt if I eat hot food, so I’m debating whether to eat it or not"
+          "건강을 위해 술을 끊을까 말까 고민 중이에요.",
+          "I’m deciding whether or not to stop drinking for my health."
         ],
         [
-          "여든 살이 넘었지만 다시 한번 여행을 떠날까 말까 생각 중이에요",
-          "I’m over eighty, but I’m thinking about whether to go on another trip or not"
+          "오늘 안에 일을 마무리할까 말까 아직 고민 중이에요.",
+          "I’m still deciding whether to finish the work today."
         ],
         [
-          "금일 경매에 참여할까 말까 아직 결정 못 했어요",
-          "I haven’t decided yet whether to participate in the auction today or not"
+          "머리 모양을 좀 색다르게 바꿀까 말까 고민 중이에요.",
+          "I’m deciding whether to change my hairstyle to something a little different."
         ],
         [
-          "이 물건을 경매할까 말까 아직 결정을 못 내렸어요",
-          "I haven’t decided yet whether to auction this item or not"
+          "이곳은 정말 신비로운데 사진을 찍을까 말까 고민 중이에요.",
+          "This place is fascinating, and I’m deciding whether to take a photo."
         ]
       ],
       "examples_source": "HTSK Lesson 167 page",
@@ -1489,53 +1493,53 @@
       "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-168/",
       "cards": [
         {
-          "prompt": "내장을 ___ 그것은 중요하지 않아요",
-          "translation": "Whether I eat intestines or not, that’s not what’s important",
-          "answer": "먹거나 말거나",
-          "hint": "Base form: 먹다",
-          "explanation": "~거나 말거나 means whether someone does something or not, regardless of the outcome.\n\nUse it when the result does not depend on the choice or when dismissing the importance of the alternative.\n\nAttach ~거나 to the first verb or adjective and add 말거나 to the second option, following the source patterns.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
-          "source_sentence": "내장을 먹거나 말거나 그것은 중요하지 않아요",
+          "prompt": "비가 ___ 경기는 예정대로 열려요",
+          "translation": "Whether it rains or not, the game will take place as scheduled.",
+          "answer": "오거나 말거나",
+          "hint": "Base form: 오다",
+          "explanation": "오거나 말거나 means “whether it rains or not,” formed from 오다 + -거나 말거나. It indicates that the main clause is unchanged by either possibility. 예정대로 means “as scheduled.”",
+          "answer_form": "Polite conversational speech (해요체).",
+          "source_sentence": "비가 오거나 말거나 경기는 예정대로 열려요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-168/"
         },
         {
-          "prompt": "흐름을 ___ 저는 별로 개의치 않아요",
-          "translation": "Whether I follow the flow or not, I don’t really mind",
-          "answer": "따르거나 말거나",
-          "hint": "Base form: 따르다",
-          "explanation": "~거나 말거나 means whether someone does something or not, regardless of the outcome.\n\nUse it when the result does not depend on the choice or when dismissing the importance of the alternative.\n\nAttach ~거나 to the first verb or adjective and add 말거나 to the second option, following the source patterns.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
-          "source_sentence": "흐름을 따르거나 말거나 저는 별로 개의치 않아요",
+          "prompt": "다른 사람들이 그 선택을 ___ 저는 제 결정을 바꾸지 않을 거예요",
+          "translation": "Whether other people like that choice or not, I will not change my decision.",
+          "answer": "좋아하거나 말거나",
+          "hint": "Base form: 좋아하다",
+          "explanation": "좋아하다 → 좋아하거나; 말거나 supplies the alternative “or not.” The -거나 말거나 clause says other people’s opinion will not change the speaker’s decision. 그 선택을 is the object of 좋아하다.",
+          "answer_form": "Polite conversational speech (해요체).",
+          "source_sentence": "다른 사람들이 그 선택을 좋아하거나 말거나 저는 제 결정을 바꾸지 않을 거예요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-168/"
         },
         {
           "prompt": "이유가 ___ 규칙은 지켜야 해요",
-          "translation": "Whether the reason is absurd or not, the rules must be followed",
+          "translation": "Whether the reason seems ridiculous or not, the rules must be followed.",
           "answer": "어이없거나 말거나",
           "hint": "Base form: 어이없다",
-          "explanation": "~거나 말거나 means whether someone does something or not, regardless of the outcome.\n\nUse it when the result does not depend on the choice or when dismissing the importance of the alternative.\n\nAttach ~거나 to the first verb or adjective and add 말거나 to the second option, following the source patterns.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
-          "source_sentence": "이유가 어이없거나 말거나 규칙은 지켜야 해요",
+          "explanation": "어이없거나 말거나 means “whether it is absurd or not.” The -거나 말거나 clause presents alternatives that do not change the main obligation. 지켜야 해요 is the polite form of “must follow/observe.”",
+          "answer_form": "Polite conversational speech (해요체).",
+          "source_sentence": "이유가 어이없거나 말거나 규칙은 지켜야 해요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-168/"
         },
         {
-          "prompt": "이 일이 ___ 그건 문제가 안 돼요",
-          "translation": "Whether this task is burdensome or not, that’s not a problem",
+          "prompt": "이 일이 ___ 저는 맡은 일을 끝까지 할 거예요",
+          "translation": "Whether this task feels burdensome or not, I will finish the work I took on.",
           "answer": "부담스럽거나 말거나",
           "hint": "Base form: 부담스럽다",
-          "explanation": "~거나 말거나 means whether someone does something or not, regardless of the outcome.\n\nUse it when the result does not depend on the choice or when dismissing the importance of the alternative.\n\nAttach ~거나 to the first verb or adjective and add 말거나 to the second option, following the source patterns.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
-          "source_sentence": "이 일이 부담스럽거나 말거나 그건 문제가 안 돼요",
+          "explanation": "부담스럽거나 말거나 gives the alternatives “whether it is burdensome or not.” The following clause states what the speaker will do regardless. 맡은 일을 is “the work [I] took on”; 끝까지 means “through to the end.”",
+          "answer_form": "Polite conversational speech (해요체).",
+          "source_sentence": "이 일이 부담스럽거나 말거나 저는 맡은 일을 끝까지 할 거예요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-168/"
         },
         {
-          "prompt": "백신을 ___ 어떻든 저는 상관 안 해요",
-          "translation": "Whether I get vaccinated or not, either way, I don’t care",
-          "answer": "접종하거나 말거나",
-          "hint": "Base form: 접종하다",
-          "explanation": "~거나 말거나 means whether someone does something or not, regardless of the outcome.\n\nUse it when the result does not depend on the choice or when dismissing the importance of the alternative.\n\nAttach ~거나 to the first verb or adjective and add 말거나 to the second option, following the source patterns.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
-          "source_sentence": "백신을 접종하거나 말거나 어떻든 저는 상관 안 해요",
+          "prompt": "백신을 ___ 본인이 충분한 정보를 바탕으로 결정해야 해요",
+          "translation": "Whether to get vaccinated or not should be decided by the person based on sufficient information.",
+          "answer": "맞거나 말거나",
+          "hint": "Base form: 맞다",
+          "explanation": "맞거나 말거나 means “whether one gets the vaccine or not”; 맞다 is the common verb used with 백신 접종 in colloquial contexts. 본인이 … 결정해야 해요 means “the person should decide.” The sentence leaves the choice to the informed individual rather than implying indifference.",
+          "answer_form": "Polite conversational speech (해요체).",
+          "source_sentence": "백신을 맞거나 말거나 본인이 충분한 정보를 바탕으로 결정해야 해요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-168/"
         }
       ],
@@ -1547,20 +1551,20 @@
       "how_to_build": "Attach ~거나 to the first verb or adjective and add 말거나 to the second option, following the source patterns.",
       "examples": [
         [
-          "영화를 상연하거나 말거나 우리는 극장에서 만나기로 했어요",
-          "Whether they show the movie or not, we decided to meet at the theater"
+          "비가 오거나 말거나 경기는 예정대로 열려요.",
+          "Whether it rains or not, the game will take place as scheduled."
         ],
         [
-          "주사위를 던지거나 말거나 결과는 이미 정해져 있을지도 몰라요",
-          "Whether I roll the dice or not, the result might already be decided"
+          "다른 사람들이 그 선택을 좋아하거나 말거나 저는 제 결정을 바꾸지 않을 거예요.",
+          "Whether other people like that choice or not, I will not change my decision."
         ],
         [
-          "교직원이 도와주거나 말거나 저는 제 힘으로 문제를 해결해야 해요",
-          "Whether a faculty member helps me or not, I have to solve the problem on my own"
+          "이유가 어이없거나 말거나 규칙은 지켜야 해요.",
+          "Whether the reason seems ridiculous or not, the rules must be followed."
         ],
         [
-          "교직에 있거나 말거나 저는 항상 학생들을 가르치는 걸 좋아할 거예요",
-          "Whether I am in the teaching profession or not, I will always love teaching students"
+          "이 일이 부담스럽거나 말거나 저는 맡은 일을 끝까지 할 거예요.",
+          "Whether this task feels burdensome or not, I will finish the work I took on."
         ]
       ],
       "examples_source": "HTSK Lesson 168 page",
@@ -1577,53 +1581,53 @@
       "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-169/",
       "cards": [
         {
-          "prompt": "사탕을 ___ 하다가 결국 건강에 얼마나 안 좋은 지를 생각했어요",
-          "translation": "I was about to eat the candy but ended up thinking about how bad it would be for my health",
-          "answer": "먹을락 말락",
-          "hint": "Base form: 먹다",
-          "explanation": "~ㄹ/을락 말락 means on the verge of doing something or almost, with the action wavering between happening and not happening.\n\nUse it for an action that nearly occurs or repeatedly seems about to occur.\n\nAttach ~ㄹ락 말락 after a vowel or ㄹ stem and ~을락 말락 after another consonant, then complete the sentence.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
-          "source_sentence": "사탕을 먹을락 말락 하다가 결국 건강에 얼마나 안 좋은 지를 생각했어요",
+          "prompt": "냄비의 물이 ___ 해요",
+          "translation": "The water in the pot is just about to boil.",
+          "answer": "끓을락 말락",
+          "hint": "Base form: 끓다",
+          "explanation": "-(으)ㄹ락 말락 하다 describes something on the verge of happening. With 끓다, ㄹ is added to the stem: 끓을락 말락 하다 (“be just about to boil”). This is a descriptive statement, not an expression of intention.",
+          "answer_form": "Polite conversational speech (해요체).",
+          "source_sentence": "냄비의 물이 끓을락 말락 해요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-169/"
         },
         {
-          "prompt": "빵이 오븐에서 다 구워져서 촉촉해질 것 같아서 ___ 하다가 조금 더 구웠어요",
-          "translation": "The bread was about to be taken out of the oven, and it seemed like it would be moist, but I decided to bake it a little longer",
-          "answer": "꺼낼락 말락",
-          "hint": "Base form: 꺼내다",
-          "explanation": "~ㄹ/을락 말락 means on the verge of doing something or almost, with the action wavering between happening and not happening.\n\nUse it for an action that nearly occurs or repeatedly seems about to occur.\n\nAttach ~ㄹ락 말락 after a vowel or ㄹ stem and ~을락 말락 after another consonant, then complete the sentence.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
-          "source_sentence": "빵이 오븐에서 다 구워져서 촉촉해질 것 같아서 꺼낼락 말락 하다가 조금 더 구웠어요",
+          "prompt": "하늘이 흐려서 비가 ___ 해요",
+          "translation": "The rain looks as if it might start any moment.",
+          "answer": "올락 말락",
+          "hint": "Base form: 오다",
+          "explanation": "With vowel-final 오다, attach -ㄹ락 말락: 오다 → 올락 말락 하다. The pattern means an event is imminent or may happen at any moment. 흐려서 gives the reason for the observation.",
+          "answer_form": "Polite conversational speech (해요체).",
+          "source_sentence": "하늘이 흐려서 비가 올락 말락 해요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-169/"
         },
         {
-          "prompt": "그녀는 고급스러운 드레스를 입고 무대에 ___ 했지만 긴장해서 한 걸음 물러섰어요",
-          "translation": "She was about to step onto the stage in a luxurious dress but stepped back due to nervousness",
-          "answer": "올라갈락 말락",
-          "hint": "Base form: 올라가다",
-          "explanation": "~ㄹ/을락 말락 means on the verge of doing something or almost, with the action wavering between happening and not happening.\n\nUse it for an action that nearly occurs or repeatedly seems about to occur.\n\nAttach ~ㄹ락 말락 after a vowel or ㄹ stem and ~을락 말락 after another consonant, then complete the sentence.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
-          "source_sentence": "그녀는 고급스러운 드레스를 입고 무대에 올라갈락 말락 했지만 긴장해서 한 걸음 물러섰어요",
+          "prompt": "마지막 계단에서 발을 헛디뎌서 ___ 했어요",
+          "translation": "I nearly fell after missing my footing on the last step.",
+          "answer": "넘어질락 말락",
+          "hint": "Base form: 넘어지다",
+          "explanation": "넘어지다 → 넘어질락 말락 하다 means “come close to falling.” The pattern describes something almost happening; the past 하다 reports that near occurrence. 발을 헛디디다 means “misstep.”",
+          "answer_form": "Polite conversational speech (해요체).",
+          "source_sentence": "마지막 계단에서 발을 헛디뎌서 넘어질락 말락 했어요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-169/"
         },
         {
-          "prompt": "반지가 손가락에 쏙 ___ 해서 조금 더 밀어 넣었어요",
-          "translation": "The ring was about to snugly fit on my finger, so I pushed it in a little more",
-          "answer": "들어갈락 말락",
-          "hint": "Base form: 들어가다",
-          "explanation": "~ㄹ/을락 말락 means on the verge of doing something or almost, with the action wavering between happening and not happening.\n\nUse it for an action that nearly occurs or repeatedly seems about to occur.\n\nAttach ~ㄹ락 말락 after a vowel or ㄹ stem and ~을락 말락 after another consonant, then complete the sentence.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
-          "source_sentence": "반지가 손가락에 쏙 들어갈락 말락 해서 조금 더 밀어 넣었어요",
+          "prompt": "너무 졸려서 눈이 ___ 해요",
+          "translation": "I’m so sleepy that my eyes are about to close.",
+          "answer": "감길락 말락",
+          "hint": "Base form: 감기다",
+          "explanation": "감기다 is the passive form “be closed”; 감기다 → 감길락 말락 하다 means “be on the verge of closing.” The construction expresses imminence. 너무 졸려서 gives the cause.",
+          "answer_form": "Polite conversational speech (해요체).",
+          "source_sentence": "너무 졸려서 눈이 감길락 말락 해요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-169/"
         },
         {
-          "prompt": "동생이 내 물건을 멋대로 ___ 해서 제가 쳐다봤어요",
-          "translation": "My younger sibling seemed like she was about to take my stuff as they pleased, so I stared at them",
-          "answer": "가져갈락 말락",
-          "hint": "Base form: 가져가다",
-          "explanation": "~ㄹ/을락 말락 means on the verge of doing something or almost, with the action wavering between happening and not happening.\n\nUse it for an action that nearly occurs or repeatedly seems about to occur.\n\nAttach ~ㄹ락 말락 after a vowel or ㄹ stem and ~을락 말락 after another consonant, then complete the sentence.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
-          "source_sentence": "동생이 내 물건을 멋대로 가져갈락 말락 해서 제가 쳐다봤어요",
+          "prompt": "기차가 역에 ___ 할 때 안내 방송이 나왔어요",
+          "translation": "The announcement came just as the train was about to arrive at the station.",
+          "answer": "도착할락 말락",
+          "hint": "Base form: 도착하다",
+          "explanation": "도착하다 → 도착할락 말락 하다 describes the train as being on the verge of arriving. 할 때 means “when/as.” The pattern is followed by 하다 and can be used as a modifier before 때.",
+          "answer_form": "Polite conversational speech (해요체).",
+          "source_sentence": "기차가 역에 도착할락 말락 할 때 안내 방송이 나왔어요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-169/"
         }
       ],
@@ -1635,20 +1639,20 @@
       "how_to_build": "Attach ~ㄹ락 말락 after a vowel or ㄹ stem and ~을락 말락 after another consonant, then complete the sentence.",
       "examples": [
         [
-          "이 레몬차는 상큼할락 말락 해서 맛이 애매해요",
-          "This lemon tea is almost refreshing but not quite, so the taste is ambiguous"
+          "냄비의 물이 끓을락 말락 해요.",
+          "The water in the pot is just about to boil."
         ],
         [
-          "치통이 생길락 말락 해서 단 것을 피하고 있어요",
-          "I’m avoiding sweets because I feel like I’m about to get a toothache"
+          "하늘이 흐려서 비가 올락 말락 해요.",
+          "The rain looks as if it might start any moment."
         ],
         [
-          "건전지가 다 닳을락 말락 해서 새 것으로 교체했어요",
-          "The battery was about to die, so I replaced it with a new one"
+          "마지막 계단에서 발을 헛디뎌서 넘어질락 말락 했어요.",
+          "I nearly fell after missing my footing on the last step."
         ],
         [
-          "그 일이 제 적성에 맞을락 말락 해서 계속 고민 중이에요",
-          "That job seems like it suits my aptitude but not quite, so I’m still thinking about it"
+          "너무 졸려서 눈이 감길락 말락 해요.",
+          "I’m so sleepy that my eyes are about to close."
         ]
       ],
       "examples_source": "HTSK Lesson 169 page",
@@ -1665,53 +1669,53 @@
       "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-170/",
       "cards": [
         {
-          "prompt": "산모가 너무 무리해서 결국 병원에 ___",
-          "translation": "The mother pushed herself too hard and ended up being hospitalized",
+          "prompt": "며칠 동안 쉬지 않고 일해서 결국 병원에 ___",
+          "translation": "After working for several days without resting, I ended up being hospitalized.",
           "answer": "입원하고 말았어요",
           "hint": "Base form: 입원하다",
-          "explanation": "~고 말았다 describes an event that happened despite an attempt to prevent it, often with an unfortunate or unintended nuance. ~고 말겠다 expresses a firm determination to complete an action, and ~고야 말겠다 makes that determination even stronger.\n\nUse ~고 말았다 for an outcome the speaker ended up experiencing, especially one that was undesirable. Use ~고 말겠다 or ~고야 말겠다 when promising or insisting that an action will definitely be completed.\n\nAttach ~고 to a verb stem and conjugate 말다 for the tense: 소리치다 → 소리치고 말았어요. For determination, use ~고 말겠어요; add 야 after 고 for extra emphasis: 찾다 → 찾고야 말겠어요.",
+          "explanation": "-고 말다 describes an unwanted or consequential outcome that eventually happened: 입원하다 → 입원하고 말았어요. The cause is given by 일해서 (“because [I] worked”).",
           "answer_form": "Polite conversational speech (해요체).",
-          "source_sentence": "산모가 너무 무리해서 결국 병원에 입원하고 말았어요",
+          "source_sentence": "며칠 동안 쉬지 않고 일해서 결국 병원에 입원하고 말았어요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-170/"
         },
         {
-          "prompt": "우리 쌍둥이가 일란성이라는 걸 모두에게 ___!",
-          "translation": "I will make sure everyone knows that our twins are identical!",
+          "prompt": "쌍둥이가 일란성이라는 사실을 가족 모두에게 ___",
+          "translation": "I will make sure to tell the whole family that the twins are identical.",
           "answer": "알리고야 말겠어요",
           "hint": "Base form: 알리다",
-          "explanation": "~고 말았다 describes an event that happened despite an attempt to prevent it, often with an unfortunate or unintended nuance. ~고 말겠다 expresses a firm determination to complete an action, and ~고야 말겠다 makes that determination even stronger.\n\nUse ~고 말았다 for an outcome the speaker ended up experiencing, especially one that was undesirable. Use ~고 말겠다 or ~고야 말겠다 when promising or insisting that an action will definitely be completed.\n\nAttach ~고 to a verb stem and conjugate 말다 for the tense: 소리치다 → 소리치고 말았어요. For determination, use ~고 말겠어요; add 야 after 고 for extra emphasis: 찾다 → 찾고야 말겠어요.",
+          "explanation": "알리고야 말겠다 uses -고야 말겠다 to express firm determination to carry out an action: “will make sure to tell.” 알리다 takes the recipient with 에게. The ending -겠어요 is polite.",
           "answer_form": "Polite conversational speech (해요체).",
-          "source_sentence": "우리 쌍둥이가 일란성이라는 걸 모두에게 알리고야 말겠어요!",
+          "source_sentence": "쌍둥이가 일란성이라는 사실을 가족 모두에게 알리고야 말겠어요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-170/"
         },
         {
-          "prompt": "아름다운 해질녘을 사진으로 ___",
-          "translation": "I will capture the beautiful sunset in a photo no matter what",
+          "prompt": "이번 여행에서 본 아름다운 노을을 사진으로 ___",
+          "translation": "I will make sure to capture the beautiful sunset I saw on this trip.",
           "answer": "남기고 말겠어요",
           "hint": "Base form: 남기다",
-          "explanation": "~고 말았다 describes an event that happened despite an attempt to prevent it, often with an unfortunate or unintended nuance. ~고 말겠다 expresses a firm determination to complete an action, and ~고야 말겠다 makes that determination even stronger.\n\nUse ~고 말았다 for an outcome the speaker ended up experiencing, especially one that was undesirable. Use ~고 말겠다 or ~고야 말겠다 when promising or insisting that an action will definitely be completed.\n\nAttach ~고 to a verb stem and conjugate 말다 for the tense: 소리치다 → 소리치고 말았어요. For determination, use ~고 말겠어요; add 야 after 고 for extra emphasis: 찾다 → 찾고야 말겠어요.",
+          "explanation": "남기고 말겠어요 expresses determination to preserve/capture the sunset in a photo. 남기다 means “leave/preserve,” and 사진으로 indicates the medium. This is a resolute future intention.",
           "answer_form": "Polite conversational speech (해요체).",
-          "source_sentence": "아름다운 해질녘을 사진으로 남기고 말겠어요",
+          "source_sentence": "이번 여행에서 본 아름다운 노을을 사진으로 남기고 말겠어요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-170/"
         },
         {
-          "prompt": "아빠의 말이 너무 날카로워서 결국 ___",
-          "translation": "Dad’s words were so sharp that I ended up getting hurt",
-          "answer": "상처받고 말았어요",
-          "hint": "Base form: 상처받다",
-          "explanation": "~고 말았다 describes an event that happened despite an attempt to prevent it, often with an unfortunate or unintended nuance. ~고 말겠다 expresses a firm determination to complete an action, and ~고야 말겠다 makes that determination even stronger.\n\nUse ~고 말았다 for an outcome the speaker ended up experiencing, especially one that was undesirable. Use ~고 말겠다 or ~고야 말겠다 when promising or insisting that an action will definitely be completed.\n\nAttach ~고 to a verb stem and conjugate 말다 for the tense: 소리치다 → 소리치고 말았어요. For determination, use ~고 말겠어요; add 야 after 고 for extra emphasis: 찾다 → 찾고야 말겠어요.",
+          "prompt": "친구의 말이 너무 무례해서 결국 ___",
+          "translation": "Because my friend’s words were so rude, I ended up feeling hurt.",
+          "answer": "기분이 상하고 말았어요",
+          "hint": "Base form: 기분이 상하다",
+          "explanation": "-고 말았어요 presents an outcome that eventually occurred, often contrary to what was wanted. 기분이 상하다 means “feel offended/hurt”; 너무 무례해서 supplies the cause.",
           "answer_form": "Polite conversational speech (해요체).",
-          "source_sentence": "아빠의 말이 너무 날카로워서 결국 상처받고 말았어요",
+          "source_sentence": "친구의 말이 너무 무례해서 결국 기분이 상하고 말았어요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-170/"
         },
         {
-          "prompt": "더 이상 억지로 이 일을 하지 않겠다고 ___!",
-          "translation": "I will make sure to never do this job against my will again!",
-          "answer": "다짐하고야 말겠어요",
+          "prompt": "같은 실수를 반복하지 않겠다고 마음속으로 ___",
+          "translation": "I finally resolved in my heart not to repeat the same mistake.",
+          "answer": "다짐하고야 말았어요",
           "hint": "Base form: 다짐하다",
-          "explanation": "~고 말았다 describes an event that happened despite an attempt to prevent it, often with an unfortunate or unintended nuance. ~고 말겠다 expresses a firm determination to complete an action, and ~고야 말겠다 makes that determination even stronger.\n\nUse ~고 말았다 for an outcome the speaker ended up experiencing, especially one that was undesirable. Use ~고 말겠다 or ~고야 말겠다 when promising or insisting that an action will definitely be completed.\n\nAttach ~고 to a verb stem and conjugate 말다 for the tense: 소리치다 → 소리치고 말았어요. For determination, use ~고 말겠어요; add 야 after 고 for extra emphasis: 찾다 → 찾고야 말겠어요.",
+          "explanation": "다짐하고야 말았어요 means the speaker finally/firmly made a resolution. The quoted clause 반복하지 않겠다고 states what they resolved: “that [I] would not repeat [it].” Here -고야 말다 gives a deliberate, emphatic result.",
           "answer_form": "Polite conversational speech (해요체).",
-          "source_sentence": "더 이상 억지로 이 일을 하지 않겠다고 다짐하고야 말겠어요!",
+          "source_sentence": "같은 실수를 반복하지 않겠다고 마음속으로 다짐하고야 말았어요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-170/"
         }
       ],
@@ -1723,20 +1727,20 @@
       "how_to_build": "Attach ~고 to a verb stem and conjugate 말다 for the tense: 소리치다 → 소리치고 말았어요. For determination, use ~고 말겠어요; add 야 after 고 for extra emphasis: 찾다 → 찾고야 말겠어요.",
       "examples": [
         [
-          "화를 참으려 했지만 결국 소리치고 말았어요",
-          "I tried to hold back my anger, but I ended up shouting"
+          "며칠 동안 쉬지 않고 일해서 결국 병원에 입원하고 말았어요.",
+          "After working for several days without resting, I ended up being hospitalized."
         ],
         [
-          "몇 년 동안 신청했지만 결국 청약에 또 떨어지고 말았어요",
-          "I applied for years, but in the end, I failed the apartment lottery again"
+          "쌍둥이가 일란성이라는 사실을 가족 모두에게 알리고야 말겠어요.",
+          "I will make sure to tell the whole family that the twins are identical."
         ],
         [
-          "이번에는 반드시 청약에 당첨되고야 말겠어요!",
-          "This time, I will win the apartment lottery no matter what!"
+          "이번 여행에서 본 아름다운 노을을 사진으로 남기고 말겠어요.",
+          "I will make sure to capture the beautiful sunset I saw on this trip."
         ],
         [
-          "차가 멈추기 전에 주유소를 찾아내고야 말겠어요!",
-          "Before my car stops, I will find a gas station no matter what!"
+          "친구의 말이 너무 무례해서 결국 기분이 상하고 말았어요.",
+          "Because my friend’s words were so rude, I ended up feeling hurt."
         ]
       ],
       "examples_source": "HTSK Lesson 170 page",
@@ -1754,52 +1758,52 @@
       "cards": [
         {
           "prompt": "새로운 근무지가 생각보다 ___",
-          "translation": "I felt that my new workplace was better than expected",
+          "translation": "I thought the new workplace seemed better than I expected.",
           "answer": "괜찮다 싶었어요",
           "hint": "Base form: 괜찮다",
-          "explanation": "~다 싶다 expresses a thought or impression such as just when I thought, it feels like or I figured.\n\nUse it when the speaker forms an impression about a state or notices a change while events unfold.\n\nAttach the appropriate plain predicate form before 싶다, following the tense and clause patterns in HTSK.",
+          "explanation": "괜찮다 싶다 reports an impression or judgement: “think/seem that it is okay.” The predicate stays in the plain form 괜찮다 before 싶다. 생각보다 means “than expected.”",
           "answer_form": "Polite conversational speech (해요체).",
-          "source_sentence": "새로운 근무지가 생각보다 괜찮다 싶었어요",
+          "source_sentence": "새로운 근무지가 생각보다 괜찮다 싶었어요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-171/"
         },
         {
           "prompt": "새끼손가락이 욱신거려서 ___",
-          "translation": "My pinky finger was throbbing, so I must have injured it somehow",
+          "translation": "My pinky was throbbing, so I thought I might have injured it.",
           "answer": "다쳤다 싶었어요",
           "hint": "Base form: 다치다",
-          "explanation": "~다 싶다 expresses a thought or impression such as just when I thought, it feels like or I figured.\n\nUse it when the speaker forms an impression about a state or notices a change while events unfold.\n\nAttach the appropriate plain predicate form before 싶다, following the tense and clause patterns in HTSK.",
+          "explanation": "다쳤다 싶다 presents the speaker’s inference or impression (“I thought I had hurt it”). The past form 다쳤다 precedes 싶다. 욱신거리다 means “throb.”",
           "answer_form": "Polite conversational speech (해요체).",
-          "source_sentence": "새끼손가락이 욱신거려서 다쳤다 싶었어요",
+          "source_sentence": "새끼손가락이 욱신거려서 다쳤다 싶었어요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-171/"
         },
         {
           "prompt": "길이 꽤 가파른 경사라서 ___",
-          "translation": "Since the road had a pretty steep slope, I thought I should be careful",
+          "translation": "The road was quite steep, so I thought I should be careful.",
           "answer": "조심해야겠다 싶었어요",
           "hint": "Base form: 조심하다",
-          "explanation": "~다 싶다 expresses a thought or impression such as just when I thought, it feels like or I figured.\n\nUse it when the speaker forms an impression about a state or notices a change while events unfold.\n\nAttach the appropriate plain predicate form before 싶다, following the tense and clause patterns in HTSK.",
+          "explanation": "조심해야겠다 is the speaker’s thought “I should be careful”; 싶었어요 reports that thought in the past. -아/어야겠다 expresses a decision or necessity. 가파른 경사 means “a steep slope.”",
           "answer_form": "Polite conversational speech (해요체).",
-          "source_sentence": "길이 꽤 가파른 경사라서 조심해야겠다 싶었어요",
+          "source_sentence": "길이 꽤 가파른 경사라서 조심해야겠다 싶었어요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-171/"
         },
         {
-          "prompt": "하늘을 보니 황사가 ___",
-          "translation": "Looking at the sky, I felt that the yellow dust was severe",
+          "prompt": "하늘이 뿌옇고 시야가 흐려서 황사가 ___",
+          "translation": "The sky was hazy and visibility was poor, so I thought the yellow dust must be severe.",
           "answer": "심하다 싶었어요",
           "hint": "Base form: 심하다",
-          "explanation": "~다 싶다 expresses a thought or impression such as just when I thought, it feels like or I figured.\n\nUse it when the speaker forms an impression about a state or notices a change while events unfold.\n\nAttach the appropriate plain predicate form before 싶다, following the tense and clause patterns in HTSK.",
+          "explanation": "심하다 싶다 expresses an impression that something is severe. The plain adjective form 심하다 precedes 싶다. The preceding details provide evidence for that impression.",
           "answer_form": "Polite conversational speech (해요체).",
-          "source_sentence": "하늘을 보니 황사가 심하다 싶었어요",
+          "source_sentence": "하늘이 뿌옇고 시야가 흐려서 황사가 심하다 싶었어요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-171/"
         },
         {
-          "prompt": "국물 맛을 보니 생각보다 ___",
-          "translation": "After tasting the soup, I thought it was spicier than expected",
+          "prompt": "국물을 맛보니 생각보다 ___",
+          "translation": "After tasting the broth, I thought it was somewhat spicy.",
           "answer": "매콤하다 싶었어요",
           "hint": "Base form: 매콤하다",
-          "explanation": "~다 싶다 expresses a thought or impression such as just when I thought, it feels like or I figured.\n\nUse it when the speaker forms an impression about a state or notices a change while events unfold.\n\nAttach the appropriate plain predicate form before 싶다, following the tense and clause patterns in HTSK.",
+          "explanation": "매콤하다 싶다 reports the speaker’s impression (“I thought it was somewhat spicy”). The adjective remains in plain form before 싶다. 맛보니 means “when/after tasting.”",
           "answer_form": "Polite conversational speech (해요체).",
-          "source_sentence": "국물 맛을 보니 생각보다 매콤하다 싶었어요",
+          "source_sentence": "국물을 맛보니 생각보다 매콤하다 싶었어요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-171/"
         }
       ],
@@ -1811,20 +1815,20 @@
       "how_to_build": "Attach the appropriate plain predicate form before 싶다, following the tense and clause patterns in HTSK.",
       "examples": [
         [
-          "하늘을 보고 맑다 싶으면 금세 구름이 끼었어요",
-          "Just when I thought the sky was clear, clouds quickly gathered"
+          "새로운 근무지가 생각보다 괜찮다 싶었어요.",
+          "I thought the new workplace seemed better than I expected."
         ],
         [
-          "몸이 아프다 싶으면 꼭 열이나요",
-          "Whenever I start feeling like I’m sick, I always end up with a fever"
+          "새끼손가락이 욱신거려서 다쳤다 싶었어요.",
+          "My pinky was throbbing, so I thought I might have injured it."
         ],
         [
-          "비가 그쳤다 싶을까 해서 우산을 놓고 나갔어요",
-          "Thinking the rain had stopped, I went out without an umbrella"
+          "길이 꽤 가파른 경사라서 조심해야겠다 싶었어요.",
+          "The road was quite steep, so I thought I should be careful."
         ],
         [
-          "일이 거의 다 끝났다 싶은데 이제 집에 가는 게 어때요?",
-          "Since it feels like most of the work is done, how about going home now?"
+          "하늘이 뿌옇고 시야가 흐려서 황사가 심하다 싶었어요.",
+          "The sky was hazy and visibility was poor, so I thought the yellow dust must be severe."
         ]
       ],
       "examples_source": "HTSK Lesson 171 page",
@@ -1842,51 +1846,51 @@
       "cards": [
         {
           "prompt": "사람들의 분노가 ___",
-          "translation": "I hope people’s anger subsides",
+          "translation": "I hope people’s anger will subside.",
           "answer": "가라앉았으면 싶어요",
           "hint": "Base form: 가라앉다",
-          "explanation": "~으면 싶다 and related forms express a wish or hope, similar to I would like it if or I wish.\n\nUse it for a personal hope or desired situation, often softer or more conversational than a direct command.\n\nAttach ~으면 싶다 after a consonant and ~면 싶다 after a vowel; use the past-looking wish forms shown in HTSK.",
-          "source_sentence": "사람들의 분노가 가라앉았으면 싶어요",
+          "explanation": "-(으)면 싶다 expresses a wish: 가라앉다 → 가라앉았으면 싶어요, “I hope/wish it would subside.” The past-marked form often expresses a desired change, not a completed past event.",
+          "source_sentence": "사람들의 분노가 가라앉았으면 싶어요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-172/",
           "answer_form": "Polite conversational speech (해요체)."
         },
         {
-          "prompt": "부모님의 우려가 ___",
-          "translation": "I hope my parents’ concerns lessen",
-          "answer": "없었으면 싶어요",
-          "hint": "Base form: 없다",
-          "explanation": "~으면 싶다 and related forms express a wish or hope, similar to I would like it if or I wish.\n\nUse it for a personal hope or desired situation, often softer or more conversational than a direct command.\n\nAttach ~으면 싶다 after a consonant and ~면 싶다 after a vowel; use the past-looking wish forms shown in HTSK.",
-          "source_sentence": "부모님의 우려가 없었으면 싶어요",
+          "prompt": "부모님이 제 선택을 ___",
+          "translation": "I hope my parents will trust my choice.",
+          "answer": "믿어 주셨으면 싶어요",
+          "hint": "Base form: 믿어 주다",
+          "explanation": "-(으)면 싶다 expresses a wish. 믿어 주다 means “trust/do this for someone”; 주셨으면 is its honorific wish form. The sentence politely expresses a hope about the parents’ response.",
+          "source_sentence": "부모님이 제 선택을 믿어 주셨으면 싶어요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-172/",
           "answer_form": "Polite conversational speech (해요체)."
         },
         {
           "prompt": "이 상품의 재고가 ___",
-          "translation": "I hope there’s enough stock of this product",
+          "translation": "I wish there were enough stock of this product.",
           "answer": "충분했으면 싶어요",
           "hint": "Base form: 충분하다",
-          "explanation": "~으면 싶다 and related forms express a wish or hope, similar to I would like it if or I wish.\n\nUse it for a personal hope or desired situation, often softer or more conversational than a direct command.\n\nAttach ~으면 싶다 after a consonant and ~면 싶다 after a vowel; use the past-looking wish forms shown in HTSK.",
-          "source_sentence": "이 상품의 재고가 충분했으면 싶어요",
+          "explanation": "충분했으면 싶어요 is a wish formed from 충분하다 + -았/었으면 싶다. The past-marked form here expresses a desired state, not necessarily a past one.",
+          "source_sentence": "이 상품의 재고가 충분했으면 싶어요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-172/",
           "answer_form": "Polite conversational speech (해요체)."
         },
         {
-          "prompt": "오늘까지 월급이 ___",
-          "translation": "I hope my salary is deposited by today",
-          "answer": "입금되었으면 싶어요",
+          "prompt": "오늘 안에 월급이 ___",
+          "translation": "I hope my salary is deposited by the end of today.",
+          "answer": "입금됐으면 싶어요",
           "hint": "Base form: 입금되다",
-          "explanation": "~으면 싶다 and related forms express a wish or hope, similar to I would like it if or I wish.\n\nUse it for a personal hope or desired situation, often softer or more conversational than a direct command.\n\nAttach ~으면 싶다 after a consonant and ~면 싶다 after a vowel; use the past-looking wish forms shown in HTSK.",
-          "source_sentence": "오늘까지 월급이 입금되었으면 싶어요",
+          "explanation": "입금됐으면 contracts 입금되었으면; with 싶어요 it expresses “I hope/wish it will be deposited.” 오늘 안에 means “by the end of today.”",
+          "source_sentence": "오늘 안에 월급이 입금됐으면 싶어요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-172/",
           "answer_form": "Polite conversational speech (해요체)."
         },
         {
           "prompt": "시험에서 부정행위가 ___",
-          "translation": "I hope there is no cheating on the test",
+          "translation": "I hope there is no cheating on the exam.",
           "answer": "없었으면 싶어요",
           "hint": "Base form: 없다",
-          "explanation": "~으면 싶다 and related forms express a wish or hope, similar to I would like it if or I wish.\n\nUse it for a personal hope or desired situation, often softer or more conversational than a direct command.\n\nAttach ~으면 싶다 after a consonant and ~면 싶다 after a vowel; use the past-looking wish forms shown in HTSK.",
-          "source_sentence": "시험에서 부정행위가 없었으면 싶어요",
+          "explanation": "없었으면 싶어요 is the wish form of 없다 + -(으)면 싶다: “I hope there is none.” 부정행위 means cheating or exam misconduct.",
+          "source_sentence": "시험에서 부정행위가 없었으면 싶어요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-172/",
           "answer_form": "Polite conversational speech (해요체)."
         }
@@ -1899,20 +1903,20 @@
       "how_to_build": "Attach ~으면 싶다 after a consonant and ~면 싶다 after a vowel; use the past-looking wish forms shown in HTSK.",
       "examples": [
         [
-          "손실액이 예상보다 적었으면 싶어요",
-          "I hope the amount of money lost is smaller than expected"
+          "사람들의 분노가 가라앉았으면 싶어요.",
+          "I hope people’s anger will subside."
         ],
         [
-          "이번 투자에서 큰 손실이 없었으면 싶어요",
-          "I hope there are no big losses in this investment"
+          "부모님이 제 선택을 믿어 주셨으면 싶어요.",
+          "I hope my parents will trust my choice."
         ],
         [
-          "이번 계약에서 손해를 보지 않았으면 싶어요",
-          "I hope we don’t suffer a loss in this contract"
+          "이 상품의 재고가 충분했으면 싶어요.",
+          "I wish there were enough stock of this product."
         ],
         [
-          "이 일이 빨리 끝났으면 싶어요",
-          "I really wish this work would finish soon"
+          "오늘 안에 월급이 입금됐으면 싶어요.",
+          "I hope my salary is deposited by the end of today."
         ]
       ],
       "examples_source": "HTSK Lesson 172 page",
@@ -1929,52 +1933,52 @@
       "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-173/",
       "cards": [
         {
-          "prompt": "하늘이 너무 검어서 폭풍이 ___",
-          "translation": "The sky is so dark that I wonder if a storm is coming",
+          "prompt": "하늘이 너무 어두워서 폭풍이 ___",
+          "translation": "The sky is so dark that I wonder whether a storm is coming.",
           "answer": "올까 싶어요",
           "hint": "Base form: 오다",
-          "explanation": "~ㄹ까 싶다 expresses a tentative thought or plan: I am thinking of, I wonder if or perhaps I will.\n\nUse it when considering an action without making a firm commitment.\n\nAttach ~ㄹ까 싶다 after a vowel or ㄹ stem and ~을까 싶다 after another consonant; conjugate 싶다 as required.",
-          "source_sentence": "하늘이 너무 검어서 폭풍이 올까 싶어요",
+          "explanation": "-(으)ㄹ까 싶다 expresses a tentative guess or wondering. 오다 → 올까 싶어요 (“I wonder if it will come”). The dark sky is the reason for the speaker’s guess.",
+          "source_sentence": "하늘이 너무 어두워서 폭풍이 올까 싶어요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-173/",
           "answer_form": "Polite conversational speech (해요체)."
         },
         {
-          "prompt": "하늘이 이렇게 검으니 곧 폭우가 ___",
-          "translation": "Since the sky is this black, I wonder if a heavy rainstorm is coming soon",
+          "prompt": "하늘이 이렇게 흐리니 곧 폭우가 ___",
+          "translation": "With the sky this overcast, I wonder if a downpour will start soon.",
           "answer": "쏟아질까 싶어요",
           "hint": "Base form: 쏟아지다",
-          "explanation": "~ㄹ까 싶다 expresses a tentative thought or plan: I am thinking of, I wonder if or perhaps I will.\n\nUse it when considering an action without making a firm commitment.\n\nAttach ~ㄹ까 싶다 after a vowel or ㄹ stem and ~을까 싶다 after another consonant; conjugate 싶다 as required.",
-          "source_sentence": "하늘이 이렇게 검으니 곧 폭우가 쏟아질까 싶어요",
+          "explanation": "쏟아지다 → 쏟아질까 싶다, a tentative thought about a possible future event. 흐리니 gives the reason for the speaker’s guess. 폭우 means “downpour.”",
+          "source_sentence": "하늘이 이렇게 흐리니 곧 폭우가 쏟아질까 싶어요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-173/",
           "answer_form": "Polite conversational speech (해요체)."
         },
         {
           "prompt": "지폐의 촉감이 이상해서 혹시 ___",
-          "translation": "The texture of the bill feels strange, so I wonder if it’s counterfeit",
+          "translation": "The banknote feels unusual, so I wonder if it might be counterfeit.",
           "answer": "위조된 돈이 아닐까 싶어요",
-          "hint": "Base form: 아니다",
-          "explanation": "~ㄹ까 싶다 expresses a tentative thought or plan: I am thinking of, I wonder if or perhaps I will.\n\nUse it when considering an action without making a firm commitment.\n\nAttach ~ㄹ까 싶다 after a vowel or ㄹ stem and ~을까 싶다 after another consonant; conjugate 싶다 as required.",
-          "source_sentence": "지폐의 촉감이 이상해서 혹시 위조된 돈이 아닐까 싶어요",
+          "hint": "Base form: 위조되다",
+          "explanation": "아니다 takes the noun-predicate question form 아닐까 before 싶다: “I wonder if it might not be / might be…” The surrounding context makes the intended possibility “counterfeit.” 위조된 modifies 돈 (“counterfeit money”).",
+          "source_sentence": "지폐의 촉감이 이상해서 혹시 위조된 돈이 아닐까 싶어요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-173/",
           "answer_form": "Polite conversational speech (해요체)."
         },
         {
-          "prompt": "광대뼈가 아픈 걸 보니 어젯밤에 장난치다가 ___",
-          "translation": "Since my cheekbone hurts, I wonder if I got hurt while playing around last night",
+          "prompt": "광대뼈가 아픈 걸 보니 어젯밤에 놀다가 ___",
+          "translation": "My cheekbone hurts, so I wonder if I got injured while playing last night.",
           "answer": "다친 걸까 싶어요",
           "hint": "Base form: 다치다",
-          "explanation": "~ㄹ까 싶다 expresses a tentative thought or plan: I am thinking of, I wonder if or perhaps I will.\n\nUse it when considering an action without making a firm commitment.\n\nAttach ~ㄹ까 싶다 after a vowel or ㄹ stem and ~을까 싶다 after another consonant; conjugate 싶다 as required.",
-          "source_sentence": "광대뼈가 아픈 걸 보니 어젯밤에 장난치다가 다친 걸까 싶어요",
+          "explanation": "다친 걸까 싶다 means “I wonder whether [I] got hurt.” 걸까 is a contracted form of 것일까 in this nominalized question. The observation 광대뼈가 아픈 걸 보니 motivates the guess.",
+          "source_sentence": "광대뼈가 아픈 걸 보니 어젯밤에 놀다가 다친 걸까 싶어요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-173/",
           "answer_form": "Polite conversational speech (해요체)."
         },
         {
-          "prompt": "승인 요청이 아직 안 된 것을 보니 뭔가 ___",
-          "translation": "Since the approval request hasn’t gone through yet, I wonder if there’s a problem",
+          "prompt": "승인 요청이 아직 처리되지 않은 걸 보니 뭔가 ___",
+          "translation": "Since the approval request has not been processed yet, I wonder if a problem has come up.",
           "answer": "문제가 생긴 걸까 싶어요",
           "hint": "Base form: 생기다",
-          "explanation": "~ㄹ까 싶다 expresses a tentative thought or plan: I am thinking of, I wonder if or perhaps I will.\n\nUse it when considering an action without making a firm commitment.\n\nAttach ~ㄹ까 싶다 after a vowel or ㄹ stem and ~을까 싶다 after another consonant; conjugate 싶다 as required.",
-          "source_sentence": "승인 요청이 아직 안 된 것을 보니 뭔가 문제가 생긴 걸까 싶어요",
+          "explanation": "생긴 걸까 싶다 expresses a tentative inference: “I wonder whether a problem has arisen.” 걸까 contracts 것일까. 처리되지 않은 means “not yet processed”; the speaker is making a guess, not stating a fact.",
+          "source_sentence": "승인 요청이 아직 처리되지 않은 걸 보니 뭔가 문제가 생긴 걸까 싶어요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-173/",
           "answer_form": "Polite conversational speech (해요체)."
         }
@@ -1987,20 +1991,20 @@
       "how_to_build": "Attach ~ㄹ까 싶다 after a vowel or ㄹ stem and ~을까 싶다 after another consonant; conjugate 싶다 as required.",
       "examples": [
         [
-          "이 튀김이 너무 바삭한 것을 보니 오래 튀긴 걸까 싶어요",
-          "Since this fried food is so crispy, I wonder if it was fried for too long"
+          "하늘이 너무 어두워서 폭풍이 올까 싶어요.",
+          "The sky is so dark that I wonder whether a storm is coming."
         ],
         [
-          "의무를 다 했으니 이제 퇴근할까 싶어요",
-          "Since I’ve fulfilled my duty, I think I’ll go home now"
+          "하늘이 이렇게 흐리니 곧 폭우가 쏟아질까 싶어요.",
+          "With the sky this overcast, I wonder if a downpour will start soon."
         ],
         [
-          "위조 서류에 대한 신고를 경찰서에 할까 싶어요",
-          "I’m thinking about reporting the counterfeit documents to the police"
+          "지폐의 촉감이 이상해서 혹시 위조된 돈이 아닐까 싶어요.",
+          "The banknote feels unusual, so I wonder if it might be counterfeit."
         ],
         [
-          "주말에 전람회에 갈까 싶었는데 너무 바빠서 포기했어요",
-          "I was thinking about going to the exhibition this weekend, but I was too busy, so I gave up"
+          "광대뼈가 아픈 걸 보니 어젯밤에 놀다가 다친 걸까 싶어요.",
+          "My cheekbone hurts, so I wonder if I got injured while playing last night."
         ]
       ],
       "examples_source": "HTSK Lesson 173 page",
@@ -2017,53 +2021,53 @@
       "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-174/",
       "cards": [
         {
-          "prompt": "___. 그냥 조명 때문에 그렇게 보이는 거예요.",
-          "translation": "High? It’s just the lighting that makes it look that way.",
-          "answer": "높기는요",
-          "hint": "Base form: 높다",
-          "explanation": "Korean can respond to praise with humble expressions such as ~기는요, downplaying or denying the compliment.\n\nUse these forms when politely rejecting praise or showing modesty in conversation.\n\nAttach ~기는요 to the praised predicate, or use the lexical humble reply shown by HTSK; the tone is conversational and polite.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
-          "source_sentence": "높기는요. 그냥 조명 때문에 그렇게 보이는 거예요.",
+          "prompt": "키가 크네요! ___ 그냥 조명 때문에 그렇게 보이는 거예요.",
+          "translation": "Tall? Not really; it just looks that way because of the lighting.",
+          "answer": "크기는요",
+          "hint": "Base form: 크다",
+          "explanation": "-기는요 is used to modestly deny or downplay what someone has just said. 크다 → 크기는요 repeats the predicate in a response like “Tall? Not really.” The speaker then explains that the lighting creates that impression.",
+          "answer_form": "Polite conversational soft denial (-기는요); following clause is 해요체.",
+          "source_sentence": "키가 크네요! 크기는요. 그냥 조명 때문에 그렇게 보이는 거예요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-174/"
         },
         {
-          "prompt": "___. 찍은 문제도 많았어요.",
-          "translation": "Perfect? Not really. I guessed a lot of questions.",
+          "prompt": "시험에서 만점을 받으셨네요! ___ 찍은 문제도 많았어요.",
+          "translation": "A perfect score? Not really; I guessed on quite a few questions.",
           "answer": "만점이기는요",
           "hint": "Base form: 만점",
-          "explanation": "Korean can respond to praise with humble expressions such as ~기는요, downplaying or denying the compliment.\n\nUse these forms when politely rejecting praise or showing modesty in conversation.\n\nAttach ~기는요 to the praised predicate, or use the lexical humble reply shown by HTSK; the tone is conversational and polite.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
-          "source_sentence": "만점이기는요. 찍은 문제도 많았어요.",
+          "explanation": "With a noun, attach 이기는요 after a consonant-final noun: 만점 + 이기는요. This modestly rejects or softens the compliment. 찍은 문제 means “questions [I] guessed on.”",
+          "answer_form": "Polite conversational soft denial (-기는요); following clause is 해요체.",
+          "source_sentence": "시험에서 만점을 받으셨네요! 만점이기는요. 찍은 문제도 많았어요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-174/"
         },
         {
-          "prompt": "___. 그냥 물에 뜨는 거예요.",
-          "translation": "Good? Not really. I’m just floating in the water.",
+          "prompt": "수영을 정말 잘하시네요! ___ 그냥 물에 떠 있는 거예요.",
+          "translation": "You swim really well! — Not really; I’m just floating in the water.",
           "answer": "잘하기는요",
           "hint": "Base form: 잘하다",
-          "explanation": "Korean can respond to praise with humble expressions such as ~기는요, downplaying or denying the compliment.\n\nUse these forms when politely rejecting praise or showing modesty in conversation.\n\nAttach ~기는요 to the praised predicate, or use the lexical humble reply shown by HTSK; the tone is conversational and polite.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
-          "source_sentence": "잘하기는요. 그냥 물에 뜨는 거예요.",
+          "explanation": "-기는요 modestly denies the compliment: 잘하다 → 잘하기는요 (“Good at it? Not really”). The following sentence gives a self-effacing explanation. The polite -시- in the compliment addresses the listener respectfully.",
+          "answer_form": "Polite conversational soft denial (-기는요); following clause is 해요체.",
+          "source_sentence": "수영을 정말 잘하시네요! 잘하기는요. 그냥 물에 떠 있는 거예요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-174/"
         },
         {
-          "prompt": "___. 몇 번이나 숨차서 멈췄어요.",
-          "translation": "A pro? Not really. I had to stop several times because I was out of breath.",
-          "answer": "프로이기는요",
+          "prompt": "마라톤 대회에 여러 번 나가셨다니 프로시네요! ___ 몇 번이나 숨이 차서 멈췄어요.",
+          "translation": "You’ve run several marathons, so you must be a pro! — Not at all; I had to stop several times because I was out of breath.",
+          "answer": "프로기는요",
           "hint": "Base form: 프로",
-          "explanation": "Korean can respond to praise with humble expressions such as ~기는요, downplaying or denying the compliment.\n\nUse these forms when politely rejecting praise or showing modesty in conversation.\n\nAttach ~기는요 to the praised predicate, or use the lexical humble reply shown by HTSK; the tone is conversational and polite.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
-          "source_sentence": "프로이기는요. 몇 번이나 숨차서 멈췄어요.",
+          "explanation": "-기는요 modestly denies the compliment. With a vowel-final noun, attach 기는요 directly: 프로 + 기는요 → 프로기는요. The speaker downplays the idea of being a pro and explains that they had to stop several times because they were out of breath.",
+          "answer_form": "Polite conversational soft denial (-기는요); following clause is 해요체.",
+          "source_sentence": "마라톤 대회에 여러 번 나가셨다니 프로시네요! 프로기는요. 몇 번이나 숨이 차서 멈췄어요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-174/"
         },
         {
-          "prompt": "___. 그냥 친구 따라서 하는 거예요.",
-          "translation": "An athlete? Not really. I just go along with my friend.",
+          "prompt": "친구분은 수영 선수세요? ___ 그냥 친구 따라 수영하는 거예요.",
+          "translation": "Is your friend a swimmer? — No, not a competitive athlete; they just swim because a friend does.",
           "answer": "선수이기는요",
           "hint": "Base form: 선수",
-          "explanation": "Korean can respond to praise with humble expressions such as ~기는요, downplaying or denying the compliment.\n\nUse these forms when politely rejecting praise or showing modesty in conversation.\n\nAttach ~기는요 to the praised predicate, or use the lexical humble reply shown by HTSK; the tone is conversational and polite.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
-          "source_sentence": "선수이기는요. 그냥 친구 따라서 하는 거예요.",
+          "explanation": "선수 ends in a consonant, so add 이 before -기는요: 선수이기는요. The form modestly denies or corrects the assumption. 친구 따라 is a colloquial shortened form of 친구를 따라 (“following a friend”).",
+          "answer_form": "Polite conversational soft denial (-기는요); following clause is 해요체.",
+          "source_sentence": "친구분은 수영 선수세요? 선수이기는요. 그냥 친구 따라 수영하는 거예요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-174/"
         }
       ],
@@ -2075,20 +2079,20 @@
       "how_to_build": "Attach ~기는요 to the praised predicate, or use the lexical humble reply shown by HTSK; the tone is conversational and polite.",
       "examples": [
         [
-          "신선하기는요. 그냥 마트에서 산 거예요.",
-          "Fresh? It was just bought at a supermarket"
+          "키가 크네요! 크기는요. 그냥 조명 때문에 그렇게 보이는 거예요.",
+          "Tall? Not really; it just looks that way because of the lighting."
         ],
         [
-          "많이 넣기는요. 그냥 손으로 한 줌 뿌린 거예요.",
-          "A lot? I only sprinkled a handful by hand"
+          "시험에서 만점을 받으셨네요! 만점이기는요. 찍은 문제도 많았어요.",
+          "A perfect score? Not really; I guessed on quite a few questions."
         ],
         [
-          "멋있기는요. 그냥 오래된 책이에요.",
-          "Cool? It is just an old book"
+          "수영을 정말 잘하시네요! 잘하기는요. 그냥 물에 떠 있는 거예요.",
+          "You swim really well! — Not really; I’m just floating in the water."
         ],
         [
-          "예쁘기는요. 그냥 친구 부탁이라 어쩔 수 없이 한 거예요.",
-          "Pretty? I only did it because a friend asked me to"
+          "마라톤 대회에 여러 번 나가셨다니 프로시네요! 프로기는요. 몇 번이나 숨이 차서 멈췄어요.",
+          "You’ve run several marathons, so you must be a pro! — Not at all; I had to stop several times because I was out of breath."
         ]
       ],
       "examples_source": "HTSK Lesson 174 page",
@@ -2105,53 +2109,53 @@
       "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-175/",
       "cards": [
         {
-          "prompt": "한국 ___ 애국가를 모르는 사람이 없어요",
-          "translation": "Among Korean people, there isn’t one who doesn’t know the national anthem",
+          "prompt": "이번 행사에 온 ___ 안내문을 받지 않은 사람이 없었어요",
+          "translation": "Everyone who came to this event received a guide sheet.",
           "answer": "사람치고",
           "hint": "Base form: 사람",
-          "explanation": "~치고 means for a person or thing of that category, with the implication that there are no exceptions or that the example is notable.\n\nUse it to make a generalization about a group or to say that an item is unusual for its category.\n\nAttach 치고 to the noun, and use ~치고는 when contrasting the expectation with the actual result.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
-          "source_sentence": "한국 사람치고 애국가를 모르는 사람이 없어요",
+          "explanation": "N치고 … 사람이 없다 is a strong “there is no N who…” pattern. Here 사람치고 frames the attendees at this specific event, and 안내문을 받지 않은 사람이 없었어요 literally says “there was no attendee who did not receive a guide sheet,” meaning everyone received one.",
+          "answer_form": "Polite conversational speech (해요체).",
+          "source_sentence": "이번 행사에 온 사람치고 안내문을 받지 않은 사람이 없었어요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-175/"
         },
         {
-          "prompt": "___ 놀이터에서 노는 것을 안 좋아하는 애는 없어요",
-          "translation": "Among elementary school students, there isn’t one who doesn’t like playing in the playground",
-          "answer": "초등학생치고",
-          "hint": "Base form: 초등학생",
-          "explanation": "~치고 means for a person or thing of that category, with the implication that there are no exceptions or that the example is notable.\n\nUse it to make a generalization about a group or to say that an item is unusual for its category.\n\nAttach 치고 to the noun, and use ~치고는 when contrasting the expectation with the actual result.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
-          "source_sentence": "초등학생치고 놀이터에서 노는 것을 안 좋아하는 애는 없어요",
+          "prompt": "우리 반 학생 ___ 오늘 숙제를 안 한 사람은 없어요",
+          "translation": "In our class, every student did today’s homework.",
+          "answer": "치고",
+          "hint": "Base form: 학생",
+          "explanation": "N치고 … 사람은 없다 is a strong “there is no N who…” pattern. Here the claim is limited to 우리 반 (“our class”), rather than making a broad claim about all students. 안 한 modifies 사람 (“a person who did not do it”).",
+          "answer_form": "Polite conversational speech (해요체).",
+          "source_sentence": "우리 반 학생치고 오늘 숙제를 안 한 사람은 없어요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-175/"
         },
         {
-          "prompt": "이 분야의 ___ 하루에 열 시간 이상 공부하지 않는 사람이 없어요",
-          "translation": "Among scholars in this field, there’s not a single one who doesn’t study over 10 hours a day",
-          "answer": "학자치고",
-          "hint": "Base form: 학자",
-          "explanation": "~치고 means for a person or thing of that category, with the implication that there are no exceptions or that the example is notable.\n\nUse it to make a generalization about a group or to say that an item is unusual for its category.\n\nAttach 치고 to the noun, and use ~치고는 when contrasting the expectation with the actual result.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
-          "source_sentence": "이 분야의 학자치고 하루에 열 시간 이상 공부하지 않는 사람이 없어요",
+          "prompt": "이번 세미나 발표자 ___ 발표 자료를 미리 준비하지 않은 사람은 거의 없었어요",
+          "translation": "At this seminar, almost every presenter had prepared their materials in advance.",
+          "answer": "치고",
+          "hint": "Base form: 발표자",
+          "explanation": "N치고 frames the group being discussed; almost no one in this bounded group lacked prepared materials. 거의 softens the negative generalization (“almost no one”), making it a report rather than an absolute claim.",
+          "answer_form": "Polite conversational speech (해요체).",
+          "source_sentence": "이번 세미나 발표자치고 발표 자료를 미리 준비하지 않은 사람은 거의 없었어요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-175/"
         },
         {
-          "prompt": "연중무휴 ___ 직원이 힘들어하지 않는 곳은 없어요",
-          "translation": "Among stores that are open year-round with no holidays, there isn’t one where the staff aren’t struggling",
-          "answer": "가게치고",
+          "prompt": "이번 주에 문을 연 가게 ___ 안내 표지를 붙이지 않은 곳은 없었어요",
+          "translation": "Every shop that opened this week had put up a notice.",
+          "answer": "치고",
           "hint": "Base form: 가게",
-          "explanation": "~치고 means for a person or thing of that category, with the implication that there are no exceptions or that the example is notable.\n\nUse it to make a generalization about a group or to say that an item is unusual for its category.\n\nAttach 치고 to the noun, and use ~치고는 when contrasting the expectation with the actual result.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
-          "source_sentence": "연중무휴 가게치고 직원이 힘들어하지 않는 곳은 없어요",
+          "explanation": "가게치고 sets the group (“among the shops”). The construction -지 않은 곳은 없었어요 literally says “there was no place that had not posted a notice,” i.e. every shop did. This is limited to the shops in the stated situation.",
+          "answer_form": "Polite conversational speech (해요체).",
+          "source_sentence": "이번 주에 문을 연 가게치고 안내 표지를 붙이지 않은 곳은 없었어요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-175/"
         },
         {
-          "prompt": "극지방 ___ 위험하지 않은 경우는 없어요",
-          "translation": "Among polar expeditions, there’s no such thing as one that isn’t dangerous",
-          "answer": "탐사치고",
-          "hint": "Base form: 탐사",
-          "explanation": "~치고 means for a person or thing of that category, with the implication that there are no exceptions or that the example is notable.\n\nUse it to make a generalization about a group or to say that an item is unusual for its category.\n\nAttach 치고 to the noun, and use ~치고는 when contrasting the expectation with the actual result.",
-          "answer_form": "Not specified here; the blank is followed by sentence text",
-          "source_sentence": "극지방 탐사치고 위험하지 않은 경우는 없어요",
+          "prompt": "이번 안전 교육에 참여한 사람 ___ 대피 경로를 확인하지 않은 사람은 없었어요",
+          "translation": "Everyone who took part in this safety training checked the evacuation route.",
+          "answer": "치고",
+          "hint": "Base form: 사람",
+          "explanation": "N치고 … 사람은 없다 means “there is no member of this group who…” and expresses a broad generalization. The context narrows the claim to participants in this specific training. 확인하지 않은 modifies 사람; 대피 경로 means “evacuation route.”",
+          "answer_form": "Polite conversational speech (해요체).",
+          "source_sentence": "이번 안전 교육에 참여한 사람치고 대피 경로를 확인하지 않은 사람은 없었어요.",
           "source_url": "https://www.howtostudykorean.com/unit-7/lessons-167-175/lesson-175/"
         }
       ],
@@ -2163,20 +2167,20 @@
       "how_to_build": "Attach 치고 to the noun, and use ~치고는 when contrasting the expectation with the actual result.",
       "examples": [
         [
-          "위험 물질을 수송하는 차량치고 사고 위험이 없는 것은 없어요",
-          "Vehicles transporting hazardous materials are never without risk of accidents"
+          "이번 행사에 온 사람치고 안내문을 받지 않은 사람이 없었어요.",
+          "Everyone who came to this event received a guide sheet."
         ],
         [
-          "여태껏 그렇게 노력한 사람치고 좋은 결과를 못 본 사람이 없어요",
-          "Until now, anyone who’s put in that much effort has always seen results"
+          "우리 반 학생치고 오늘 숙제를 안 한 사람은 없어요.",
+          "In our class, every student did today’s homework."
         ],
         [
-          "한국 사람치고는 미국 애국가를 잘 알아요",
-          "For a Korean person, they know the American national anthem well"
+          "이번 세미나 발표자치고 발표 자료를 미리 준비하지 않은 사람은 거의 없었어요.",
+          "At this seminar, almost every presenter had prepared their materials in advance."
         ],
         [
-          "초등학생치고는 그 학생이 아주 성숙해요",
-          "For an elementary school student that student is very mature"
+          "이번 주에 문을 연 가게치고 안내 표지를 붙이지 않은 곳은 없었어요.",
+          "Every shop that opened this week had put up a notice."
         ]
       ],
       "examples_source": "HTSK Lesson 175 page",

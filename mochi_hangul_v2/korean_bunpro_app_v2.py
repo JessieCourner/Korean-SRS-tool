@@ -1482,11 +1482,14 @@ def sync_htsk_metadata():
         ).fetchone()
         if not lesson:
             continue
-        if guide.get("source_status") == "published":
-            # Older databases used ``locked`` for lessons that were already
-            # present in the course pack.  The current app unlocks the whole
-            # published HTSK queue and lets the daily queue reveal it in
-            # order, so those stale flags must not hide new lessons forever.
+        if guide_is_study_ready(guide):
+            # Availability is based on whether this app has a complete guide,
+            # not on whether the external HTSK page is publicly accessible.
+            # Older databases used ``locked`` for lessons already in the pack.
+            c.execute(
+                "UPDATE reviews SET retired=0 WHERE card_id IN (SELECT id FROM cards WHERE lesson_id=?)",
+                (lesson["id"],),
+            )
             status = "available" if lesson["status"] in {"unavailable", "locked"} else lesson["status"]
             c.execute(
                 "UPDATE lessons SET title=?, pattern=?, source_url=?, status=? WHERE id=?",
@@ -1545,9 +1548,7 @@ def verify_live_card_content():
                 mismatches.append((lesson_number, 0, "lesson_missing"))
                 continue
             # ``retired`` is a scheduling/availability flag, not a content
-            # flag. Lessons that HTSK has not published yet (203–208) keep
-            # their seed cards in the database but are intentionally retired
-            # by sync_htsk_metadata(). Excluding them here made a valid
+            # flag. Excluding retired seed cards here made a valid
             # database fail startup with a false card_missing/card_count
             # mismatch. Verify the stored text for every seeded card;
             # availability is handled separately by lesson/status queries.
@@ -1596,7 +1597,7 @@ def verify_live_card_content():
 # their SRS levels and history, but every card is re-synced from the checked-in
 # lesson JSON on the next startup. This prevents an old split-answer record
 # from surviving after the seed content has been corrected.
-CONTENT_SYNC_VERSION = "2026-10-07-full-answer-spans-and-speech-forms-v41"
+CONTENT_SYNC_VERSION = "2026-12-15-language-content-repair-v1"
 
 
 def ensure_seed_bundle():
@@ -1635,23 +1636,10 @@ def bootstrap_app_data(sync_version):
         marker_connection.close()
         st.session_state.pop("_content_query_cache", None)
         return
-    # Existing deployments already contain the complete V41 course.  If the
-    # marker was lost during a cancelled Cloud restart, do not replay the
-    # whole migration just to recreate it: the row counts are a cheap,
-    # deterministic completeness check for this fixed course bundle.
-    course_counts = marker_connection.execute(
-        "SELECT (SELECT COUNT(*) FROM lessons) AS lessons, "
-        "(SELECT COUNT(*) FROM cards WHERE seed_index IS NOT NULL) AS cards"
-    ).fetchone()
-    if course_counts and int(course_counts["lessons"] or 0) >= 209 and int(course_counts["cards"] or 0) >= 1017:
-        marker_connection.execute(
-            "INSERT OR REPLACE INTO settings(key,value) VALUES(?,?)",
-            ("content_sync_version", sync_version),
-        )
-        marker_connection.commit()
-        marker_connection.close()
-        st.session_state.pop("_content_query_cache", None)
-        return
+    # A missing or older marker must run the content sync even when the
+    # database already has all lesson rows. Card text and lesson metadata can
+    # change between releases; the sync updates content while keeping review
+    # levels, dates, mistakes, and answer history in their separate records.
     marker_connection.close()
     import_seed_once()
     import_extended_seeds()
@@ -2958,7 +2946,7 @@ def load_htsk_guides(_seed_signature):
     if set(guides) != expected:
         raise ValueError("The unit lesson seed files must contain exactly lessons 26–208.")
     for number, guide in guides.items():
-        if guide.get("source_status") == "published":
+        if guide_is_study_ready(guide):
             required = ("source_url", "meaning", "when_to_use", "how_to_build", "examples")
             if any(not guide.get(field) for field in required):
                 raise ValueError(f"HTSK guide for lesson {number} is incomplete.")
@@ -2979,10 +2967,26 @@ def htsk_seed_signature():
 HTSK_GUIDES = load_htsk_guides(htsk_seed_signature())
 
 
+def guide_is_study_ready(guide):
+    """Whether the app has enough of its own lesson material to teach this point.
+
+    HTSK publication/access status describes the external source, not whether
+    this app has a usable study guide. Keep those two decisions separate.
+    """
+    return bool(
+        guide
+        and guide.get("source_status") in {"published", "public_listing", "protected", "original_practice"}
+        and guide.get("meaning")
+        and guide.get("when_to_use")
+        and guide.get("how_to_build")
+        and guide.get("examples")
+    )
+
+
 def lesson_guide(lesson):
-    """Return only the explicit HTSK guide for this lesson."""
+    """Return the app's complete guide, with external-source status preserved."""
     raw = HTSK_GUIDES.get(str(int(lesson["lesson_number"])))
-    if not raw or raw.get("source_status") != "published":
+    if not guide_is_study_ready(raw):
         return {
             "available": False,
             "source_url": (raw or {}).get(
@@ -3005,6 +3009,7 @@ def lesson_guide(lesson):
         "examples": raw["examples"],
         "examples_source": raw.get("examples_source", "HTSK lesson page"),
         "source_note": raw.get("source_note", ""),
+        "source_status": raw.get("source_status", ""),
     }
 
 def answer_is_correct(user, answer):
@@ -3776,7 +3781,7 @@ def activate_lesson(lesson_id):
     if not lesson:
         return False
     source_guide = HTSK_GUIDES.get(str(lesson["lesson_number"]))
-    if not source_guide or source_guide.get("source_status") != "published":
+    if not guide_is_study_ready(source_guide):
         return False
     c = db()
     c.execute("""
@@ -4361,7 +4366,7 @@ def lesson_preview(lesson_id, daily=False):
         return
     guide = lesson_guide(lesson)
     st.markdown(
-        f'''<div class="lesson-modal-heading"><h2>📖 Lesson {lesson['lesson_number']}: {escape(lesson['title'])}</h2><p>Study room · read the HTSK guide first, then add this lesson to your SRS deck.</p></div>''',
+        f'''<div class="lesson-modal-heading"><h2>📖 Lesson {lesson['lesson_number']}: {escape(lesson['title'])}</h2><p>Study room · review the lesson guide and examples, then add this lesson to your SRS deck.</p></div>''',
         unsafe_allow_html=True,
     )
     if lesson["pattern"] and lesson["pattern"] != "—":
@@ -4369,7 +4374,7 @@ def lesson_preview(lesson_id, daily=False):
     st.markdown(f"[Open the full HTSK lesson ↗]({guide['source_url']})")
     if not guide.get("available"):
         st.warning(guide["source_note"])
-        st.caption("The app will not create SRS cards for this lesson until HTSK publishes its content.")
+        st.caption("This lesson is not available in the app yet because its study guide is incomplete.")
         if st.button("← Back", key=f"close_unpublished_{lesson_id}", use_container_width=True):
             st.rerun()
         return
@@ -4389,7 +4394,7 @@ def lesson_preview(lesson_id, daily=False):
         f'''<div class="lesson-guide-copy" style="background:#fffaff;border:1px solid #efd8e8;color:#514064"><div class="lesson-section-title">How to build it</div><div>{guide_text(guide['building'])}</div></div>''',
         unsafe_allow_html=True,
     )
-    st.markdown('<div class="lesson-section-title">Examples from HTSK</div>', unsafe_allow_html=True)
+    st.markdown(f"<div class=\"lesson-section-title\">{escape(guide.get('examples_source') or 'Lesson examples')}</div>", unsafe_allow_html=True)
     guide_examples = guide.get("examples", [])
     if guide_examples:
         for index, (example, translation) in enumerate(guide_examples, 1):
@@ -4403,13 +4408,18 @@ def lesson_preview(lesson_id, daily=False):
             )
     st.caption(f"{guide.get('examples_source', 'HTSK lesson page')} · examples are separate from SRS cards")
     with st.container(key=f"lesson_actions_{lesson_id}"):
+        st.checkbox(
+            "Я ознакомился(лась) с правилом и примерами",
+            key=f"lesson_studied_ack_{lesson_id}",
+        )
         st.divider()
         cancel, add = st.columns(2)
         with cancel:
             if st.button("← Back", key=f"close_preview_{lesson_id}", use_container_width=True):
                 st.rerun()
         with add:
-            if st.button("Add to deck ✨", key=f"add_preview_{lesson_id}", type="primary", use_container_width=True):
+            acknowledged = bool(st.session_state.get(f"lesson_studied_ack_{lesson_id}"))
+            if st.button("Add to deck ✨", key=f"add_preview_{lesson_id}", type="primary", use_container_width=True, disabled=not acknowledged):
                 activated = activate_lesson(lesson_id)
                 if activated and daily:
                     c = db()
@@ -4418,7 +4428,7 @@ def lesson_preview(lesson_id, daily=False):
                     c.close()
                 if activated:
                     st.rerun()
-                st.error("This lesson cannot be added until HTSK publishes its material.")
+                st.error("This lesson cannot be added because its study guide is incomplete.")
 
 
 def render_lesson_dialog(lesson_id, daily=False):
@@ -4539,15 +4549,16 @@ def page_dashboard():
     vocab_add_count = daily_vocab_limit
     scheduled_vocab_today = one("SELECT COUNT(*) AS n FROM v2_vocab_daily_selection WHERE study_date=?", (today(),))["n"]
     with st.container(key="dashboard_add_vocab", border=True):
-        st.markdown("#### Add new words to study")
-        st.caption(f"{int(scheduled_vocab_today or 0)} new cards are already scheduled for today. Extra cards are placed on later days when today's limit is full.")
+        st.markdown("#### Learn new words before adding them")
+        st.caption(f"{int(scheduled_vocab_today or 0)} new cards are already scheduled for today. New words are shown with their meaning and usage before they enter the study queue; extra cards are placed on later days when today's limit is full.")
         add_count = st.number_input("Number of new words to add", min_value=1, max_value=20,
                                     value=vocab_add_count, step=1, key="dashboard_vocab_add_count")
         add_col, _ = st.columns([1.5, 5])
         with add_col:
-            if st.button("Add new words", key="dashboard_add_vocab_button", type="primary", use_container_width=True):
+            if st.button("Learn and add new words", key="dashboard_add_vocab_button", type="primary", use_container_width=True):
                 result = add_new_vocab_cards(add_count)
-                st.session_state["v2_dashboard_vocab_flash"] = result
+                if not result["added"]:
+                    st.session_state["v2_dashboard_vocab_flash"] = result
                 st.rerun()
         vocab_flash = st.session_state.pop("v2_dashboard_vocab_flash", None)
         if vocab_flash:
@@ -4816,10 +4827,10 @@ def page_lessons():
                     with left:
                         st.markdown(f"**Lesson {lesson['lesson_number']}: {lesson['title']}**")
                         if guide.get("available"):
-                            st.caption(f"{lesson['pattern']} · {active}/{cards} cards active · HTSK guide inside Study")
+                            st.caption(f"{lesson['pattern']} · {active}/{cards} cards active · study guide inside Study")
                             st.markdown(f"[Open the full HTSK lesson ↗]({guide['source_url']})")
                         else:
-                            st.caption("🔒 HTSK has not published this lesson yet")
+                            st.caption("Study guide is incomplete; lesson cannot be added yet")
                             st.markdown(f"[Open the official HTSK page ↗]({guide['source_url']})")
                     with right:
                         if guide.get("available"):
